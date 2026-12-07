@@ -1,0 +1,2314 @@
+{
+  "byDifficulty": {
+    "easy": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 54,
+      "allFieldTotal": 54,
+      "cases": 6,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 9,
+      "emptyFieldTotal": 9,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 45,
+      "ocrValueTotal": 45,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 45,
+      "populatedFieldTotal": 45
+    },
+    "hard": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 108,
+      "allFieldTotal": 108,
+      "cases": 12,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 15,
+      "emptyFieldTotal": 15,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 93,
+      "ocrValueTotal": 93,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 93,
+      "populatedFieldTotal": 93
+    },
+    "medium": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 108,
+      "allFieldTotal": 108,
+      "cases": 12,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 22,
+      "emptyFieldTotal": 22,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 86,
+      "ocrValueTotal": 86,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 86,
+      "populatedFieldTotal": 86
+    }
+  },
+  "byField": {
+    "address": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 6,
+      "emptyFieldTotal": 6,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 24,
+      "ocrValueTotal": 24,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 24,
+      "populatedFieldTotal": 24
+    },
+    "company": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 2,
+      "emptyFieldTotal": 2,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 28,
+      "ocrValueTotal": 28,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 28,
+      "populatedFieldTotal": 28
+    },
+    "email": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 2,
+      "emptyFieldTotal": 2,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 28,
+      "ocrValueTotal": 28,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 28,
+      "populatedFieldTotal": 28
+    },
+    "faxPhone": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 16,
+      "emptyFieldTotal": 16,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 14,
+      "ocrValueTotal": 14,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 14,
+      "populatedFieldTotal": 14
+    },
+    "jobTitle": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 2,
+      "emptyFieldTotal": 2,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 28,
+      "ocrValueTotal": 28,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 28,
+      "populatedFieldTotal": 28
+    },
+    "mobilePhone": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 0,
+      "emptyFieldTotal": 0,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 30,
+      "ocrValueTotal": 30,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 30,
+      "populatedFieldTotal": 30
+    },
+    "name": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 0,
+      "emptyFieldTotal": 0,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 30,
+      "ocrValueTotal": 30,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 30,
+      "populatedFieldTotal": 30
+    },
+    "officePhone": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 9,
+      "emptyFieldTotal": 9,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 21,
+      "ocrValueTotal": 21,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 21,
+      "populatedFieldTotal": 21
+    },
+    "website": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 30,
+      "allFieldTotal": 30,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 9,
+      "emptyFieldTotal": 9,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 21,
+      "ocrValueTotal": 21,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 21,
+      "populatedFieldTotal": 21
+    }
+  },
+  "byLanguage": {
+    "bilingual": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 90,
+      "allFieldTotal": 90,
+      "cases": 10,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 14,
+      "emptyFieldTotal": 14,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 76,
+      "ocrValueTotal": 76,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 76,
+      "populatedFieldTotal": 76
+    },
+    "en": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 90,
+      "allFieldTotal": 90,
+      "cases": 10,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 16,
+      "emptyFieldTotal": 16,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 74,
+      "ocrValueTotal": 74,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 74,
+      "populatedFieldTotal": 74
+    },
+    "zh": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 90,
+      "allFieldTotal": 90,
+      "cases": 10,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 16,
+      "emptyFieldTotal": 16,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 74,
+      "ocrValueTotal": 74,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 74,
+      "populatedFieldTotal": 74
+    }
+  },
+  "cases": [
+    {
+      "correctedRecognizedText": "林晓\n产品经理\n星河示例科技\n手机：+86 138 0000 0001\n传真：021-5556-1001\n邮箱：user01@example.com\n网站：www.example.com/card-01\n地址：示例市创新路11号",
+      "didCorrectPerspective": true,
+      "difficulty": "easy",
+      "durationMilliseconds": 2488,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路11号",
+          "expected": "示例市创新路 11 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "星河示例科技",
+          "expected": "星河示例科技",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user01@example.com",
+          "expected": "user01@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1001",
+          "expected": "021-5556-1001",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "产品经理",
+          "expected": "产品经理",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0001",
+          "expected": "+86 138 0000 0001",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "林晓",
+          "expected": "林晓",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "www.example.com/card-01",
+          "expected": "www.example.com/card-01",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_001",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "林晓\n产品经理\n星河示例科技\n手机：+86 138 0000 0001\n传真：021-5556-1001\n邮箱：user01@example.com\n网站：www.example.com/card-01\n地址：示例市创新路11号",
+      "recognitionSucceeded": true,
+      "recognizedText": "林晓\n产品经理\n星河示例科技\n手机：+86 138 0000 0001\n传真：021-5556-1001\n邮箱：user01@example.com\n网站：www.example.com/card-01\n地址：示例市创新路11号",
+      "scenario": "clean_light",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "easy",
+      "durationMilliseconds": 1044,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路12号",
+          "expected": "示例市创新路 12 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "远山创意实验室",
+          "expected": "远山创意实验室",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user02@example.com",
+          "expected": "user02@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "iOS 工程师",
+          "expected": "iOS 工程师",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0002",
+          "expected": "+86 138 0000 0002",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "陈宇",
+          "expected": "陈宇",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1002",
+          "expected": "021-5555-1002",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-02",
+          "expected": "www.example.com/card-02",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_002",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "陈宇\n手机：+86 138 0000 0002\niOS 工程师\n座机：021-5555-1002\n远山创意实验室\n邮箱：user02@example.com\n网站：www.example.com/card-02\n地址：示例市创新路12号",
+      "recognitionSucceeded": true,
+      "recognizedText": "陈宇\n手机：+86 138 0000 0002\niOS 工程师\n座机：021-5555-1002\n远山创意实验室\n邮箱：user02@example.com\n网站：www.example.com/card-02\n地址：示例市创新路12号",
+      "scenario": "clean_split",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "周宁\n视觉设计师\n蓝桥产品工作室\n手机：+86 138 0000 0003\n座机：021-5555-1003\n传真：021-5556-1003\n邮箱：user03@example.com\n网站：www.example.com/card-03\n地址：示例市创新路13号",
+      "didCorrectPerspective": true,
+      "difficulty": "easy",
+      "durationMilliseconds": 1824,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路13号",
+          "expected": "示例市创新路 13 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "蓝桥产品工作室",
+          "expected": "蓝桥产品工作室",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user03@example.com",
+          "expected": "user03@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1003",
+          "expected": "021-5556-1003",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "视觉设计师",
+          "expected": "视觉设计师",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0003",
+          "expected": "+86 138 0000 0003",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "周宁",
+          "expected": "周宁",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1003",
+          "expected": "021-5555-1003",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-03",
+          "expected": "www.example.com/card-03",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_003",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "周宁\n视觉设计师\n蓝桥产品工作室\n手机：+86 138 0000 0003\n座机：021-5555-1003\n传真：021-5556-1003\n邮箱：user03@example.com\n网站：www.example.com/card-03\n地址：示例市创新路13号",
+      "recognitionSucceeded": true,
+      "recognizedText": "周宁\n视觉设计师\n蓝桥产品工作室\n手机：+86 138 0000 0003\n座机：021-5555-1003\n传真：021-5556-1003\n邮箱：user03@example.com\n网站：www.example.com/card-03\n地址：示例市创新路13号",
+      "scenario": "clean_center",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "easy",
+      "durationMilliseconds": 960,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路14号",
+          "expected": "示例市创新路 14 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "email": {
+          "actual": "user04@example.com",
+          "expected": "user04@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0004",
+          "expected": "+86 138 0000 0004",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "苏然",
+          "expected": "苏然",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_004",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "苏然\n手机：+86 138 0000 0004\n邮箱：user04@example.com\n地址：示例市创新路14号",
+      "recognitionSucceeded": true,
+      "recognizedText": "苏然\n手机：+86 138 0000 0004\n邮箱：user04@example.com\n地址：示例市创新路14号",
+      "scenario": "clean_missing_fields",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "easy",
+      "durationMilliseconds": 1072,
+      "fields": {
+        "address": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "company": {
+          "actual": "云帆设计事务所",
+          "expected": "云帆设计事务所",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user05@example.com",
+          "expected": "user05@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1005",
+          "expected": "021-5556-1005",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "客户顾问",
+          "expected": "客户顾问",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0005",
+          "expected": "+86 138 0000 0005",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "王澈",
+          "expected": "王澈",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1005",
+          "expected": "021-5555-1005",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-05",
+          "expected": "www.example.com/card-05",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_005",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "王澈\n客户顾问\n云帆设计事务所\n手机：+86 138 0000 0005\n座机：021-5555-1005\n传真：021-5556-1005\n邮箱：user05@example.com\n网站：www.example.com/card-05",
+      "recognitionSucceeded": true,
+      "recognizedText": "王澈\n客户顾问\n云帆设计事务所\n手机：+86 138 0000 0005\n座机：021-5555-1005\n传真：021-5556-1005\n邮箱：user05@example.com\n网站：www.example.com/card-05",
+      "scenario": "clean_dark_card",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "李安\n手机：+86 138 0000 0006\n移动端开发工程师\n座机：021-5555-1006\n松林移动实验室\n邮箱：user06@example.com\n网站：www.example.com/card-06\n地址：示例市创新路16号",
+      "didCorrectPerspective": true,
+      "difficulty": "easy",
+      "durationMilliseconds": 1695,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路16号",
+          "expected": "示例市创新路 16 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "松林移动实验室",
+          "expected": "松林移动实验室",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user06@example.com",
+          "expected": "user06@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "移动端开发工程师",
+          "expected": "移动端开发工程师",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0006",
+          "expected": "+86 138 0000 0006",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "李安",
+          "expected": "李安",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1006",
+          "expected": "021-5555-1006",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-06",
+          "expected": "www.example.com/card-06",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_006",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "李安\n手机：+86 138 0000 0006\n移动端开发工程师\n座机：021-5555-1006\n松林移动实验室\n邮箱：user06@example.com\n网站：www.example.com/card-06\n地址：示例市创新路16号",
+      "recognitionSucceeded": true,
+      "recognizedText": "李安\n手机：+86 138 0000 0006\n移动端开发工程师\n座机：021-5555-1006\n松林移动实验室\n邮箱：user06@example.com\n网站：www.example.com/card-06\n地址：示例市创新路16号",
+      "scenario": "clean_bilingual",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "赵晨\n交互设计师\n白塔交互工作室\n手机：+86 138 0000 0007\n邮箱：user07@example.com\n网站：www.example.com/card-07\n地址：示例市创新路17号",
+      "didCorrectPerspective": true,
+      "difficulty": "medium",
+      "durationMilliseconds": 1672,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路17号",
+          "expected": "示例市创新路 17 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "白塔交互工作室",
+          "expected": "白塔交互工作室",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user07@example.com",
+          "expected": "user07@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "交互设计师",
+          "expected": "交互设计师",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0007",
+          "expected": "+86 138 0000 0007",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "赵晨",
+          "expected": "赵晨",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "www.example.com/card-07",
+          "expected": "www.example.com/card-07",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_007",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "赵晨\n交互设计师\n白塔交互工作室\n手机：+86 138 0000 0007\n邮箱：user07@example.com\n网站：www.example.com/card-07\n地址：示例市创新路17号",
+      "recognitionSucceeded": true,
+      "recognizedText": "赵晨\n交互设计师\n白塔交互工作室\n手机：+86 138 0000 0007\n邮箱：user07@example.com\n网站：www.example.com/card-07\n地址：示例市创新路17号",
+      "scenario": "rotate_minus_3",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "medium",
+      "durationMilliseconds": 954,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路18号",
+          "expected": "示例市创新路 18 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "微光咨询",
+          "expected": "微光咨询",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user08@example.com",
+          "expected": "user08@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1008",
+          "expected": "021-5556-1008",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "研究员",
+          "expected": "研究员",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0008",
+          "expected": "+86 138 0000 0008",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "何静",
+          "expected": "何静",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1008",
+          "expected": "021-5555-1008",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_008",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "手机：+86 138 0000 0008\n何静\n座机：021-5555-1008\n研究员\n微光咨询\n传真：021-5556-1008\n邮箱：user08@example.com\n地址：示例市创新路18号",
+      "recognitionSucceeded": true,
+      "recognizedText": "手机：+86 138 0000 0008\n何静\n座机：021-5555-1008\n研究员\n微光咨询\n传真：021-5556-1008\n邮箱：user08@example.com\n地址：示例市创新路18号",
+      "scenario": "rotate_plus_5",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "孙悦\n项目主管\n方舟示例网络\n手机：+86 138 0000 0009\n座机：021-5555-1009\n地址：示例市创新路19号",
+      "didCorrectPerspective": true,
+      "difficulty": "medium",
+      "durationMilliseconds": 1586,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路19号",
+          "expected": "示例市创新路 19 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "方舟示例网络",
+          "expected": "方舟示例网络",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "项目主管",
+          "expected": "项目主管",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0009",
+          "expected": "+86 138 0000 0009",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "孙悦",
+          "expected": "孙悦",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1009",
+          "expected": "021-5555-1009",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_009",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "孙悦\n项目主管\n方舟示例网络\n手机：+86 138 0000 0009\n座机：021-5555-1009\n地址：示例市创新路19号",
+      "recognitionSucceeded": true,
+      "recognizedText": "孙悦\n项目主管\n方舟示例网络\n手机：+86 138 0000 0009\n座机：021-5555-1009\n地址：示例市创新路19号",
+      "scenario": "rotate_minus_8",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "medium",
+      "durationMilliseconds": 995,
+      "fields": {
+        "address": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "company": {
+          "actual": "新叶创新中心",
+          "expected": "新叶创新中心",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user10@example.com",
+          "expected": "user10@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1010",
+          "expected": "021-5556-1010",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "技术总监",
+          "expected": "技术总监",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0010",
+          "expected": "+86 138 0000 0010",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "郑航",
+          "expected": "郑航",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1010",
+          "expected": "021-5555-1010",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-10",
+          "expected": "www.example.com/card-10",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_010",
+      "issues": [],
+      "language": "zh",
+      "originalRecognizedText": "郑航\n技术总监\n新叶创新中心\n手机：+86 138 0000 0010\n座机：021-5555-1010\n传真：021-5556-1010\n邮箱：user10@example.com\n网站：www.example.com/card-10",
+      "recognitionSucceeded": true,
+      "recognizedText": "郑航\n技术总监\n新叶创新中心\n手机：+86 138 0000 0010\n座机：021-5555-1010\n传真：021-5556-1010\n邮箱：user10@example.com\n网站：www.example.com/card-10",
+      "scenario": "rotate_plus_10",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "Avery Stone\nNorthstar Example Labs\nWebsite: www.example.com/card-11\nAddress: 111 Example Avenue, Test City\nProduct Designer\nMobile： +1 415 555 1011\nOffce： +1212 555 2011\nEmail: user11@example.com",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 1754,
+      "fields": {
+        "address": {
+          "actual": "111 Example Avenue, Test City",
+          "expected": "111 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Northstar Example Labs",
+          "expected": "Northstar Example Labs",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user11@example.com",
+          "expected": "user11@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "Product Designer",
+          "expected": "Product Designer",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1011",
+          "expected": "+1 415 555 1011",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Avery Stone",
+          "expected": "Avery Stone",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "+1 212 555 2011",
+          "expected": "+1 212 555 2011",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-11",
+          "expected": "www.example.com/card-11",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_011",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Avery Stone\nNorthstar Example Labs\nWebsite: www.example.com/card-11\nAddress: 111 Example Avenue, Test City\nProduct Designer\nMobile： +1 415 555 1011\nOffice： +1 212 555 2011\nEmail: user11@example.com",
+      "recognitionSucceeded": true,
+      "recognizedText": "Avery Stone\nNorthstar Example Labs\nWebsite: www.example.com/card-11\nAddress: 111 Example Avenue, Test City\nProduct Designer\nMobile： +1 415 555 1011\nOffice： +1 212 555 2011\nEmail: user11@example.com",
+      "scenario": "rotate_90",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 947,
+      "fields": {
+        "address": {
+          "actual": "112 Example Avenue, Test City",
+          "expected": "112 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Harborline Studio",
+          "expected": "Harborline Studio",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user12@example.com",
+          "expected": "user12@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "+1 646 555 3012",
+          "expected": "+1 646 555 3012",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "Engineering Manager",
+          "expected": "Engineering Manager",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1012",
+          "expected": "+1 415 555 1012",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Jordan Lee",
+          "expected": "Jordan Lee",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "Offce： +1 212 555 2012",
+          "expected": "+1 212 555 2012",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_012",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Address: 112 Example Avenue, Test City\nEmail: user12@example.com\nFax： +1 646 555 3012\nHarborline Studio\nOffce： +1 212 555 2012\nEngineering Manager\nMobile： +1 415 555 1012\nJordan Lee",
+      "recognitionSucceeded": true,
+      "recognizedText": "Address: 112 Example Avenue, Test City\nEmail: user12@example.com\nFax： +1 646 555 3012\nHarborline Studio\nOffce： +1 212 555 2012\nEngineering Manager\nMobile： +1 415 555 1012\nJordan Lee",
+      "scenario": "rotate_180",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "Morgan Reed\nResearch Analyst\nCedar Test Systems\nMobile： +1 415 555 1013\nEmail: user13@example.com\nWebsite: www.example.com/card-13\nAddress: 113 Example Avenue, Test City",
+      "didCorrectPerspective": false,
+      "difficulty": "medium",
+      "durationMilliseconds": 1644,
+      "fields": {
+        "address": {
+          "actual": "113 Example Avenue, Test City",
+          "expected": "113 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Cedar Test Systems",
+          "expected": "Cedar Test Systems",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user13@example.com",
+          "expected": "user13@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "Research Analyst",
+          "expected": "Research Analyst",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1013",
+          "expected": "+1 415 555 1013",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Morgan Reed",
+          "expected": "Morgan Reed",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "www.example.com/card-13",
+          "expected": "www.example.com/card-13",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_013",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Morgan Reed\nResearch Analyst\nCedar Test Systems\nMobile： +1 415 555 1013\nEmail: user13@example.com\nWebsite: wwww.example.com/card-13\nAddress: 113 Example Avenue, Test City",
+      "recognitionSucceeded": true,
+      "recognizedText": "Morgan Reed\nResearch Analyst\nCedar Test Systems\nMobile： +1 415 555 1013\nEmail: user13@example.com\nWebsite: wwww.example.com/card-13\nAddress: 113 Example Avenue, Test City",
+      "scenario": "perspective_left",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "Taylor Quinn\nMobile： +1 415 555 1014\nOffce： +1 212 555 2014\nBlue Orbit Design\nEmail: user14@example.com\nWebsite: www.example.com/card-14\nAddress: 114 Example Avenue, Test City",
+      "didCorrectPerspective": true,
+      "difficulty": "medium",
+      "durationMilliseconds": 1676,
+      "fields": {
+        "address": {
+          "actual": "114 Example Avenue, Test City",
+          "expected": "114 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Blue Orbit Design",
+          "expected": "Blue Orbit Design",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user14@example.com",
+          "expected": "user14@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1014",
+          "expected": "+1 415 555 1014",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Taylor Quinn",
+          "expected": "Taylor Quinn",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "Offce： +1 212 555 2014",
+          "expected": "+1 212 555 2014",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-14",
+          "expected": "www.example.com/card-14",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_014",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Taylor Quinn\nMobile： +1415 555 1014\nOffice： +1 212 555 2014\nBlue Orbit Design\nEmail:user14@example.com\nWebsite: www.example.com/card-14\nAddress: 114 Example Avenue, Test City",
+      "recognitionSucceeded": true,
+      "recognizedText": "Taylor Quinn\nMobile： +1 415 555 1014\nOffce： +1 212 555 2014\nBlue Orbit Design\nEmail: user14@example.com\nWebsite: www.example.com/card-14\nAddress: 114 Example Avenue, Test City",
+      "scenario": "perspective_right",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "Casey Park\nSolutions Consultant\nSample Peak Consulting\nMobile： +1415 555 1015\nOffice： +1 212 555 2015\nFax： +1646 555 3015\nEmail: user15@example.com\nWebsite: www.example.com/card-15",
+      "didCorrectPerspective": false,
+      "difficulty": "medium",
+      "durationMilliseconds": 1646,
+      "fields": {
+        "address": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "company": {
+          "actual": "Sample Peak Consulting",
+          "expected": "Sample Peak Consulting",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user15@example.com",
+          "expected": "user15@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "+1 646 555 3015",
+          "expected": "+1 646 555 3015",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "Solutions Consultant",
+          "expected": "Solutions Consultant",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1015",
+          "expected": "+1 415 555 1015",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Casey Park",
+          "expected": "Casey Park",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "Ofhce： +1 212 555 2015",
+          "expected": "+1 212 555 2015",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-15",
+          "expected": "www.example.com/card-15",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_015",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Casey Park\nSolutions Consultant\nSample Peak Consulting\nMobile： +1 415 555 1015\nOfhce： +1 212 555 2015\nFax： +1 646 555 3015\nEmail: user15@example.com\nWebsite: www.example.com/card-15",
+      "recognitionSucceeded": true,
+      "recognizedText": "Casey Park\nSolutions Consultant\nSample Peak Consulting\nMobile： +1 415 555 1015\nOfhce： +1 212 555 2015\nFax： +1 646 555 3015\nEmail: user15@example.com\nWebsite: www.example.com/card-15",
+      "scenario": "perspective_top_narrow",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "medium",
+      "durationMilliseconds": 956,
+      "fields": {
+        "address": {
+          "actual": "116 Example Avenue, Test City",
+          "expected": "116 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Riverbend Product Lab",
+          "expected": "Riverbend Product Lab",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user16@example.com",
+          "expected": "user16@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "Mobile Engineer",
+          "expected": "Mobile Engineer",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1016",
+          "expected": "+1 415 555 1016",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Riley Chen",
+          "expected": "Riley Chen",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_016",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Riley Chen\nMobile Engineer\nRiverbend Product Lab\nMobile： +1 415 555 1016\nEmail: user16@example.com\nAddress: 116 Example Avenue, Test City",
+      "recognitionSucceeded": true,
+      "recognizedText": "Riley Chen\nMobile Engineer\nRiverbend Product Lab\nMobile： +1 415 555 1016\nEmail: user16@example.com\nAddress: 116 Example Avenue, Test City",
+      "scenario": "perspective_bottom_narrow",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "Jamie Lin\nUX Researcher\nAtlas Example Works\nMobile： +1415 555 1017\nOfhce： +1 212 555 2017\nEmail: user17@example.com\nWebsite: www.example.com/card-17\nAddress: 117 Example Avenue, Test City",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 1514,
+      "fields": {
+        "address": {
+          "actual": "117 Example Avenue, Test City",
+          "expected": "117 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Atlas Example Works",
+          "expected": "Atlas Example Works",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user17@example.com",
+          "expected": "user17@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "UX Researcher",
+          "expected": "UX Researcher",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1017",
+          "expected": "+1 415 555 1017",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Jamie Lin",
+          "expected": "Jamie Lin",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "+1 212 555 2017",
+          "expected": "+1 212 555 2017",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-17",
+          "expected": "www.example.com/card-17",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_017",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Jamie Lin\nUX Researcher\nAtlas Example Works\nMobile： +1 415 555 1017\nOffice： +1 212 555 2017\nEmail:user17@example.com\nWebsite: www.example.com/card-17\nAddress: 117 Example Avenue, Test City",
+      "recognitionSucceeded": true,
+      "recognizedText": "Jamie Lin\nUX Researcher\nAtlas Example Works\nMobile： +1 415 555 1017\nOffice： +1 212 555 2017\nEmail:user17@example.com\nWebsite: www.example.com/card-17\nAddress: 117 Example Avenue, Test City",
+      "scenario": "perspective_keystone",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "Cameron Wu\nMobile： +1 415 555 1018\nProduct Lead\nOffce： +1 212 555 2018\nPaper Kite Mobile\nFax： +1 646 555 3018\nEmail: user18@example.com\nWebsite: www.example.com/card-18\nAddress: 118 Example Avenue, Test City",
+      "didCorrectPerspective": true,
+      "difficulty": "hard",
+      "durationMilliseconds": 1659,
+      "fields": {
+        "address": {
+          "actual": "118 Example Avenue, Test City",
+          "expected": "118 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Paper Kite Mobile",
+          "expected": "Paper Kite Mobile",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user18@example.com",
+          "expected": "user18@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "+1 646 555 3018",
+          "expected": "+1 646 555 3018",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "Product Lead",
+          "expected": "Product Lead",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1018",
+          "expected": "+1 415 555 1018",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Cameron Wu",
+          "expected": "Cameron Wu",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "Offce： +1 212 555 2018",
+          "expected": "+1 212 555 2018",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-18",
+          "expected": "www.example.com/card-18",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_018",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Cameron Wu\nProduct Lead\nPaper Kite Mobile\nMobile： +1415 555 1018\nOffce： +1 212 555 2018\nFax： +1 646 555 3018\nEmail: user18@example.com\nWebsite:www.example.com/card-18\nAddress: 118 Example Avenue, Test City",
+      "recognitionSucceeded": true,
+      "recognizedText": "Cameron Wu\nMobile： +1 415 555 1018\nProduct Lead\nOffce： +1 212 555 2018\nPaper Kite Mobile\nFax： +1 646 555 3018\nEmail: user18@example.com\nWebsite: www.example.com/card-18\nAddress: 118 Example Avenue, Test City",
+      "scenario": "perspective_strong",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "Robin Hale\nAccount Director\nMobile： +1 415 555 1019\nEmail: user19@example.com\nWebsite: www.example.com/card-19\nAddress: 119 Example Avenue, Test City",
+      "didCorrectPerspective": true,
+      "difficulty": "medium",
+      "durationMilliseconds": 1661,
+      "fields": {
+        "address": {
+          "actual": "119 Example Avenue, Test City",
+          "expected": "119 Example Avenue, Test City",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "email": {
+          "actual": "user19@example.com",
+          "expected": "user19@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "Account Director",
+          "expected": "Account Director",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1019",
+          "expected": "+1 415 555 1019",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Robin Hale",
+          "expected": "Robin Hale",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "www.example.com/card-19",
+          "expected": "www.example.com/card-19",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_019",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Robin Hale\nAccount Director\nMobile： +1 415 555 1019\nEmail: user19@example.com\nWebsite:www.example.com/card-19\nAddress: 119 Example Avenue, Test City",
+      "recognitionSucceeded": true,
+      "recognizedText": "Robin Hale\nAccount Director\nMobile： +1 415 555 1019\nEmail: user19@example.com\nWebsite: www.example.com/card-19\nAddress: 119 Example Avenue, Test City",
+      "scenario": "soft_shadow",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "medium",
+      "durationMilliseconds": 932,
+      "fields": {
+        "address": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "company": {
+          "actual": "Placeholder Ventures",
+          "expected": "Placeholder Ventures",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user20@example.com",
+          "expected": "user20@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "+1 646 555 3020",
+          "expected": "+1 646 555 3020",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "Technical Advisor",
+          "expected": "Technical Advisor",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+1 415 555 1020",
+          "expected": "+1 415 555 1020",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Devon Shaw",
+          "expected": "Devon Shaw",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "+1 212 555 2020",
+          "expected": "+1 212 555 2020",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_020",
+      "issues": [],
+      "language": "en",
+      "originalRecognizedText": "Devon Shaw\nMobile： +1 415 555 1020\nTechnical Advisor\nOffice： +1 212 555 2020\nPlaceholder Ventures\nFax：+1 646 555 3020\nEmail: user20@example.com",
+      "recognitionSucceeded": true,
+      "recognizedText": "Devon Shaw\nMobile： +1 415 555 1020\nTechnical Advisor\nOffice： +1 212 555 2020\nPlaceholder Ventures\nFax：+1 646 555 3020\nEmail: user20@example.com",
+      "scenario": "hard_shadow",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "顾岚 GU LAN\n产品设计师 Product Designer\n山海 Example Lab\n手机 / Mobile： +86 138 0000 0021\n座机 / Office: 021-5555-1021\n邮箱 / Email:user21@example.com\n网站 / Web: www.example.com/card-21\n地址 / Address：示例市创新路 31号",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 1669,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路31号",
+          "expected": "示例市创新路 31 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "山海 Example Lab",
+          "expected": "山海 Example Lab",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user21@example.com",
+          "expected": "user21@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "产品设计师 Product Designer",
+          "expected": "产品设计师 Product Designer",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0021|",
+          "expected": "+86 138 0000 0021",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "顾岚 GU LAN",
+          "expected": "顾岚 GU LAN",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1021",
+          "expected": "021-5555-1021",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-21",
+          "expected": "www.example.com/card-21",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_021",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "顾岚 GU LAN\n产品设计师 Product Designer\n山海 Example Lab\n手机 / Mobile： +86 138 0000 0021|\n座机 / Office: 021-5555-1021\n邮箱 / Email: user21@example.com\n网站 / Web:www.example.com/card-21\n地址 / Address： 示例市创新路31号",
+      "recognitionSucceeded": true,
+      "recognizedText": "顾岚 GU LAN\n产品设计师 Product Designer\n山海 Example Lab\n手机 / Mobile： +86 138 0000 0021|\n座机 / Office: 021-5555-1021\n邮箱 / Email: user21@example.com\n网站 / Web:www.example.com/card-21\n地址 / Address： 示例市创新路31号",
+      "scenario": "low_contrast",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "韩松 HAN SONG\n软件工程师 Software Engineer\n青石 Sample Studio\n手机 / Mobile： +86 138 0000 0022\n传真 / Fax:021-5556-1022\n邮箱 / Email: user22@example.com\n网站 /Web:www.example.com/card-22\n地址 / Address： 示例市创新路32号",
+      "didCorrectPerspective": true,
+      "difficulty": "medium",
+      "durationMilliseconds": 1731,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路32号",
+          "expected": "示例市创新路 32 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "青石 Sample Studio",
+          "expected": "青石 Sample Studio",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user22@example.com",
+          "expected": "user22@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1022",
+          "expected": "021-5556-1022",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "软件工程师 Software Engineer",
+          "expected": "软件工程师 Software Engineer",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0022",
+          "expected": "+86 138 0000 0022",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "韩松 HAN SONG",
+          "expected": "韩松 HAN SONG",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "www.example.com/card-22",
+          "expected": "www.example.com/card-22",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_022",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "韩松 HAN SONG\n软件工程师 Software Engineer\n青石 Sample Studio\n手机 / Mobile： +86 138 0000 0022\n传真 / Fax:021-5556-1022\n邮箱 / Email: user22@example.com\n网站 /Web: www.example.com/card-22\n地址/ Address：示例市创新路32号",
+      "recognitionSucceeded": true,
+      "recognizedText": "韩松 HAN SONG\n软件工程师 Software Engineer\n青石 Sample Studio\n手机 / Mobile： +86 138 0000 0022\n传真 / Fax:021-5556-1022\n邮箱 / Email: user22@example.com\n网站 /Web:www.example.com/card-22\n地址 / Address： 示例市创新路32号",
+      "scenario": "dark_scene",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 958,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路33号",
+          "expected": "示例市创新路 33 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "光点 Test Works",
+          "expected": "光点 Test Works",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user23@example.com",
+          "expected": "user23@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "研究顾问 Research Consultant",
+          "expected": "研究顾问 Research Consultant",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0023",
+          "expected": "+86 138 0000 0023",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "沈月 SHEN YUE",
+          "expected": "沈月 SHEN YUE",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1023",
+          "expected": "021-5555-1023",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-23",
+          "expected": "www.example.com/card-23",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_023",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "沈月 SHEN YUE\n研究顾问 Research Consultant\n光点 Test Works\n手机 / Mobile： +86 138 0000 0023\n座机 / Office:021-5555-1023\n邮箱 / Email: user23@example.com\n网站 /web:www.example.com/card-23\n地址 / Address： 示例市创新路33号",
+      "recognitionSucceeded": true,
+      "recognizedText": "沈月 SHEN YUE\n研究顾问 Research Consultant\n光点 Test Works\n手机 / Mobile： +86 138 0000 0023\n座机 / Office:021-5555-1023\n邮箱 / Email: user23@example.com\n网站 /web:www.example.com/card-23\n地址 / Address： 示例市创新路33号",
+      "scenario": "occluded_corner",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "陆川| LU CHUAN\n手机 / Mobile：+86 138 0000 0024\n创意总监 Creative Director\n座机 / Offce:021-5555-1024\n北岸 Example Design\n地址 / Address：示例市创新路34号",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 1643,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路34号",
+          "expected": "示例市创新路 34 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "北岸 Example Design",
+          "expected": "北岸 Example Design",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "创意总监 Creative Director",
+          "expected": "创意总监 Creative Director",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0024",
+          "expected": "+86 138 0000 0024",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "陆川 LU CHUAN",
+          "expected": "陆川 LU CHUAN",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1024",
+          "expected": "021-5555-1024",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_024",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "陆川 LU CHUAN\n手机 / Mobile： +86 138 0000 0024\n创意总监 Creative Director\n座机 / Office: 021-5555-1024\n北岸 Example Design\n地址 / Address： 示例市创新路34号",
+      "recognitionSucceeded": true,
+      "recognizedText": "陆川 LU CHUAN\n手机 / Mobile： +86 138 0000 0024\n创意总监 Creative Director\n座机 / Office: 021-5555-1024\n北岸 Example Design\n地址 / Address： 示例市创新路34号",
+      "scenario": "occluded_center",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "叶青 YE QING\n项目经理 Project Manager\n墨云 Sample Systems\n手机 / Mobile： +86 138 0000 0025\n传真/ Fax:021-5556-1025\n邮箱 / Email: user25@example.com\n网站 / web:www.example.com/card-25",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 1646,
+      "fields": {
+        "address": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "company": {
+          "actual": "墨云 Sample Systems",
+          "expected": "墨云 Sample Systems",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user25@example.com",
+          "expected": "user25@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1025",
+          "expected": "021-5556-1025",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "项目经理 Project Manager",
+          "expected": "项目经理 Project Manager",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0025",
+          "expected": "+86 138 0000 0025",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "叶青 YE QING",
+          "expected": "叶青 YE QING",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "www.example.com/card-25",
+          "expected": "www.example.com/card-25",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_025",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "叶青 YE QING\n项目经理 Project Manager\n墨云 Sample Systems\n手机 / Mobile： +86 138 0000 0025\n传真 / Fax:021-5556-1025\n邮箱 / Email: user25@example.com\n网站 /Web: www.example.com/card-25",
+      "recognitionSucceeded": true,
+      "recognizedText": "叶青 YE QING\n项目经理 Project Manager\n墨云 Sample Systems\n手机 / Mobile： +86 138 0000 0025\n传真 / Fax:021-5556-1025\n邮箱 / Email: user25@example.com\n网站 /Web: www.example.com/card-25",
+      "scenario": "cropped_edge",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "Mia Zhou 周米娅\n手机 / Mobile： +86 138 0000 0026\nUX Designer 体验设计师\n座机 / Office: 021-5555-1026\nMosaic 示例研究所\n邮箱 / Email: user26@example.com\n网站 / Web: www.example.com/card-26\n地址 / Address： 示例市创新路36号",
+      "didCorrectPerspective": true,
+      "difficulty": "medium",
+      "durationMilliseconds": 1700,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路36号",
+          "expected": "示例市创新路 36 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Mosaic 示例研究所",
+          "expected": "Mosaic 示例研究所",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user26@example.com",
+          "expected": "user26@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "UX Designer 体验设计师",
+          "expected": "UX Designer 体验设计师",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0026",
+          "expected": "+86 138 0000 0026",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Mia Zhou 周米娅",
+          "expected": "Mia Zhou 周米娅",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1026",
+          "expected": "021-5555-1026",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-26",
+          "expected": "www.example.com/card-26",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_026",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "Mia Zhou 周米娅\n手机 / Mobile： +86 138 0000 0026\nUX Designer 体验设计师\n座机 / Ofhce: 021-5555-1026\nMosaic 示例研究所\n邮箱 / Email: user26@example.com\n网站 / Web: www.example.com/card-26\n地址 / Address：示例市创新路36号",
+      "recognitionSucceeded": true,
+      "recognizedText": "Mia Zhou 周米娅\n手机 / Mobile： +86 138 0000 0026\nUX Designer 体验设计师\n座机 / Office: 021-5555-1026\nMosaic 示例研究所\n邮箱 / Email: user26@example.com\n网站 / Web: www.example.com/card-26\n地址 / Address： 示例市创新路36号",
+      "scenario": "wood_desk",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "Noah Xu 徐诺\nDeveloper 开发工程师\nNimbus 测试工作室\n手机 / Mobile： +86 138 0000 0027\n座机 / Offce: 021-5555-1027\n传真 / Fax:021-5556-1027\n邮箱 / Email: user27@example.com\n网站 / Web: www.example.com/card-27\n地址 / Address：示例市创新路37号",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 1730,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路37号",
+          "expected": "示例市创新路 37 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Nimbus 测试工作室",
+          "expected": "Nimbus 测试工作室",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user27@example.com",
+          "expected": "user27@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1027",
+          "expected": "021-5556-1027",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "Developer 开发工程师",
+          "expected": "Developer 开发工程师",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0027",
+          "expected": "+86 138 0000 0027",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Noah Xu 徐诺",
+          "expected": "Noah Xu 徐诺",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1027",
+          "expected": "021-5555-1027",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-27",
+          "expected": "www.example.com/card-27",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_027",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "Noah Xu\n徐诺\nDeveloper 开发工程师\nNimbus 测试工作室\n手机 / Mobile： +86 138 0000 0027\n座机 / Offce:021-5555-1027\n传真 / Fax:021-5556-1027\n邮箱 / Email: user27@example.com\n网站 / Web: www.example.com/card-27\n地址 / Address： 示例市创新路37号",
+      "recognitionSucceeded": true,
+      "recognizedText": "Noah Xu\n徐诺\nDeveloper 开发工程师\nNimbus 测试工作室\n手机 / Mobile： +86 138 0000 0027\n座机 / Offce:021-5555-1027\n传真 / Fax:021-5556-1027\n邮箱 / Email: user27@example.com\n网站 / Web: www.example.com/card-27\n地址 / Address： 示例市创新路37号",
+      "scenario": "patterned_desk",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 936,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路38号",
+          "expected": "示例市创新路 38 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Pinecone 示例科技",
+          "expected": "Pinecone 示例科技",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user28@example.com",
+          "expected": "user28@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "jobTitle": {
+          "actual": "Analyst 数据分析师",
+          "expected": "Analyst 数据分析师",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0028",
+          "expected": "+86 138 0000 0028",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Iris Fang 方艾",
+          "expected": "Iris Fang 方艾",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_028",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "Iris Fang 方艾\nAnalyst 数据分析师\nPinecone 示例科技\n手机 / Mobile： +86 138 0000 0028\n邮箱 / Email: user28@example.com\n地址 / Address：示例市创新路38号",
+      "recognitionSucceeded": true,
+      "recognizedText": "Iris Fang 方艾\nAnalyst 数据分析师\nPinecone 示例科技\n手机 / Mobile： +86 138 0000 0028\n邮箱 / Email: user28@example.com\n地址 / Address：示例市创新路38号",
+      "scenario": "desk_clutter",
+      "selectedSource": "original"
+    },
+    {
+      "correctedRecognizedText": "Leo Tan 谭乐\nConsultant 解决方案顾问\nLumen 测试中心\n手机 / Mobile： +86 138 0000 0029\n座机 / Ofhce: 021-5555-1029\n传真 / Fax: 021-5556-1029\n邮箱 / Email: user29@example.com\n网站 / Web:www.example.com/card-29\n地址 / Address： 示例市创新路39号",
+      "didCorrectPerspective": true,
+      "difficulty": "hard",
+      "durationMilliseconds": 1729,
+      "fields": {
+        "address": {
+          "actual": "示例市创新路39号",
+          "expected": "示例市创新路 39 号",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "company": {
+          "actual": "Lumen 测试中心",
+          "expected": "Lumen 测试中心",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user29@example.com",
+          "expected": "user29@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1029",
+          "expected": "021-5556-1029",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "Consultant 解决方案顾问",
+          "expected": "Consultant 解决方案顾问",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0029",
+          "expected": "+86 138 0000 0029",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Leo Tan 谭乐",
+          "expected": "Leo Tan 谭乐",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1029",
+          "expected": "021-5555-1029",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "www.example.com/card-29",
+          "expected": "www.example.com/card-29",
+          "matched": true,
+          "ocrContainsExpected": true
+        }
+      },
+      "id": "card_029",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "Leo Tan 谭乐\nConsultant 解决方案顾问\nLumen 测试中心\n手机 / Mobile： +86 138 0000 0029\n座机 / Ofhce: 021-5555-1029\n传真/ Fax: 021-5556-1029\n邮箱 / Email: user29@example.com\n网站 / Web:www.example.com/card-29\n地址 / Address： 示例市创新路39号",
+      "recognitionSucceeded": true,
+      "recognizedText": "Leo Tan 谭乐\nConsultant 解决方案顾问\nLumen 测试中心\n手机 / Mobile： +86 138 0000 0029\n座机 / Ofhce: 021-5555-1029\n传真 / Fax: 021-5556-1029\n邮箱 / Email: user29@example.com\n网站 / Web:www.example.com/card-29\n地址 / Address： 示例市创新路39号",
+      "scenario": "blur_noise_rotate",
+      "selectedSource": "corrected"
+    },
+    {
+      "correctedRecognizedText": "",
+      "didCorrectPerspective": false,
+      "difficulty": "hard",
+      "durationMilliseconds": 929,
+      "fields": {
+        "address": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        },
+        "company": {
+          "actual": "Orbit 中文实验室",
+          "expected": "Orbit 中文实验室",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "email": {
+          "actual": "user30@example.com",
+          "expected": "user30@example.com",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "faxPhone": {
+          "actual": "021-5556-1030",
+          "expected": "021-5556-1030",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "jobTitle": {
+          "actual": "Director 技术总监",
+          "expected": "Director 技术总监",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "mobilePhone": {
+          "actual": "+86 138 0000 0030",
+          "expected": "+86 138 0000 0030",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "name": {
+          "actual": "Nina Guo郭宁",
+          "expected": "Nina Guo 郭宁",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "officePhone": {
+          "actual": "021-5555-1030",
+          "expected": "021-5555-1030",
+          "matched": true,
+          "ocrContainsExpected": true
+        },
+        "website": {
+          "actual": "",
+          "expected": "",
+          "matched": true
+        }
+      },
+      "id": "card_030",
+      "issues": [],
+      "language": "bilingual",
+      "originalRecognizedText": "Nina Guo郭宁\nDirector 技术总监\nOrbit 中文实验室\n手机 /Mobil： +86 138 0000 0030\n座机/ Ofhce: 021-5555-1030\n传真/ Fax:021-5556-1030\n邮箱/ Email:user30@example.com",
+      "recognitionSucceeded": true,
+      "recognizedText": "Nina Guo郭宁\nDirector 技术总监\nOrbit 中文实验室\n手机 /Mobil： +86 138 0000 0030\n座机/ Ofhce: 021-5555-1030\n传真/ Fax:021-5556-1030\n邮箱/ Email:user30@example.com",
+      "scenario": "perspective_shadow_clutter",
+      "selectedSource": "original"
+    }
+  ],
+  "datasetName": "CamCardReplica Synthetic Business Card Dataset",
+  "datasetVersion": "1.0.0",
+  "generatedAt": "2026-12-07T06:17:38Z",
+  "summary": {
+    "cases": 30,
+    "metrics": {
+      "allFieldAccuracy": 1,
+      "allFieldCorrect": 270,
+      "allFieldTotal": 270,
+      "cases": 30,
+      "emptyFieldAccuracy": 1,
+      "emptyFieldCorrect": 46,
+      "emptyFieldTotal": 46,
+      "ocrValueRecall": 1,
+      "ocrValueRecovered": 224,
+      "ocrValueTotal": 224,
+      "populatedFieldAccuracy": 1,
+      "populatedFieldCorrect": 224,
+      "populatedFieldTotal": 224
+    },
+    "perspectiveCorrected": 11,
+    "pipelineFailures": 0,
+    "recognitionSucceeded": 30
+  },
+  "totalDurationMilliseconds": 43370
+}

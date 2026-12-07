@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "baseCommit": "6ffb9af",
+  "xcode": "27.2 (27B52)",
+  "sdk": "iOS Simulator 27.2",
+  "runtime": "iOS 26.4 (23E244)",
+  "device": "iPhone 17 Pro",
+  "destinationUDID": "5B47D4ED-71E2-4E3B-9933-1537BD6441AE",
+  "parallelTesting": false,
+  "resultBundle": "/tmp/CardlyR0-Final.xcresult",
+  "physicalDeviceDiscovery": {
+    "reportedDevices": 2,
+    "simulatedDevices": 2,
+    "physicalDevices": 0
+  },
+  "sourceSHA256": {
+    "CamCardReplica/Services/BusinessCardFieldParser.swift": "f2bbd78193601dc0105946c68b260ad641bb2abdaab2b009d232e07c2453e0c3",
+    "CamCardReplica/Services/BusinessCardRecognitionPipeline.swift": "0a3c87c869e5053a161134d7dc417572feede3edfdedfa2adc3a2226db590091",
+    "CamCardReplica/Services/CameraCaptureController.swift": "6449c18787a144a620e4c5ce52bfba40498fbc033a829861945d62c288070031",
+    "CamCardReplica/Services/CardImportSession.swift": "abe9b56dda6c09d3571b205ec3494d8855ef0e24ed8d8200422dd8646808e1fa",
+    "CamCardReplica/Services/CardPerspectiveCorrector.swift": "b3a44a64932e8847301b1443e6286e863d91dc113fd9267d096e6929189a883e",
+    "CamCardReplica/Services/SystemContactExporter.swift": "170f0d0b89d97183d6b79e0659e628f0a4701ea2440e26884c54286a90c4532e",
+    "CamCardReplica/Services/VisionTextRecognizer.swift": "2d5c8e69d567a22e44193b8539a9454b4f5bbb64880cc5ce87ff2f1c35701e5d",
+    "CamCardReplica.xcodeproj/project.pbxproj": "ab8bebcc7f56399334b20099021a806150ecb098f9520d80712202e7eaa7d3fe",
+    "CamCardReplicaTests/BusinessCardDatasetTests.swift": "ffeed1558978094689538f80b706d6d601a870e5abfabacb3490bce56d04ed33",
+    "CamCardReplicaTests/CamCardReplicaTests.swift": "ba7742af3de5ab84896549253de3cd52b119cf0bbb229c669be38b7cf05e9d6e",
+    "CamCardReplicaTests/ReviewRegressionTests.swift": "91f177324b58f3704da97467bfb5c5086457feb8b008a96e273366d2c39f190d",
+    "CamCardReplicaUITests/CamCardReplicaUITests.swift": "37e0c7c8882c69b0705772d4e9da2fbf228904d14c74b1ccf633c1f482a0a506"
+  }
+}

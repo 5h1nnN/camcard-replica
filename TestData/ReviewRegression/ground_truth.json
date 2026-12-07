@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0",
+  "purpose": "development regression; not a holdout or teacher dataset",
+  "syntheticOnly": true,
+  "records": [
+    {
+      "id": "multi",
+      "scenario": "two_mobile_two_email",
+      "image": "images/multi.png",
+      "rawText": "Morgan Reed\nExample Systems Ltd\nProduct Manager\nMobile: 13800004401\nMobile: 13800004402\nOffice: 021-5555-4400\nFax: 021-5556-4400\nmorgan.reed@example.com\nmr.work@example.com",
+      "contacts": {
+        "mobile": [
+          "13800004401",
+          "13800004402"
+        ],
+        "office": [
+          "021-5555-4400"
+        ],
+        "fax": [
+          "021-5556-4400"
+        ],
+        "emails": [
+          "morgan.reed@example.com",
+          "mr.work@example.com"
+        ]
+      },
+      "absentFields": [
+        "website",
+        "address"
+      ],
+      "expectsText": true,
+      "sha256": "c3bbffd5e1cb883ef4ecff598d6c1f44e91fc36c0d33b576a60b0e77d77be7a3"
+    },
+    {
+      "id": "inline",
+      "scenario": "multiple_values_on_one_line",
+      "image": "images/inline.png",
+      "rawText": "Avery Stone\nExample Studio\nProduct Designer\nMobile: 13800004501 / 13800004502\navery@example.com / avery.work@example.com",
+      "contacts": {
+        "mobile": [
+          "13800004501",
+          "13800004502"
+        ],
+        "office": [],
+        "fax": [],
+        "emails": [
+          "avery@example.com",
+          "avery.work@example.com"
+        ]
+      },
+      "absentFields": [
+        "website",
+        "address"
+      ],
+      "expectsText": true,
+      "sha256": "43ae4145f253dd58e60ca58ca2d0c25123c5e0d3cd010975584941d779a058b9"
+    },
+    {
+      "id": "missing",
+      "scenario": "missing_contact_fields",
+      "image": "images/missing.png",
+      "rawText": "Jordan Lee\nExample Consulting\nTechnical Advisor",
+      "contacts": {
+        "mobile": [],
+        "office": [],
+        "fax": [],
+        "emails": []
+      },
+      "absentFields": [
+        "website",
+        "address"
+      ],
+      "expectsText": true,
+      "sha256": "74ecfc46e81c9f1ba7bcc02776bee19a24ec91ce75a7ce9243f702a45abcbdef"
+    },
+    {
+      "id": "boundary",
+      "scenario": "perspective_clutter",
+      "image": "images/boundary.png",
+      "rawText": "Taylor Quinn\nExample Research Ltd\nResearch Manager\nMobile: 13800004601\ntaylor@example.com",
+      "contacts": {
+        "mobile": [
+          "13800004601"
+        ],
+        "office": [],
+        "fax": [],
+        "emails": [
+          "taylor@example.com"
+        ]
+      },
+      "absentFields": [
+        "website",
+        "address"
+      ],
+      "expectsText": true,
+      "sha256": "c53e81af0213c72ad91a7639eccf901cad687947b855c53effb35f1b6b0d1965",
+      "quadrilateralTopLeftPixels": [
+        [
+          230,
+          200
+        ],
+        [
+          1190,
+          145
+        ],
+        [
+          1135,
+          825
+        ],
+        [
+          175,
+          735
+        ]
+      ]
+    },
+    {
+      "id": "search",
+      "scenario": "formatted_phone_search",
+      "image": "images/search.png",
+      "rawText": "Riley Chen\nExample Labs\nEngineering Manager\nMobile: +86 138 0000 0030\nriley@example.com",
+      "contacts": {
+        "mobile": [
+          "+86 138 0000 0030"
+        ],
+        "office": [],
+        "fax": [],
+        "emails": [
+          "riley@example.com"
+        ]
+      },
+      "absentFields": [
+        "website",
+        "address"
+      ],
+      "expectsText": true,
+      "sha256": "6810ca3f5972ce4e7e93d7259b0ef63f8546357afea5083ad852c57df0d4928a",
+      "matchingQueries": [
+        "13800000030",
+        "138-0000-0030",
+        "8613800000030",
+        "138 0000 0030"
+      ]
+    },
+    {
+      "id": "blank",
+      "scenario": "no_text_control",
+      "image": "images/blank.png",
+      "rawText": "",
+      "contacts": {
+        "mobile": [],
+        "office": [],
+        "fax": [],
+        "emails": []
+      },
+      "absentFields": [
+        "website",
+        "address"
+      ],
+      "expectsText": false,
+      "sha256": "88dfbce67618b0b8d2f2648b3be06c0df0b0971f24a7d264a5598a14c6902c02"
+    }
+  ]
+}

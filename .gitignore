@@ -65,6 +65,8 @@ fastlane/test_output/
 *.swo
 *~
 *.tmp
+__pycache__/
+*.py[cod]
 
 # ========================================
 # Secrets / Signing

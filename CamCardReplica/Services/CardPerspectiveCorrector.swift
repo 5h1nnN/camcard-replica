@@ -53,15 +53,8 @@ enum CardPerspectiveCorrector {
                 quadrilateral: nil
             )
         }
-        do {
-            return try correctedImage(in: imageData, quadrilateral: quadrilateral)
-        } catch CardPerspectiveCorrectionError.renderingFailed {
-            return CardImageCorrectionResult(
-                imageData: imageData,
-                didCorrectPerspective: false,
-                quadrilateral: quadrilateral
-            )
-        }
+        // The pipeline retains typed failures and falls back to the original.
+        return try correctedImage(in: imageData, quadrilateral: quadrilateral)
     }
 
     nonisolated static func correctedImage(

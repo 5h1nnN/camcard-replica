@@ -5,7 +5,26 @@ enum CardRecognitionImageSource: String, Equatable {
     case corrected
 }
 
-struct BusinessCardRecognitionResult {
+struct CardRecognitionIssue: Codable, Equatable, Sendable {
+    enum Stage: String, Codable, Sendable {
+        case perspectiveCorrection
+        case originalOCR
+        case correctedOCR
+    }
+
+    let stage: Stage
+    let domain: String
+    let code: Int
+
+    nonisolated init(stage: Stage, error: any Error) {
+        let error = error as NSError
+        self.stage = stage
+        domain = error.domain
+        code = error.code
+    }
+}
+
+struct BusinessCardRecognitionResult: Sendable {
     let imageData: Data
     let rawText: String
     let draft: BusinessCardDraft
@@ -13,26 +32,43 @@ struct BusinessCardRecognitionResult {
     let selectedSource: CardRecognitionImageSource
     let originalRawText: String
     let correctedRawText: String
+    let issues: [CardRecognitionIssue]
+    let didFailRecognition: Bool
 }
 
 enum BusinessCardRecognitionPipeline {
-    nonisolated static func process(_ imageData: Data) async -> BusinessCardRecognitionResult {
-        let correction = try? await CardPerspectiveCorrector.correct(imageData)
+    nonisolated static func process(
+        _ imageData: Data,
+        correct: @Sendable (Data) async throws -> CardImageCorrectionResult = CardPerspectiveCorrector.correct,
+        recognize: @Sendable (Data) async throws -> String = VisionTextRecognizer.recognizeText
+    ) async -> BusinessCardRecognitionResult {
+        var issues: [CardRecognitionIssue] = []
+        let correction: CardImageCorrectionResult?
+        do {
+            correction = try await correct(imageData)
+        } catch {
+            issues.append(CardRecognitionIssue(stage: .perspectiveCorrection, error: error))
+            correction = nil
+        }
         guard let correction, correction.didCorrectPerspective else {
-            let rawText = await recognizeOrEmpty(imageData)
+            let attempt = await recognizeImage(imageData, stage: .originalOCR, recognize: recognize)
             return result(
                 imageData: imageData,
-                rawText: rawText,
+                rawText: attempt.rawText,
                 didApplyPerspectiveCorrection: false,
                 selectedSource: .original,
-                originalRawText: rawText,
-                correctedRawText: ""
+                originalRawText: attempt.rawText,
+                correctedRawText: "",
+                issues: issues + [attempt.issue].compactMap { $0 },
+                didFailRecognition: attempt.issue != nil
             )
         }
 
-        async let originalTextTask = recognizeOrEmpty(imageData)
-        async let correctedTextTask = recognizeOrEmpty(correction.imageData)
-        let (originalText, correctedText) = await (originalTextTask, correctedTextTask)
+        async let originalTask = recognizeImage(imageData, stage: .originalOCR, recognize: recognize)
+        async let correctedTask = recognizeImage(correction.imageData, stage: .correctedOCR, recognize: recognize)
+        let (original, corrected) = await (originalTask, correctedTask)
+        let originalText = original.rawText
+        let correctedText = corrected.rawText
 
         let correctedScore = recognitionQualityScore(correctedText)
         let originalScore = recognitionQualityScore(originalText)
@@ -45,7 +81,9 @@ enum BusinessCardRecognitionPipeline {
             didApplyPerspectiveCorrection: useCorrected,
             selectedSource: useCorrected ? .corrected : .original,
             originalRawText: originalText,
-            correctedRawText: correctedText
+            correctedRawText: correctedText,
+            issues: issues + [original.issue, corrected.issue].compactMap { $0 },
+            didFailRecognition: original.issue != nil && corrected.issue != nil
         )
     }
 
@@ -66,8 +104,21 @@ enum BusinessCardRecognitionPipeline {
         return structuredValues * 100 + contactValues * 80 + lines.count * 20 + characterCount
     }
 
-    nonisolated private static func recognizeOrEmpty(_ imageData: Data) async -> String {
-        (try? await VisionTextRecognizer.recognizeText(in: imageData)) ?? ""
+    private struct TextAttempt: Sendable {
+        let rawText: String
+        let issue: CardRecognitionIssue?
+    }
+
+    nonisolated private static func recognizeImage(
+        _ imageData: Data,
+        stage: CardRecognitionIssue.Stage,
+        recognize: @Sendable (Data) async throws -> String
+    ) async -> TextAttempt {
+        do {
+            return TextAttempt(rawText: try await recognize(imageData), issue: nil)
+        } catch {
+            return TextAttempt(rawText: "", issue: CardRecognitionIssue(stage: stage, error: error))
+        }
     }
 
     nonisolated private static func result(
@@ -76,7 +127,9 @@ enum BusinessCardRecognitionPipeline {
         didApplyPerspectiveCorrection: Bool,
         selectedSource: CardRecognitionImageSource,
         originalRawText: String,
-        correctedRawText: String
+        correctedRawText: String,
+        issues: [CardRecognitionIssue],
+        didFailRecognition: Bool
     ) -> BusinessCardRecognitionResult {
         BusinessCardRecognitionResult(
             imageData: imageData,
@@ -85,7 +138,9 @@ enum BusinessCardRecognitionPipeline {
             didApplyPerspectiveCorrection: didApplyPerspectiveCorrection,
             selectedSource: selectedSource,
             originalRawText: originalRawText,
-            correctedRawText: correctedRawText
+            correctedRawText: correctedRawText,
+            issues: issues,
+            didFailRecognition: didFailRecognition
         )
     }
 }

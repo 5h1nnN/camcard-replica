@@ -233,6 +233,53 @@ final class CamCardReplicaUITests: XCTestCase {
         XCTAssertFalse(savedCardButton.exists)
     }
 
+    func testKnownGapGuestCanReachCardHolderWithoutLogin() {
+        XCTExpectFailure("R03: first launch requires demo login; pending R4") {
+            XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 2))
+        }
+    }
+
+    func testKnownGapReviewSupportsAddingSecondPhone() {
+        openReviewForKnownGap()
+        app.buttons["placeholder.review.add.电话"].tap()
+        XCTExpectFailure("R01: add-phone opens a placeholder instead of another input; pending R1") {
+            XCTAssertFalse(element("placeholder.sheet").waitForExistence(timeout: 2))
+        }
+    }
+
+    func testKnownGapReviewOpensManualCropEditor() {
+        openReviewForKnownGap()
+        app.buttons["core.review.perspectiveCorrection"].tap()
+        XCTExpectFailure("R02: correction opens explanation instead of a crop editor; pending R2") {
+            XCTAssertTrue(element("screen.cropEditor").waitForExistence(timeout: 2))
+        }
+    }
+
+    func testKnownGapDetailOffersImageAndRealContactActions() {
+        openReviewForKnownGap()
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.buttons["core.result.detail"].tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
+        XCTExpectFailure("R06: detail has no direct image preview; pending R3") {
+            XCTAssertTrue(element("core.detail.imagePreview").exists)
+        }
+        let website = app.buttons["placeholder.detail.website"]
+        reveal(website)
+        website.tap()
+        XCTExpectFailure("R05: website opens a placeholder instead of a system action; pending R3") {
+            XCTAssertFalse(element("placeholder.sheet").waitForExistence(timeout: 2))
+        }
+    }
+
+    private func openReviewForKnownGap() {
+        login()
+        app.buttons["core.tab.capture"].tap()
+        XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
+        app.buttons["core.capture.shutter"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
+    }
+
     private func login() {
         XCTAssertTrue(element("screen.login").waitForExistence(timeout: 5))
         app.buttons["core.login.agreement"].tap()

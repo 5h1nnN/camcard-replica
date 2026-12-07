@@ -94,7 +94,7 @@ xcodebuild \
   test
 ```
 
-最近一次串行验证结果为 27/27 通过。
+历史串行单元验证结果为 27/27 通过。R0 增加了基准门禁、故障注入和严格预期失败；最新执行结果与未修复项见 [R0 验证记录](ProjectDocs/StageR0AcceptanceBaseline.md)。预期失败不计作业务验收通过。
 
 ### 30 张名片基准
 
@@ -178,6 +178,8 @@ xcrun simctl launch booted shinn.CamCardReplica
 ## 文档
 
 - [同行评审核实与改进计划](ProjectDocs/PeerReviewImprovementPlan.md)
+- [Reference Test Suite 验收矩阵](ProjectDocs/ReferenceAcceptanceMatrix.md)
+- [R0 验收基线与回归保护](ProjectDocs/StageR0AcceptanceBaseline.md)
 - [相机与透视校正](ProjectDocs/Stage5CameraAndCorrection.md)
 - [分组功能](ProjectDocs/Stage5Grouping.md)
 - [系统联系人导出](ProjectDocs/Stage5SystemContacts.md)

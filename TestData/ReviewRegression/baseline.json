@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "frozenAt": "2026-12-07",
+  "historicalReport": "ProjectDocs/BusinessCardDatasetBenchmark.md",
+  "datasetVersion": "1.0.0",
+  "groundTruthSHA256": "34a3222dcb4dd0504e63804b92aa4937ec274fb13c24208430ef78d7792c8bf2",
+  "imageChecksumsSHA256": "bb0c62f9db2ec4f33b0a9207e8243bbb96756fa66a21c354836a9627adc3f430",
+  "expectedCases": 30,
+  "expectedFields": 270,
+  "expectedPopulatedFields": 224,
+  "expectedEmptyFields": 46,
+  "minimumCorrectFields": 270,
+  "minimumRecoveredOCRValues": 224,
+  "maximumRecognitionFailures": 0,
+  "maximumPipelineIssues": 0
+}

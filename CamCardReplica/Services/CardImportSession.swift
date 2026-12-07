@@ -24,6 +24,7 @@ enum CardImportOutcome: Equatable {
 @MainActor
 @Observable
 final class CardImportSession {
+    private let recognizeImage: @Sendable (Data) async -> BusinessCardRecognitionResult
     var draft: BusinessCardDraft
     private(set) var imageData: Data?
     private(set) var state: CardImportState = .idle
@@ -32,9 +33,16 @@ final class CardImportSession {
     private(set) var savedCardID: UUID?
     private(set) var didApplyPerspectiveCorrection = false
 
-    init(draft: BusinessCardDraft = .fixture, imageData: Data? = nil) {
+    init(
+        draft: BusinessCardDraft = .fixture,
+        imageData: Data? = nil,
+        recognizeImage: @escaping @Sendable (Data) async -> BusinessCardRecognitionResult = {
+            await BusinessCardRecognitionPipeline.process($0)
+        }
+    ) {
         self.draft = draft
         self.imageData = imageData
+        self.recognizeImage = recognizeImage
     }
 
     var selectedImage: UIImage? {
@@ -125,7 +133,14 @@ final class CardImportSession {
         state = .detectingEdges
         isManualEntry = false
         state = .recognizing
-        let recognition = await BusinessCardRecognitionPipeline.process(data)
+        let recognition = await recognizeImage(data)
+        guard !recognition.didFailRecognition else {
+            return fail(
+                "文字识别失败，请重新选择图片或稍后重试。",
+                restoring: draft,
+                imageData: imageData
+            )
+        }
         imageData = recognition.imageData
         didApplyPerspectiveCorrection = recognition.didApplyPerspectiveCorrection
         guard !BusinessCardFieldParser.normalizedLines(in: recognition.rawText).isEmpty else {

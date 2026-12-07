@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import XCTest
 @testable import CamCardReplica
 
@@ -12,8 +13,21 @@ final class BusinessCardDatasetTests: XCTestCase {
     func testThirtyCardDatasetOCRBenchmark() async throws {
         let datasetRoot = try datasetRootURL()
         let manifestData = try Data(contentsOf: datasetRoot.appendingPathComponent("ground_truth.json"))
+        let policyURL = try XCTUnwrap(Bundle(for: Self.self).resourceURL)
+            .appendingPathComponent("ReviewRegression/baseline.json")
+        let policy = try JSONDecoder().decode(RegressionPolicy.self, from: Data(contentsOf: policyURL))
+        try requireDigest(manifestData, expected: policy.groundTruthSHA256)
+        let checksums = try Data(contentsOf: datasetRoot.appendingPathComponent("checksums.sha256"))
+        try requireDigest(checksums, expected: policy.imageChecksumsSHA256)
+        for line in String(decoding: checksums, as: UTF8.self).split(separator: "\n") {
+            let parts = line.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: true)
+            guard parts.count == 2 else { throw DatasetBenchmarkError.invalidBaseline }
+            let file = String(parts[1]).trimmingCharacters(in: .whitespaces)
+            try requireDigest(Data(contentsOf: datasetRoot.appendingPathComponent(file)), expected: String(parts[0]))
+        }
         let manifest = try JSONDecoder().decode(DatasetManifest.self, from: manifestData)
-        XCTAssertEqual(manifest.records.count, 30, "The benchmark must use the complete 30-card dataset.")
+        XCTAssertEqual(manifest.records.count, policy.expectedCases)
+        XCTAssertEqual(manifest.dataset.version, policy.datasetVersion)
 
         var caseResults: [CaseResult] = []
         let benchmarkStart = CFAbsoluteTimeGetCurrent()
@@ -28,8 +42,6 @@ final class BusinessCardDatasetTests: XCTestCase {
             var selectedSource = CardRecognitionImageSource.original.rawValue
             var originalRawText = ""
             var correctedRawText = ""
-            let failure: String? = nil
-
             let recognition = await BusinessCardRecognitionPipeline.process(imageData)
             didCorrectPerspective = recognition.didApplyPerspectiveCorrection
             selectedSource = recognition.selectedSource.rawValue
@@ -65,7 +77,8 @@ final class BusinessCardDatasetTests: XCTestCase {
                 didCorrectPerspective: didCorrectPerspective,
                 selectedSource: selectedSource,
                 durationMilliseconds: Int((CFAbsoluteTimeGetCurrent() - start) * 1_000),
-                error: failure,
+                error: recognition.didFailRecognition ? "recognitionFailed" : nil,
+                issues: recognition.issues,
                 fields: comparisons
             )
             caseResults.append(result)
@@ -101,7 +114,67 @@ final class BusinessCardDatasetTests: XCTestCase {
         print("CAMCARD_DATASET_REPORT_END")
 
         XCTAssertEqual(caseResults.count, manifest.records.count)
-        XCTAssertTrue(caseResults.allSatisfy { $0.error == nil }, "Every dataset image must complete the app pipeline without throwing.")
+        for violation in regressionViolations(caseResults, policy: policy) {
+            XCTFail(violation)
+        }
+    }
+
+    func testRegressionGateRejectsEmptyOCRWrongFieldsAndPipelineErrors() {
+        let policy = RegressionPolicy(
+            datasetVersion: "test", groundTruthSHA256: "", imageChecksumsSHA256: "",
+            expectedCases: 1, expectedFields: 1, expectedPopulatedFields: 1, expectedEmptyFields: 0,
+            minimumCorrectFields: 1, minimumRecoveredOCRValues: 1,
+            maximumRecognitionFailures: 0, maximumPipelineIssues: 0
+        )
+        func sample(text: String = "EXPECTED", matched: Bool = true, error: String? = nil,
+                    issues: [CardRecognitionIssue] = []) -> CaseResult {
+            CaseResult(id: "mutation", language: "en", difficulty: "easy", scenario: "gate",
+                       recognizedText: text, originalRecognizedText: text, correctedRecognizedText: "",
+                       recognitionSucceeded: !text.isEmpty, didCorrectPerspective: false,
+                       selectedSource: "original", durationMilliseconds: 0, error: error, issues: issues,
+                       fields: ["name": FieldComparison(expected: "EXPECTED", actual: matched ? "EXPECTED" : "WRONG",
+                                                        matched: matched, ocrContainsExpected: !text.isEmpty)])
+        }
+        XCTAssertTrue(regressionViolations([sample()], policy: policy).isEmpty)
+        XCTAssertFalse(regressionViolations([], policy: policy).isEmpty)
+        XCTAssertFalse(regressionViolations([sample(text: "")], policy: policy).isEmpty)
+        XCTAssertFalse(regressionViolations([sample(matched: false)], policy: policy).isEmpty)
+        XCTAssertFalse(regressionViolations([sample(error: "recognitionFailed")], policy: policy).isEmpty)
+        XCTAssertFalse(regressionViolations([sample(issues: [CardRecognitionIssue(
+            stage: .originalOCR, error: NSError(domain: "RegressionProbe", code: 7)
+        )])], policy: policy).isEmpty)
+    }
+
+    private func requireDigest(_ data: Data, expected: String) throws {
+        let actual = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard actual == expected else {
+            XCTFail("Frozen dataset hash changed: expected \(expected), got \(actual)")
+            throw DatasetBenchmarkError.invalidBaseline
+        }
+    }
+
+    private func regressionViolations(_ results: [CaseResult], policy: RegressionPolicy) -> [String] {
+        let aggregate = metrics(for: results)
+        var failures: [String] = []
+        if results.count != policy.expectedCases { failures.append("Incomplete benchmark case count") }
+        if aggregate.allFieldTotal != policy.expectedFields { failures.append("Field count changed") }
+        if aggregate.populatedFieldTotal != policy.expectedPopulatedFields { failures.append("Populated field count changed") }
+        if aggregate.emptyFieldTotal != policy.expectedEmptyFields { failures.append("Empty field count changed") }
+        if aggregate.allFieldCorrect < policy.minimumCorrectFields { failures.append("Field accuracy regressed") }
+        if aggregate.ocrValueRecovered < policy.minimumRecoveredOCRValues { failures.append("OCR value recall regressed") }
+        if results.filter({ $0.error != nil }).count > policy.maximumRecognitionFailures {
+            failures.append("Recognition pipeline failed")
+        }
+        if results.flatMap(\.issues).count > policy.maximumPipelineIssues {
+            failures.append("Pipeline reported underlying errors")
+        }
+        for result in results {
+            if !result.recognitionSucceeded { failures.append("\(result.id): expected text, got empty OCR") }
+            for (field, comparison) in result.fields where !comparison.matched {
+                failures.append("\(result.id).\(field): structured field differs from frozen Ground Truth")
+            }
+        }
+        return failures
     }
 
     private func datasetRootURL() throws -> URL {
@@ -198,9 +271,13 @@ final class BusinessCardDatasetTests: XCTestCase {
 
 private enum DatasetBenchmarkError: LocalizedError {
     case missingResource
+    case invalidBaseline
 
     var errorDescription: String? {
-        "BusinessCardDataset was not copied into the CamCardReplicaTests bundle."
+        switch self {
+        case .missingResource: "BusinessCardDataset was not copied into the CamCardReplicaTests bundle."
+        case .invalidBaseline: "The frozen regression baseline or dataset hash is invalid."
+        }
     }
 }
 
@@ -297,7 +374,22 @@ private struct CaseResult: Encodable {
     let selectedSource: String
     let durationMilliseconds: Int
     let error: String?
+    let issues: [CardRecognitionIssue]
     var fields: [String: FieldComparison]
+}
+
+private struct RegressionPolicy: Decodable {
+    let datasetVersion: String
+    let groundTruthSHA256: String
+    let imageChecksumsSHA256: String
+    let expectedCases: Int
+    let expectedFields: Int
+    let expectedPopulatedFields: Int
+    let expectedEmptyFields: Int
+    let minimumCorrectFields: Int
+    let minimumRecoveredOCRValues: Int
+    let maximumRecognitionFailures: Int
+    let maximumPipelineIssues: Int
 }
 
 private struct BenchmarkMetrics: Encodable {
