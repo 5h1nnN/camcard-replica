@@ -1,0 +1,8 @@
+An error was encountered processing the command (domain=IXUserPresentableErrorDomain, code=16):
+App installation failed: “CamCardReplica”需要更高版本的iOS
+你需要将此iPhone更新至iOS 27.0才能安装此App。
+The system version is lower than the minimum OS version specified for bundle at /Users/makotowu/Library/Developer/CoreSimulator/Devices/5B47D4ED-71E2-4E3B-9933-1537BD6441AE/data/Library/Caches/com.apple.mobile.installd.staging/temp.7PMLY1/extracted/CamCardReplica.app. Have 26.4; need 27.0
+Underlying error (domain=IXUserPresentableErrorDomain, code=16):
+	“CamCardReplica”需要更高版本的iOS
+	你需要将此iPhone更新至iOS 27.0才能安装此App。
+exit_code=16

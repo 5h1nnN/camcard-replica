@@ -1,0 +1,6 @@
+2026-11-24
+Source: local CamCard_zh_lite.app/Info.plist in the running iOS-on-Mac wrapper
+CFBundleIdentifier=com.intsig.camcard.lite
+CFBundleShortVersionString=8.66.0
+CFBundleVersion=8.66.0.2611131912
+No in-app screen was captured. Course reference screenshot version is unknown.

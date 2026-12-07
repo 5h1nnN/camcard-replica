@@ -177,6 +177,7 @@ xcrun simctl launch booted shinn.CamCardReplica
 
 ## 文档
 
+- [同行评审核实与改进计划](ProjectDocs/PeerReviewImprovementPlan.md)
 - [相机与透视校正](ProjectDocs/Stage5CameraAndCorrection.md)
 - [分组功能](ProjectDocs/Stage5Grouping.md)
 - [系统联系人导出](ProjectDocs/Stage5SystemContacts.md)
