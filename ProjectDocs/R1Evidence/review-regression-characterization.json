@@ -1,0 +1,379 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "emails": [
+          "morgan.reed@example.com",
+          "mr.work@example.com"
+        ],
+        "fax": [
+          "021-5556-4400"
+        ],
+        "mobile": [
+          "13800004401",
+          "13800004402"
+        ],
+        "office": [
+          "021-5555-4400"
+        ]
+      },
+      "automaticRawText": "Morgan Reed\nExample Systems Ltd\nProduct Manager\nMobile: 13800004401\nMobile: 13800004402\nOffice: 021-5555-4400\nFax: 021-5556-4400\nmorgan.reed@example.com\nmr.work@example.com",
+      "expected": {
+        "emails": [
+          "morgan.reed@example.com",
+          "mr.work@example.com"
+        ],
+        "fax": [
+          "021-5556-4400"
+        ],
+        "mobile": [
+          "13800004401",
+          "13800004402"
+        ],
+        "office": [
+          "021-5555-4400"
+        ]
+      },
+      "id": "multi",
+      "inputSHA256": "c3bbffd5e1cb883ef4ecff598d6c1f44e91fc36c0d33b576a60b0e77d77be7a3",
+      "issues": [],
+      "selectedSource": "corrected",
+      "valueMetrics": {
+        "emails": {
+          "actual": 2,
+          "correct": 2,
+          "emptyCorrect": 0,
+          "expected": 2,
+          "precision": 1,
+          "recall": 1
+        },
+        "fax": {
+          "actual": 1,
+          "correct": 1,
+          "emptyCorrect": 0,
+          "expected": 1,
+          "precision": 1,
+          "recall": 1
+        },
+        "mobile": {
+          "actual": 2,
+          "correct": 2,
+          "emptyCorrect": 0,
+          "expected": 2,
+          "precision": 1,
+          "recall": 1
+        },
+        "office": {
+          "actual": 1,
+          "correct": 1,
+          "emptyCorrect": 0,
+          "expected": 1,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    {
+      "actual": {
+        "emails": [
+          "avery@example.com",
+          "avery.work@example.com"
+        ],
+        "fax": [],
+        "mobile": [
+          "13800004501",
+          "13800004502"
+        ],
+        "office": []
+      },
+      "automaticRawText": "Avery Stone\nExample Studio\nProduct Designer\nMobile: 13800004501 / 13800004502\navery@example.com / avery.work@example.com",
+      "expected": {
+        "emails": [
+          "avery@example.com",
+          "avery.work@example.com"
+        ],
+        "fax": [],
+        "mobile": [
+          "13800004501",
+          "13800004502"
+        ],
+        "office": []
+      },
+      "id": "inline",
+      "inputSHA256": "43ae4145f253dd58e60ca58ca2d0c25123c5e0d3cd010975584941d779a058b9",
+      "issues": [],
+      "selectedSource": "original",
+      "valueMetrics": {
+        "emails": {
+          "actual": 2,
+          "correct": 2,
+          "emptyCorrect": 0,
+          "expected": 2,
+          "precision": 1,
+          "recall": 1
+        },
+        "fax": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "mobile": {
+          "actual": 2,
+          "correct": 2,
+          "emptyCorrect": 0,
+          "expected": 2,
+          "precision": 1,
+          "recall": 1
+        },
+        "office": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    {
+      "actual": {
+        "emails": [],
+        "fax": [],
+        "mobile": [],
+        "office": []
+      },
+      "automaticRawText": "Jordan Lee\nExample Consulting\nTechnical Advisor",
+      "expected": {
+        "emails": [],
+        "fax": [],
+        "mobile": [],
+        "office": []
+      },
+      "id": "missing",
+      "inputSHA256": "74ecfc46e81c9f1ba7bcc02776bee19a24ec91ce75a7ce9243f702a45abcbdef",
+      "issues": [],
+      "selectedSource": "corrected",
+      "valueMetrics": {
+        "emails": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "fax": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "mobile": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "office": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    {
+      "actual": {
+        "emails": [
+          "taylor@example.com"
+        ],
+        "fax": [],
+        "mobile": [
+          "13800004601"
+        ],
+        "office": []
+      },
+      "automaticRawText": "Taylor Quinn\nExample Research Ltd\nResearch Manager\nMobile: 13800004601\ntaylor@example.com",
+      "expected": {
+        "emails": [
+          "taylor@example.com"
+        ],
+        "fax": [],
+        "mobile": [
+          "13800004601"
+        ],
+        "office": []
+      },
+      "id": "boundary",
+      "inputSHA256": "c53e81af0213c72ad91a7639eccf901cad687947b855c53effb35f1b6b0d1965",
+      "issues": [],
+      "selectedSource": "corrected",
+      "valueMetrics": {
+        "emails": {
+          "actual": 1,
+          "correct": 1,
+          "emptyCorrect": 0,
+          "expected": 1,
+          "precision": 1,
+          "recall": 1
+        },
+        "fax": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "mobile": {
+          "actual": 1,
+          "correct": 1,
+          "emptyCorrect": 0,
+          "expected": 1,
+          "precision": 1,
+          "recall": 1
+        },
+        "office": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    {
+      "actual": {
+        "emails": [
+          "riley@example.com"
+        ],
+        "fax": [],
+        "mobile": [
+          "+86 138 0000 0030"
+        ],
+        "office": []
+      },
+      "automaticRawText": "Riley Chen\nExample Labs\nEngineering Manager\nMobile： +86 138 0000 0030\nriley@example.com",
+      "expected": {
+        "emails": [
+          "riley@example.com"
+        ],
+        "fax": [],
+        "mobile": [
+          "+86 138 0000 0030"
+        ],
+        "office": []
+      },
+      "id": "search",
+      "inputSHA256": "6810ca3f5972ce4e7e93d7259b0ef63f8546357afea5083ad852c57df0d4928a",
+      "issues": [],
+      "selectedSource": "corrected",
+      "valueMetrics": {
+        "emails": {
+          "actual": 1,
+          "correct": 1,
+          "emptyCorrect": 0,
+          "expected": 1,
+          "precision": 1,
+          "recall": 1
+        },
+        "fax": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "mobile": {
+          "actual": 1,
+          "correct": 1,
+          "emptyCorrect": 0,
+          "expected": 1,
+          "precision": 1,
+          "recall": 1
+        },
+        "office": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    },
+    {
+      "actual": {
+        "emails": [
+          ""
+        ],
+        "fax": [
+          ""
+        ],
+        "mobile": [
+          ""
+        ],
+        "office": [
+          ""
+        ]
+      },
+      "automaticRawText": "",
+      "expected": {
+        "emails": [],
+        "fax": [],
+        "mobile": [],
+        "office": []
+      },
+      "id": "blank",
+      "inputSHA256": "88dfbce67618b0b8d2f2648b3be06c0df0b0971f24a7d264a5598a14c6902c02",
+      "issues": [],
+      "selectedSource": "original",
+      "valueMetrics": {
+        "emails": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "fax": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "mobile": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "office": {
+          "actual": 0,
+          "correct": 0,
+          "emptyCorrect": 1,
+          "expected": 0,
+          "precision": 1,
+          "recall": 1
+        }
+      }
+    }
+  ],
+  "diagnosticOnly": true
+}

@@ -13,6 +13,9 @@ final class BusinessCard {
     var officePhone: String
     var faxPhone: String = ""
     var email: String
+    // Optional additive attributes allow old stores to open without losing their scalar values.
+    var phoneItems: [CardPhone]? = nil
+    var emailItems: [CardEmail]? = nil
     var website: String
     var address: String
     var notes: String
@@ -42,6 +45,8 @@ final class BusinessCard {
         self.officePhone = draft.officePhone
         self.faxPhone = draft.faxPhone
         self.email = draft.email
+        self.phoneItems = draft.phones
+        self.emailItems = draft.emails
         self.website = draft.website
         self.address = draft.address
         self.notes = draft.notes
@@ -64,7 +69,9 @@ final class BusinessCard {
             email: email,
             website: website,
             address: address,
-            notes: notes
+            notes: notes,
+            phones: phoneItems,
+            emails: emailItems
         )
     }
 
@@ -77,6 +84,8 @@ final class BusinessCard {
         officePhone = draft.officePhone
         faxPhone = draft.faxPhone
         email = draft.email
+        phoneItems = draft.phones
+        emailItems = draft.emails
         website = draft.website
         address = draft.address
         notes = draft.notes
@@ -86,7 +95,10 @@ final class BusinessCard {
     func matches(_ query: String) -> Bool {
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !needle.isEmpty else { return true }
-        return [name, company, jobTitle, mobilePhone, officePhone, faxPhone, email, website, address]
-            .contains { $0.localizedCaseInsensitiveContains(needle) }
+        let contacts = draft
+        let values = [name, company, jobTitle, website, address]
+            + contacts.phones.map(\.value) + contacts.emails.map(\.value)
+        return values.contains { $0.localizedCaseInsensitiveContains(needle) }
+            || contacts.phones.contains { CardContactNormalization.phoneMatches($0.value, query: needle) }
     }
 }

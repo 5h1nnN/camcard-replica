@@ -27,15 +27,15 @@ struct CardReviewView: View {
                     ReviewFieldSection(title: "姓名", showsAdd: false) {
                         fieldRow(type: "姓名", text: draftBinding(\.name))
                     }
-                    ReviewFieldSection(title: "电话", showsAdd: true, addAction: addPhone) {
-                        fieldRow(type: "手机", text: draftBinding(\.mobilePhone))
-                        Divider().padding(.leading, 110)
-                        fieldRow(type: "座机", text: draftBinding(\.officePhone))
-                        Divider().padding(.leading, 110)
-                        fieldRow(type: "传真", text: draftBinding(\.faxPhone))
+                    ReviewFieldSection(title: "电话", showsAdd: true, addIdentifier: "core.review.add.phone", addAction: addPhone) {
+                        PhoneRowsEditor(phones: Binding(
+                            get: { importSession.draft.phones }, set: { importSession.draft.phones = $0 }
+                        ), focus: $focusedField)
                     }
-                    ReviewFieldSection(title: "邮箱", showsAdd: true, addAction: addEmail) {
-                        fieldRow(type: "工作邮箱", text: draftBinding(\.email))
+                    ReviewFieldSection(title: "邮箱", showsAdd: true, addIdentifier: "core.review.add.email", addAction: addEmail) {
+                        EmailRowsEditor(emails: Binding(
+                            get: { importSession.draft.emails }, set: { importSession.draft.emails = $0 }
+                        ), focus: $focusedField)
                     }
                     ReviewFieldSection(title: "公司", showsAdd: true, addAction: addCompany) {
                         fieldRow(type: "公司", text: draftBinding(\.company))
@@ -79,6 +79,7 @@ struct CardReviewView: View {
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
         .screenIdentifier("screen.review")
+        .onAppear { importSession.draft.prepareContactRows() }
         .overlay {
             if isSaving {
                 ZStack {
@@ -316,8 +317,16 @@ struct CardReviewView: View {
         )
     }
 
-    private func addPhone() { showAddPlaceholder("电话", symbol: "phone.badge.plus") }
-    private func addEmail() { showAddPlaceholder("邮箱", symbol: "envelope.badge") }
+    private func addPhone() {
+        let phone = CardPhone()
+        importSession.draft.phones.append(phone)
+        focusedField = "phone.\(phone.id)"
+    }
+    private func addEmail() {
+        let email = CardEmail()
+        importSession.draft.emails.append(email)
+        focusedField = "email.\(email.id)"
+    }
     private func addCompany() { showAddPlaceholder("公司", symbol: "building.2") }
     private func addWebsite() { showAddPlaceholder("网站", symbol: "globe") }
     private func addAddress() { showAddPlaceholder("地址", symbol: "mappin.and.ellipse") }
@@ -356,17 +365,20 @@ struct CardReviewView: View {
 private struct ReviewFieldSection<Content: View>: View {
     let title: String
     let showsAdd: Bool
+    let addIdentifier: String?
     let addAction: () -> Void
     @ViewBuilder let content: Content
 
     init(
         title: String,
         showsAdd: Bool,
+        addIdentifier: String? = nil,
         addAction: @escaping () -> Void = {},
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.showsAdd = showsAdd
+        self.addIdentifier = addIdentifier
         self.addAction = addAction
         self.content = content()
     }
@@ -385,7 +397,7 @@ private struct ReviewFieldSection<Content: View>: View {
                             .foregroundStyle(AppColors.primary)
                     }
                     .accessibilityLabel("添加\(title)")
-                    .accessibilityIdentifier("placeholder.review.add.\(title)")
+                    .accessibilityIdentifier(addIdentifier ?? "placeholder.review.add.\(title)")
                 }
             }
             content

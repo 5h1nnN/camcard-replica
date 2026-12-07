@@ -10,8 +10,9 @@ CamCardReplica 是一个使用 SwiftUI 实现的本地名片管理 iOS App。它
 - Vision 名片边缘检测和 Core Image 透视校正。
 - 原图与校正图双路径 OCR，根据信息完整度自动选择结果。
 - 简体中文、英文及双语名片识别。
-- 姓名、公司、职位、手机、座机、传真、邮箱、网站和地址解析。
+- 姓名、公司、职位、多手机/座机/传真、多邮箱、网站和地址解析。
 - OCR 结果人工核对与修改，不对缺失字段进行生成式补全。
+- 电话/邮箱可添加、修改类型、排序和删除，兼容升级已有单值记录。
 - SwiftData 本地持久化和原始名片图片文件存储。
 - 名片列表、搜索、收藏、详情、编辑、备注和删除。
 - 自定义分组、多分组成员关系及智能分组。
@@ -94,7 +95,7 @@ xcodebuild \
   test
 ```
 
-历史串行单元验证结果为 27/27 通过。R0 增加了基准门禁、故障注入和严格预期失败；最新执行结果与未修复项见 [R0 验证记录](ProjectDocs/StageR0AcceptanceBaseline.md)。预期失败不计作业务验收通过。
+历史串行单元验证结果为 27/27 通过。R0 增加了基准门禁、故障注入和严格预期失败；R1 完整回归为 67 项，其中 63 项普通通过、4 项后续阶段预期失败，无意外失败或跳过。详见 [R1 验证记录](ProjectDocs/StageR1MultipleContacts.md)，预期失败不计作业务验收通过。
 
 ### 30 张名片基准
 
@@ -152,7 +153,7 @@ Artifacts/               Release 构建产物与校验信息
 
 ## 构建产物
 
-仓库中的 [Artifacts/CamCardReplica-1.0-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 是 Release 配置的 iOS 26.4 模拟器构建。解压后得到 `CamCardReplica.app`，可通过以下命令安装到已经启动的模拟器：
+仓库中的 [Artifacts/CamCardReplica-1.0-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 是源码 `d3dc38f` 的历史 Release 模拟器构建，不包含后续 R0/R1 改动。测试当前代码请重新构建。历史包解压后得到 `CamCardReplica.app`，可通过以下命令安装到已经启动的模拟器：
 
 ```bash
 xcrun simctl install booted CamCardReplica.app
@@ -172,7 +173,7 @@ xcrun simctl launch booted shinn.CamCardReplica
 ## 已知限制
 
 - 模拟器不能测试真实相机硬件、自动闪光和实际拍摄质量。
-- 当前每种电话和邮箱类型只保存一个值。
+- 原图/校正图独立留存与手动四角编辑仍待 R2；详情中的系统联系操作仍待 R3。
 - 账号、会员、企业、社交分享和提醒属于演示入口，不连接线上服务。
 
 ## 文档
@@ -180,6 +181,7 @@ xcrun simctl launch booted shinn.CamCardReplica
 - [同行评审核实与改进计划](ProjectDocs/PeerReviewImprovementPlan.md)
 - [Reference Test Suite 验收矩阵](ProjectDocs/ReferenceAcceptanceMatrix.md)
 - [R0 验收基线与回归保护](ProjectDocs/StageR0AcceptanceBaseline.md)
+- [R1 多联系方式与兼容升级](ProjectDocs/StageR1MultipleContacts.md)
 - [相机与透视校正](ProjectDocs/Stage5CameraAndCorrection.md)
 - [分组功能](ProjectDocs/Stage5Grouping.md)
 - [系统联系人导出](ProjectDocs/Stage5SystemContacts.md)

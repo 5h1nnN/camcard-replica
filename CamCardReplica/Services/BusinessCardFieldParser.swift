@@ -5,28 +5,16 @@ enum BusinessCardFieldParser {
         let lines = normalizedLines(in: rawText)
         guard !lines.isEmpty else { return .empty }
 
-        let email = firstMatch(
-            pattern: #"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#,
-            in: rawText,
-            options: [.caseInsensitive]
-        )
+        let emails = emailValues(in: lines)
         let website = firstMatch(
             pattern: #"(?:https?://|www\.)[A-Z0-9][A-Z0-9._~:/?#\[\]@!$&'()*+,;=%-]*"#,
             in: rawText,
             options: [.caseInsensitive]
         ).trimmingCharacters(in: CharacterSet(charactersIn: ".,;，；"))
 
-        let phoneLines = lines.filter(isPhoneLine)
-        let faxPhone = phoneLines.first(where: isFaxPhoneLine) ?? ""
-        let mobilePhone = phoneLines.first(where: isMobilePhoneLine)
-            ?? phoneLines.first(where: { !isFaxPhoneLine($0) && !isOfficePhoneLine($0) })
-            ?? phoneLines.first(where: { !isFaxPhoneLine($0) })
-            ?? ""
-        let officePhone = phoneLines.first(where: {
-            $0 != mobilePhone && $0 != faxPhone && isOfficePhoneLine($0)
-        }) ?? phoneLines.first(where: { $0 != mobilePhone && $0 != faxPhone }) ?? ""
+        let phones = phoneValues(in: lines)
         let excluded = Set(
-            [email, website, mobilePhone, officePhone, faxPhone]
+            (emails.map(\.value) + [website] + phones.map(\.value))
                 .filter { !$0.isEmpty }
                 .flatMap { value in lines.filter { $0.localizedCaseInsensitiveContains(value) } }
         )
@@ -60,13 +48,15 @@ enum BusinessCardFieldParser {
             name: name,
             company: company,
             jobTitle: jobTitle,
-            mobilePhone: cleanPhone(mobilePhone),
-            officePhone: cleanPhone(officePhone),
-            faxPhone: cleanPhone(faxPhone),
-            email: email,
+            mobilePhone: "",
+            officePhone: "",
+            faxPhone: "",
+            email: "",
             website: website,
             address: address,
-            notes: ""
+            notes: "",
+            phones: phones,
+            emails: emails
         )
     }
 
@@ -93,49 +83,83 @@ enum BusinessCardFieldParser {
         return String(text[swiftRange])
     }
 
-    nonisolated private static func isPhoneLine(_ line: String) -> Bool {
-        if line.range(of: "@") != nil || line.range(of: #"(?:https?://|www\.)"#, options: [.regularExpression, .caseInsensitive]) != nil {
-            return false
+    nonisolated private static func emailValues(in lines: [String]) -> [CardEmail] {
+        guard let expression = try? NSRegularExpression(pattern: #"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#,
+                                                        options: .caseInsensitive) else { return [] }
+        var values: [CardEmail] = []
+        var seen = Set<String>()
+        for line in lines {
+            var previousEnd = line.startIndex
+            var previousKind = CardEmailKind.work
+            for match in expression.matches(in: line, range: NSRange(line.startIndex..., in: line)) {
+                guard let range = Range(match.range, in: line) else { continue }
+                let value = String(line[range])
+                let prefix = String(line[previousEnd..<range.lowerBound])
+                let kind: CardEmailKind
+                if containsAny(prefix, ["个人", "私人", "personal", "home"]) { kind = .personal }
+                else if containsAny(prefix, ["工作", "work", "office"]) { kind = .work }
+                else { kind = previousKind }
+                previousKind = kind
+                previousEnd = range.upperBound
+                let key = kind.rawValue + ":" + CardContactNormalization.email(value)
+                if seen.insert(key).inserted { values.append(CardEmail(kind: kind, value: value)) }
+            }
         }
-        let digits = line.filter(\.isNumber).count
-        guard (7...15).contains(digits) else { return false }
-        if isAddressLine(line) && !containsAny(line, ["电话", "手机", "mobile", "tel", "phone"]) {
-            return false
+        return values
+    }
+
+    nonisolated private static func phoneValues(in lines: [String]) -> [CardPhone] {
+        let pattern = #"(?<![\p{L}\d])\+?[\d(][\d()\t -]{5,}\d(?!\d)"#
+        guard let expression = try? NSRegularExpression(pattern: pattern) else { return [] }
+        var values: [CardPhone] = []
+        var seen = Set<String>()
+        for line in lines {
+            if isAddressLine(line) && !containsAny(line, ["电话", "手机", "mobile", "tel", "phone", "fax"]) { continue }
+            // Keep numbers embedded in emails and URLs out of the phone candidates.
+            let cleaned = line.replacingOccurrences(
+                of: #"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?:https?://|www\.)\S+"#,
+                with: "", options: .regularExpression
+            )
+            var previousEnd = cleaned.startIndex
+            var previousKind: CardPhoneKind?
+            for match in expression.matches(in: cleaned, range: NSRange(cleaned.startIndex..., in: cleaned)) {
+                guard let range = Range(match.range, in: cleaned) else { continue }
+                let value = String(cleaned[range]).trimmingCharacters(in: .whitespacesAndNewlines)
+                let digits = CardContactNormalization.digits(value)
+                guard (7...15).contains(digits.count) else { continue }
+                let prefix = String(cleaned[previousEnd..<range.lowerBound])
+                let kind: CardPhoneKind
+                if isFaxPhoneLine(prefix) { kind = .fax }
+                else if isMobilePhoneLine(prefix) { kind = .mobile }
+                else if isOfficePhoneLine(prefix) { kind = .office }
+                else if let previousKind { kind = previousKind }
+                else if isMobilePhoneLine(value) || values.isEmpty { kind = .mobile }
+                else { kind = .other }
+                previousKind = kind
+                previousEnd = range.upperBound
+                let key = kind.rawValue + ":" + digits
+                if seen.insert(key).inserted { values.append(CardPhone(kind: kind, value: value)) }
+            }
         }
-        return line.range(of: #"(?<!\d)\+?[\d()\s-]{7,}(?!\d)"#, options: .regularExpression) != nil
+        return values
     }
 
     nonisolated private static func isMobilePhoneLine(_ line: String) -> Bool {
         containsAny(line, ["手机", "移动", "mobile", "cell"]) ||
+            line.range(of: #"(?i)(?:^|[\s/;|])M\s*[:：]"#, options: .regularExpression) != nil ||
             line.range(of: #"(?:\+?86[\s-]?)?1[3-9]\d(?:[\s-]?\d){8}"#, options: .regularExpression) != nil
     }
 
     nonisolated private static func isOfficePhoneLine(_ line: String) -> Bool {
-        containsAny(line, ["座机", "办公", "office", "work", "direct", "电话", "phone", "tel"])
+        (containsAny(line, ["座机", "办公", "office", "offce", "offlce", "work", "direct", "电话", "phone", "tel"])
+            || line.range(of: #"(?i)(?:^|[\s/;|])T\s*[:：]"#, options: .regularExpression) != nil)
             && !isMobilePhoneLine(line)
             && !isFaxPhoneLine(line)
     }
 
     nonisolated private static func isFaxPhoneLine(_ line: String) -> Bool {
-        containsAny(line, ["传真", "fax"])
-    }
-
-    nonisolated private static func cleanPhone(_ line: String) -> String {
-        guard !line.isEmpty else { return "" }
-        let strippedBilingualLabel = stripKnownLabel(
-            line,
-            labels: [
-                "手机", "移动电话", "电话", "座机", "办公电话", "传真",
-                "mobile", "mobile phone", "cell", "cell phone", "office",
-                "office phone", "work", "work phone", "phone", "telephone", "tel", "fax"
-            ]
-        )
-        let withoutLabel = strippedBilingualLabel.replacingOccurrences(
-            of: #"(?i)^\s*(?:手机|移动电话|电话|座机|办公电话|传真|mobile(?:\s+phone)?|cell(?:\s+phone)?|office(?:\s+phone)?|work(?:\s+phone)?|phone|tel(?:ephone)?|fax|t|f)\s*[:：]?\s*"#,
-            with: "",
-            options: .regularExpression
-        )
-        return withoutLabel.trimmingCharacters(in: .whitespacesAndNewlines)
+        containsAny(line, ["传真", "fax"]) ||
+            line.range(of: #"(?i)(?:^|[\s/;|])F\s*[:：]"#, options: .regularExpression) != nil
     }
 
     nonisolated private static func isCompanyLine(_ line: String) -> Bool {

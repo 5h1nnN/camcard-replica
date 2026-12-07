@@ -249,13 +249,16 @@ struct CardDetailView: View {
 
     private var contactSection: some View {
         VStack(spacing: 0) {
-            contactRow(display(currentDraft.mobilePhone, fallback: "未填写手机"), "iphone", trailingSymbol: "message.fill", id: "mobilePhone")
-            Divider().padding(.leading, 52)
-            contactRow(display(currentDraft.officePhone, fallback: "未填写座机"), "phone.fill", id: "officePhone")
-            Divider().padding(.leading, 52)
-            contactRow(display(currentDraft.faxPhone, fallback: "未填写传真"), "printer.fill", id: "faxPhone")
-            Divider().padding(.leading, 52)
-            contactRow(display(currentDraft.email, fallback: "未填写邮箱"), "envelope.fill", id: "email")
+            ForEach(currentDraft.phones.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) { phone in
+                contactRow(phone.value, phone.kind == .fax ? "printer.fill" : "phone.fill", id: "phone.\(phone.id)")
+                    .accessibilityHint(phone.kind.title)
+                Divider().padding(.leading, 52)
+            }
+            ForEach(currentDraft.emails.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) { email in
+                contactRow(email.value, "envelope.fill", id: "email.\(email.id)")
+                    .accessibilityHint(email.kind.title)
+                Divider().padding(.leading, 52)
+            }
             Divider().padding(.leading, 52)
             contactRow(display(currentDraft.website, fallback: "未填写网站"), "globe", id: "website")
             Divider().padding(.leading, 52)

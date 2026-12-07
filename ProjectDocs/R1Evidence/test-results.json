@@ -1,0 +1,711 @@
+{
+  "devices": [
+    {
+      "architecture": "arm64",
+      "deviceId": "5B47D4ED-71E2-4E3B-9933-1537BD6441AE",
+      "deviceName": "iPhone 17 Pro",
+      "modelName": "iPhone 17 Pro",
+      "osBuildNumber": "23E244",
+      "osVersion": "26.4",
+      "platform": "iOS Simulator"
+    }
+  ],
+  "testNodes": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "duration": "13秒",
+                  "durationInSeconds": 13.908808946609497,
+                  "name": "testCaptureReviewResultAndDetailFlow()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testCaptureReviewResultAndDetailFlow()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testCaptureReviewResultAndDetailFlow",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "43秒",
+                  "durationInSeconds": 43.294103026390076,
+                  "name": "testContactRowsCanChangeTypeMoveDeleteAndCancel()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testContactRowsCanChangeTypeMoveDeleteAndCancel()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testContactRowsCanChangeTypeMoveDeleteAndCancel",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "36秒",
+                  "durationInSeconds": 36.69694399833679,
+                  "name": "testDetailDisplaysEverySavedContactField()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testDetailDisplaysEverySavedContactField()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testDetailDisplaysEverySavedContactField",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "18秒",
+                  "durationInSeconds": 18.498048067092896,
+                  "name": "testEmptySearchKeyboardAndCardsTabStateAreStable()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testEmptySearchKeyboardAndCardsTabStateAreStable()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testEmptySearchKeyboardAndCardsTabStateAreStable",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "children": [
+                    {
+                      "name": "R06: detail has no direct image preview; pending R3",
+                      "nodeType": "Expected Failure"
+                    }
+                  ],
+                  "duration": "13秒",
+                  "durationInSeconds": 13.239130020141602,
+                  "name": "testKnownGapDetailOffersImageAndRealContactActions()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testKnownGapDetailOffersImageAndRealContactActions()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testKnownGapDetailOffersImageAndRealContactActions",
+                  "nodeType": "Test Case",
+                  "result": "Expected Failure"
+                },
+                {
+                  "children": [
+                    {
+                      "name": "R03: first launch requires demo login; pending R4",
+                      "nodeType": "Expected Failure"
+                    }
+                  ],
+                  "duration": "5秒",
+                  "durationInSeconds": 5.439880013465881,
+                  "name": "testKnownGapGuestCanReachCardHolderWithoutLogin()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testKnownGapGuestCanReachCardHolderWithoutLogin()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testKnownGapGuestCanReachCardHolderWithoutLogin",
+                  "nodeType": "Test Case",
+                  "result": "Expected Failure"
+                },
+                {
+                  "children": [
+                    {
+                      "name": "R02: correction opens explanation instead of a crop editor; pending R2",
+                      "nodeType": "Expected Failure"
+                    }
+                  ],
+                  "duration": "12秒",
+                  "durationInSeconds": 12.229979038238525,
+                  "name": "testKnownGapReviewOpensManualCropEditor()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testKnownGapReviewOpensManualCropEditor()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testKnownGapReviewOpensManualCropEditor",
+                  "nodeType": "Test Case",
+                  "result": "Expected Failure"
+                },
+                {
+                  "duration": "15秒",
+                  "durationInSeconds": 15.992773056030273,
+                  "name": "testLocalLoginAndMainTabs()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testLocalLoginAndMainTabs()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testLocalLoginAndMainTabs",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "9秒",
+                  "durationInSeconds": 9.697553992271423,
+                  "name": "testPlaceholderFeedbackCanBeClosed()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testPlaceholderFeedbackCanBeClosed()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testPlaceholderFeedbackCanBeClosed",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "38秒",
+                  "durationInSeconds": 38.27811098098755,
+                  "name": "testReviewCanAddAndPersistSecondPhoneAndEmail()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testReviewCanAddAndPersistSecondPhoneAndEmail()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testReviewCanAddAndPersistSecondPhoneAndEmail",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "30秒",
+                  "durationInSeconds": 30.341704964637756,
+                  "name": "testSavedCardCanBeAssignedToACreatedGroupAndOpenedFromIt()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testSavedCardCanBeAssignedToACreatedGroupAndOpenedFromIt()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testSavedCardCanBeAssignedToACreatedGroupAndOpenedFromIt",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "17秒",
+                  "durationInSeconds": 17.644492983818054,
+                  "name": "testSavedCardCanCreateAndThenUpdateASystemContact()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testSavedCardCanCreateAndThenUpdateASystemContact()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testSavedCardCanCreateAndThenUpdateASystemContact",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "40秒",
+                  "durationInSeconds": 40.87605798244476,
+                  "name": "testSavedCardPersistsCanBeSearchedEditedAndDeleted()",
+                  "nodeIdentifier": "CamCardReplicaUITests/testSavedCardPersistsCanBeSearchedEditedAndDeleted()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testSavedCardPersistsCanBeSearchedEditedAndDeleted",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                }
+              ],
+              "name": "CamCardReplicaUITests",
+              "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests",
+              "nodeType": "Test Suite",
+              "result": "Passed"
+            }
+          ],
+          "name": "CamCardReplicaUITests",
+          "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests",
+          "nodeType": "UI test bundle",
+          "result": "Passed"
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "duration": "0.0016s",
+                  "durationInSeconds": 0.0016109943389892578,
+                  "name": "testRegressionGateRejectsEmptyOCRWrongFieldsAndPipelineErrors()",
+                  "nodeIdentifier": "BusinessCardDatasetTests/testRegressionGateRejectsEmptyOCRWrongFieldsAndPipelineErrors()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/BusinessCardDatasetTests/testRegressionGateRejectsEmptyOCRWrongFieldsAndPipelineErrors",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "41秒",
+                  "durationInSeconds": 41.96007597446442,
+                  "name": "testThirtyCardDatasetOCRBenchmark()",
+                  "nodeIdentifier": "BusinessCardDatasetTests/testThirtyCardDatasetOCRBenchmark()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/BusinessCardDatasetTests/testThirtyCardDatasetOCRBenchmark",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                }
+              ],
+              "name": "BusinessCardDatasetTests",
+              "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/BusinessCardDatasetTests",
+              "nodeType": "Test Suite",
+              "result": "Passed"
+            },
+            {
+              "children": [
+                {
+                  "duration": "0.0013s",
+                  "durationInSeconds": 0.0013470649719238281,
+                  "name": "testBilingualLabelsAreRemovedAndExpandedBusinessTermsAreClassified()",
+                  "nodeIdentifier": "CamCardReplicaTests/testBilingualLabelsAreRemovedAndExpandedBusinessTermsAreClassified()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testBilingualLabelsAreRemovedAndExpandedBusinessTermsAreClassified",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.026s",
+                  "durationInSeconds": 0.02562093734741211,
+                  "name": "testCardGroupsCreateRenameAssignAndDeleteWithoutDeletingCard()",
+                  "nodeIdentifier": "CamCardReplicaTests/testCardGroupsCreateRenameAssignAndDeleteWithoutDeletingCard()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testCardGroupsCreateRenameAssignAndDeleteWithoutDeletingCard",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00088s",
+                  "durationInSeconds": 0.0008820295333862305,
+                  "name": "testChineseCardParsingKeepsMissingWebsiteEmpty()",
+                  "nodeIdentifier": "CamCardReplicaTests/testChineseCardParsingKeepsMissingWebsiteEmpty()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testChineseCardParsingKeepsMissingWebsiteEmpty",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00077s",
+                  "durationInSeconds": 0.0007740259170532227,
+                  "name": "testCompanyRoomSuffixAndMobileRoleAreNotContactOrAddressLines()",
+                  "nodeIdentifier": "CamCardReplicaTests/testCompanyRoomSuffixAndMobileRoleAreNotContactOrAddressLines()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testCompanyRoomSuffixAndMobileRoleAreNotContactOrAddressLines",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00078s",
+                  "durationInSeconds": 0.0007760524749755859,
+                  "name": "testEnglishCardParsingExtractsOnlyVisibleValues()",
+                  "nodeIdentifier": "CamCardReplicaTests/testEnglishCardParsingExtractsOnlyVisibleValues()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testEnglishCardParsingExtractsOnlyVisibleValues",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00031s",
+                  "durationInSeconds": 0.00031304359436035156,
+                  "name": "testEnteringMainAppResetsRouteAndSelectsHome()",
+                  "nodeIdentifier": "CamCardReplicaTests/testEnteringMainAppResetsRouteAndSelectsHome()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testEnteringMainAppResetsRouteAndSelectsHome",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.049s",
+                  "durationInSeconds": 0.04852604866027832,
+                  "name": "testImageStoreSavesLoadsAndDeletesOnlyRelativeCardPaths()",
+                  "nodeIdentifier": "CamCardReplicaTests/testImageStoreSavesLoadsAndDeletesOnlyRelativeCardPaths()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testImageStoreSavesLoadsAndDeletesOnlyRelativeCardPaths",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00047s",
+                  "durationInSeconds": 0.00046694278717041016,
+                  "name": "testManualEntryPreservesImageAndStartsWithEmptyDraft()",
+                  "nodeIdentifier": "CamCardReplicaTests/testManualEntryPreservesImageAndStartsWithEmptyDraft()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testManualEntryPreservesImageAndStartsWithEmptyDraft",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0022s",
+                  "durationInSeconds": 0.0022220611572265625,
+                  "name": "testMultiplePhoneTypesAreClassifiedWithoutLosingFax()",
+                  "nodeIdentifier": "CamCardReplicaTests/testMultiplePhoneTypesAreClassifiedWithoutLosingFax()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testMultiplePhoneTypesAreClassifiedWithoutLosingFax",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00033s",
+                  "durationInSeconds": 0.00033104419708251953,
+                  "name": "testNavigationCanReturnToRootAndResetCapture()",
+                  "nodeIdentifier": "CamCardReplicaTests/testNavigationCanReturnToRootAndResetCapture()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testNavigationCanReturnToRootAndResetCapture",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00031s",
+                  "durationInSeconds": 0.0003129243850708008,
+                  "name": "testNavigationStartsAtLaunchWithHomeSelectedAndIdleCaptureFlow()",
+                  "nodeIdentifier": "CamCardReplicaTests/testNavigationStartsAtLaunchWithHomeSelectedAndIdleCaptureFlow()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testNavigationStartsAtLaunchWithHomeSelectedAndIdleCaptureFlow",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.042s",
+                  "durationInSeconds": 0.0422060489654541,
+                  "name": "testPersistenceCreatesUpdatesSearchesAndDeletesCardWithImage()",
+                  "nodeIdentifier": "CamCardReplicaTests/testPersistenceCreatesUpdatesSearchesAndDeletesCardWithImage()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testPersistenceCreatesUpdatesSearchesAndDeletesCardWithImage",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.28s",
+                  "durationInSeconds": 0.2821919918060303,
+                  "name": "testPerspectiveCorrectionProducesAReadableCroppedImage()",
+                  "nodeIdentifier": "CamCardReplicaTests/testPerspectiveCorrectionProducesAReadableCroppedImage()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testPerspectiveCorrectionProducesAReadableCroppedImage",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00038s",
+                  "durationInSeconds": 0.00037992000579833984,
+                  "name": "testPlaceholderActionHasStableIdentityAndSource()",
+                  "nodeIdentifier": "CamCardReplicaTests/testPlaceholderActionHasStableIdentityAndSource()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testPlaceholderActionHasStableIdentityAndSource",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0014s",
+                  "durationInSeconds": 0.0013870000839233398,
+                  "name": "testRecognitionQualityPrefersCompleteContactText()",
+                  "nodeIdentifier": "CamCardReplicaTests/testRecognitionQualityPrefersCompleteContactText()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testRecognitionQualityPrefersCompleteContactText",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00036s",
+                  "durationInSeconds": 0.0003579854965209961,
+                  "name": "testRecognizedTextIsSortedByRowsThenColumns()",
+                  "nodeIdentifier": "CamCardReplicaTests/testRecognizedTextIsSortedByRowsThenColumns()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testRecognizedTextIsSortedByRowsThenColumns",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00092s",
+                  "durationInSeconds": 0.0009169578552246094,
+                  "name": "testSingleLineBilingualNameRemainsAvailable()",
+                  "nodeIdentifier": "CamCardReplicaTests/testSingleLineBilingualNameRemainsAvailable()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testSingleLineBilingualNameRemainsAvailable",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00041s",
+                  "durationInSeconds": 0.0004080533981323242,
+                  "name": "testSmartGroupFiltersUsePersistedFields()",
+                  "nodeIdentifier": "CamCardReplicaTests/testSmartGroupFiltersUsePersistedFields()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testSmartGroupFiltersUsePersistedFields",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0004s",
+                  "durationInSeconds": 0.0003979206085205078,
+                  "name": "testStartingAndCancellingSelectionDoesNotDestroyExistingDraft()",
+                  "nodeIdentifier": "CamCardReplicaTests/testStartingAndCancellingSelectionDoesNotDestroyExistingDraft()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testStartingAndCancellingSelectionDoesNotDestroyExistingDraft",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0081s",
+                  "durationInSeconds": 0.008073925971984863,
+                  "name": "testSwiftDataRecordSurvivesContainerRecreation()",
+                  "nodeIdentifier": "CamCardReplicaTests/testSwiftDataRecordSurvivesContainerRecreation()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testSwiftDataRecordSurvivesContainerRecreation",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00031s",
+                  "durationInSeconds": 0.00031197071075439453,
+                  "name": "testSyntheticFixtureUsesReservedExampleDomain()",
+                  "nodeIdentifier": "CamCardReplicaTests/testSyntheticFixtureUsesReservedExampleDomain()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testSyntheticFixtureUsesReservedExampleDomain",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.002s",
+                  "durationInSeconds": 0.0020369291305541992,
+                  "name": "testSystemContactMappingRequiresANameOrCompany()",
+                  "nodeIdentifier": "CamCardReplicaTests/testSystemContactMappingRequiresANameOrCompany()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testSystemContactMappingRequiresANameOrCompany",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00052s",
+                  "durationInSeconds": 0.0005210638046264648,
+                  "name": "testSystemContactMappingUsesOnlyConfirmedCardFields()",
+                  "nodeIdentifier": "CamCardReplicaTests/testSystemContactMappingUsesOnlyConfirmedCardFields()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testSystemContactMappingUsesOnlyConfirmedCardFields",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.7s",
+                  "durationInSeconds": 0.6955020427703857,
+                  "name": "testVisionRecognizesChineseSyntheticCard()",
+                  "nodeIdentifier": "CamCardReplicaTests/testVisionRecognizesChineseSyntheticCard()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testVisionRecognizesChineseSyntheticCard",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.69s",
+                  "durationInSeconds": 0.6946020126342773,
+                  "name": "testVisionRecognizesEnglishSyntheticCard()",
+                  "nodeIdentifier": "CamCardReplicaTests/testVisionRecognizesEnglishSyntheticCard()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testVisionRecognizesEnglishSyntheticCard",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.2s",
+                  "durationInSeconds": 0.20188593864440918,
+                  "name": "testVisionReturnsEmptyTextForBlankImage()",
+                  "nodeIdentifier": "CamCardReplicaTests/testVisionReturnsEmptyTextForBlankImage()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests/testVisionReturnsEmptyTextForBlankImage",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                }
+              ],
+              "name": "CamCardReplicaTests",
+              "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/CamCardReplicaTests",
+              "nodeType": "Test Suite",
+              "result": "Passed"
+            },
+            {
+              "children": [
+                {
+                  "duration": "0.00045s",
+                  "durationInSeconds": 0.000453948974609375,
+                  "name": "testDiscardedDraftDoesNotMutateSavedCard()",
+                  "nodeIdentifier": "MultiContactTests/testDiscardedDraftDoesNotMutateSavedCard()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testDiscardedDraftDoesNotMutateSavedCard",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0035s",
+                  "durationInSeconds": 0.003488898277282715,
+                  "name": "testDraftAndModelPreserveIDsOrderingAndAllTypes()",
+                  "nodeIdentifier": "MultiContactTests/testDraftAndModelPreserveIDsOrderingAndAllTypes()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testDraftAndModelPreserveIDsOrderingAndAllTypes",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00064s",
+                  "durationInSeconds": 0.0006369352340698242,
+                  "name": "testEmailLabelsPreserveSameValueWithDifferentTypes()",
+                  "nodeIdentifier": "MultiContactTests/testEmailLabelsPreserveSameValueWithDifferentTypes()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testEmailLabelsPreserveSameValueWithDifferentTypes",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00054s",
+                  "durationInSeconds": 0.0005400180816650391,
+                  "name": "testExtraMobileIsNeverReclassifiedAsOfficeToFillSlot()",
+                  "nodeIdentifier": "MultiContactTests/testExtraMobileIsNeverReclassifiedAsOfficeToFillSlot()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testExtraMobileIsNeverReclassifiedAsOfficeToFillSlot",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00093s",
+                  "durationInSeconds": 0.000926971435546875,
+                  "name": "testMixedInlineLabelsAndDuplicateValuesKeepCorrectTypes()",
+                  "nodeIdentifier": "MultiContactTests/testMixedInlineLabelsAndDuplicateValuesKeepCorrectTypes()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testMixedInlineLabelsAndDuplicateValuesKeepCorrectTypes",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00061s",
+                  "durationInSeconds": 0.0006140470504760742,
+                  "name": "testOCRLabelVariantsAndShortLabelsRemainTyped()",
+                  "nodeIdentifier": "MultiContactTests/testOCRLabelVariantsAndShortLabelsRemainTyped()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testOCRLabelVariantsAndShortLabelsRemainTyped",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00059s",
+                  "durationInSeconds": 0.0005919933319091797,
+                  "name": "testPhoneSearchAndEmptyQueriesDoNotMisMatchText()",
+                  "nodeIdentifier": "MultiContactTests/testPhoneSearchAndEmptyQueriesDoNotMisMatchText()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testPhoneSearchAndEmptyQueriesDoNotMisMatchText",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "1秒",
+                  "durationInSeconds": 1.0105249881744385,
+                  "name": "testRealLegacyFileStoreUpgradesAndMigrationIsIdempotent()",
+                  "nodeIdentifier": "MultiContactTests/testRealLegacyFileStoreUpgradesAndMigrationIsIdempotent()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testRealLegacyFileStoreUpgradesAndMigrationIsIdempotent",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0004s",
+                  "durationInSeconds": 0.0003960132598876953,
+                  "name": "testRemovingAllValuesDoesNotResurrectLegacyScalars()",
+                  "nodeIdentifier": "MultiContactTests/testRemovingAllValuesDoesNotResurrectLegacyScalars()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testRemovingAllValuesDoesNotResurrectLegacyScalars",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00039s",
+                  "durationInSeconds": 0.00038695335388183594,
+                  "name": "testUpdatingSameContactKeepsIdentifierAndMapsEveryValueAndLabel()",
+                  "nodeIdentifier": "MultiContactTests/testUpdatingSameContactKeepsIdentifierAndMapsEveryValueAndLabel()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests/testUpdatingSameContactKeepsIdentifierAndMapsEveryValueAndLabel",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                }
+              ],
+              "name": "MultiContactTests",
+              "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/MultiContactTests",
+              "nodeType": "Test Suite",
+              "result": "Passed"
+            },
+            {
+              "children": [
+                {
+                  "duration": "0.19s",
+                  "durationInSeconds": 0.18938910961151123,
+                  "name": "testBlankImageCanStillContinueWithManualEntry()",
+                  "nodeIdentifier": "ReviewRegressionTests/testBlankImageCanStillContinueWithManualEntry()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testBlankImageCanStillContinueWithManualEntry",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00065s",
+                  "durationInSeconds": 0.0006549358367919922,
+                  "name": "testBlankOCRIsNotAnEngineFailure()",
+                  "nodeIdentifier": "ReviewRegressionTests/testBlankOCRIsNotAnEngineFailure()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testBlankOCRIsNotAnEngineFailure",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0006s",
+                  "durationInSeconds": 0.0006039142608642578,
+                  "name": "testBothOCRBranchesFailWithDistinctEvidence()",
+                  "nodeIdentifier": "ReviewRegressionTests/testBothOCRBranchesFailWithDistinctEvidence()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testBothOCRBranchesFailWithDistinctEvidence",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0014s",
+                  "durationInSeconds": 0.0013530254364013672,
+                  "name": "testCorrectionFailureRetainsDiagnosticsAndStillRecognizesOriginal()",
+                  "nodeIdentifier": "ReviewRegressionTests/testCorrectionFailureRetainsDiagnosticsAndStillRecognizesOriginal()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testCorrectionFailureRetainsDiagnosticsAndStillRecognizesOriginal",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0015s",
+                  "durationInSeconds": 0.001479029655456543,
+                  "name": "testEngineFailureRestoresExistingDraftInsteadOfEnteringManualMode()",
+                  "nodeIdentifier": "ReviewRegressionTests/testEngineFailureRestoresExistingDraftInsteadOfEnteringManualMode()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testEngineFailureRestoresExistingDraftInsteadOfEnteringManualMode",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0011s",
+                  "durationInSeconds": 0.0011420249938964844,
+                  "name": "testInlineContactsReachExport()",
+                  "nodeIdentifier": "ReviewRegressionTests/testInlineContactsReachExport()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testInlineContactsReachExport",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "children": [
+                    {
+                      "name": "N01: selected correction replaces the original input on save; pending R2",
+                      "nodeType": "Expected Failure"
+                    }
+                  ],
+                  "duration": "0.039s",
+                  "durationInSeconds": 0.039276957511901855,
+                  "name": "testKnownGapOriginalImageSurvivesSavingCorrectedResult()",
+                  "nodeIdentifier": "ReviewRegressionTests/testKnownGapOriginalImageSurvivesSavingCorrectedResult()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testKnownGapOriginalImageSurvivesSavingCorrectedResult",
+                  "nodeType": "Test Case",
+                  "result": "Expected Failure"
+                },
+                {
+                  "duration": "0.0027s",
+                  "durationInSeconds": 0.002745985984802246,
+                  "name": "testMissingFieldsAndSecondaryRawTextArePreserved()",
+                  "nodeIdentifier": "ReviewRegressionTests/testMissingFieldsAndSecondaryRawTextArePreserved()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testMissingFieldsAndSecondaryRawTextArePreserved",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0012s",
+                  "durationInSeconds": 0.0011889934539794922,
+                  "name": "testMultipleContactsReachExport()",
+                  "nodeIdentifier": "ReviewRegressionTests/testMultipleContactsReachExport()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testMultipleContactsReachExport",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00036s",
+                  "durationInSeconds": 0.00036394596099853516,
+                  "name": "testMultiValueMetricsPenalizeMissingExtraAndWrongTypeValues()",
+                  "nodeIdentifier": "ReviewRegressionTests/testMultiValueMetricsPenalizeMissingExtraAndWrongTypeValues()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testMultiValueMetricsPenalizeMissingExtraAndWrongTypeValues",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00044s",
+                  "durationInSeconds": 0.0004400014877319336,
+                  "name": "testOCRFailureRetainsStageDomainAndCode()",
+                  "nodeIdentifier": "ReviewRegressionTests/testOCRFailureRetainsStageDomainAndCode()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testOCRFailureRetainsStageDomainAndCode",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0009s",
+                  "durationInSeconds": 0.0009000301361083984,
+                  "name": "testOneOCRBranchFailureDoesNotDiscardSuccessfulOriginal()",
+                  "nodeIdentifier": "ReviewRegressionTests/testOneOCRBranchFailureDoesNotDiscardSuccessfulOriginal()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testOneOCRBranchFailureDoesNotDiscardSuccessfulOriginal",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.0029s",
+                  "durationInSeconds": 0.0028760433197021484,
+                  "name": "testPhoneQueriesIgnoreSeparators()",
+                  "nodeIdentifier": "ReviewRegressionTests/testPhoneQueriesIgnoreSeparators()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testPhoneQueriesIgnoreSeparators",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "8秒",
+                  "durationInSeconds": 8.035011053085327,
+                  "name": "testReviewDatasetCharacterization()",
+                  "nodeIdentifier": "ReviewRegressionTests/testReviewDatasetCharacterization()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testReviewDatasetCharacterization",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.003s",
+                  "durationInSeconds": 0.003035902976989746,
+                  "name": "testReviewFixturesHaveStableImagesAndCompleteGroundTruth()",
+                  "nodeIdentifier": "ReviewRegressionTests/testReviewFixturesHaveStableImagesAndCompleteGroundTruth()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testReviewFixturesHaveStableImagesAndCompleteGroundTruth",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "0.00061s",
+                  "durationInSeconds": 0.0006059408187866211,
+                  "name": "testSuccessfulBlankBranchRemainsNoTextWhenOtherBranchFails()",
+                  "nodeIdentifier": "ReviewRegressionTests/testSuccessfulBlankBranchRemainsNoTextWhenOtherBranchFails()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests/testSuccessfulBlankBranchRemainsNoTextWhenOtherBranchFails",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                }
+              ],
+              "name": "ReviewRegressionTests",
+              "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests/ReviewRegressionTests",
+              "nodeType": "Test Suite",
+              "result": "Passed"
+            }
+          ],
+          "name": "CamCardReplicaTests",
+          "nodeIdentifierURL": "test://com.apple.xcode/CamCardReplica/CamCardReplicaTests",
+          "nodeType": "Unit test bundle",
+          "result": "Passed"
+        }
+      ],
+      "name": "CamCardReplica",
+      "nodeType": "Test Plan",
+      "result": "Passed"
+    }
+  ],
+  "testPlanConfigurations": [
+    {
+      "configurationId": "1",
+      "configurationName": "Test Scheme Action"
+    }
+  ]
+}

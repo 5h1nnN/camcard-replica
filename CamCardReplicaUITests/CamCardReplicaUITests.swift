@@ -239,12 +239,60 @@ final class CamCardReplicaUITests: XCTestCase {
         }
     }
 
-    func testKnownGapReviewSupportsAddingSecondPhone() {
+    func testReviewCanAddAndPersistSecondPhoneAndEmail() {
         openReviewForKnownGap()
-        app.buttons["placeholder.review.add.电话"].tap()
-        XCTExpectFailure("R01: add-phone opens a placeholder instead of another input; pending R1") {
-            XCTAssertFalse(element("placeholder.sheet").waitForExistence(timeout: 2))
+        let phones = app.textFields.matching(NSPredicate(format: "identifier BEGINSWITH %@", "core.review.phone.value."))
+        let addPhone = app.buttons["core.review.add.phone"]
+        reveal(addPhone)
+        let previousPhoneCount = phones.count
+        addPhone.tap()
+        XCTAssertEqual(phones.count, previousPhoneCount + 1)
+        let secondPhone = phones.element(boundBy: previousPhoneCount)
+        reveal(secondPhone)
+        secondPhone.tap()
+        secondPhone.typeText("13800004402")
+        app.buttons["core.review.keyboardDone"].tap()
+
+        let addEmail = app.buttons["core.review.add.email"]
+        reveal(addEmail)
+        addEmail.tap()
+        let emails = app.textFields.matching(NSPredicate(format: "identifier BEGINSWITH %@", "core.review.email.value."))
+        let secondEmail = emails.element(boundBy: emails.count - 1)
+        reveal(secondEmail)
+        secondEmail.tap()
+        secondEmail.typeText("second@example.com")
+        app.buttons["core.review.keyboardDone"].tap()
+        let reviewImage = XCTAttachment(screenshot: app.screenshot())
+        reviewImage.name = "R1-multiple-contact-review"
+        reviewImage.lifetime = .keepAlways
+        add(reviewImage)
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.buttons["core.result.detail"].tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
+        for value in ["13800004402", "second@example.com"] {
+            let field = app.staticTexts[value]
+            reveal(field)
+            XCTAssertTrue(field.exists)
         }
+        let detailImage = XCTAttachment(screenshot: app.screenshot())
+        detailImage.name = "R1-multiple-contact-detail"
+        detailImage.lifetime = .keepAlways
+        add(detailImage)
+        app.terminate()
+        app.launchArguments = ["-UITesting", "-AppleInterfaceStyle", "Light"]
+        app.launch()
+        login()
+        app.buttons["core.tab.cards"].tap()
+        let search = app.textFields["core.cards.search"]
+        search.tap()
+        search.typeText("138-0000-4402")
+        XCTAssertTrue(savedCardButton.waitForExistence(timeout: 3))
+        savedCardButton.tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
+        let restored = app.staticTexts["second@example.com"]
+        reveal(restored)
+        XCTAssertTrue(restored.exists)
     }
 
     func testKnownGapReviewOpensManualCropEditor() {
@@ -253,6 +301,57 @@ final class CamCardReplicaUITests: XCTestCase {
         XCTExpectFailure("R02: correction opens explanation instead of a crop editor; pending R2") {
             XCTAssertTrue(element("screen.cropEditor").waitForExistence(timeout: 2))
         }
+    }
+
+    func testContactRowsCanChangeTypeMoveDeleteAndCancel() {
+        openReviewForKnownGap()
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.buttons["core.result.detail"].tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
+        app.buttons["core.detail.edit"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
+        let phones = app.textFields.matching(NSPredicate(format: "identifier BEGINSWITH %@", "core.review.phone.value."))
+        let count = phones.count
+        let add = app.buttons["core.review.add.phone"]
+        reveal(add)
+        add.tap()
+        let row = phones.element(boundBy: count)
+        reveal(row)
+        row.tap()
+        row.typeText("13800009999")
+        let rowID = row.identifier.replacingOccurrences(of: "core.review.phone.value.", with: "")
+        app.buttons["core.review.keyboardDone"].tap()
+        let type = app.buttons["core.review.phone.type.\(rowID)"]
+        reveal(type)
+        type.tap()
+        app.buttons["其他电话"].tap()
+        XCTAssertEqual(app.textFields["core.review.phone.value.\(rowID)"].label, "其他电话")
+        let options = app.buttons["core.review.phone.options.\(rowID)"]
+        options.tap()
+        app.buttons["上移"].tap()
+        XCTAssertEqual(phones.element(boundBy: count - 1).identifier, "core.review.phone.value.\(rowID)")
+        options.tap()
+        app.buttons["删除"].tap()
+        XCTAssertFalse(app.textFields["core.review.phone.value.\(rowID)"].exists)
+        XCTAssertEqual(phones.count, count)
+
+        let addEmail = app.buttons["core.review.add.email"]
+        reveal(addEmail)
+        addEmail.tap()
+        let emails = app.textFields.matching(NSPredicate(format: "identifier BEGINSWITH %@", "core.review.email.value."))
+        let email = emails.element(boundBy: emails.count - 1)
+        reveal(email)
+        email.tap()
+        email.typeText("discarded@example.com")
+        app.buttons["core.review.keyboardDone"].tap()
+        app.buttons["core.review.back"].tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
+        app.buttons["core.detail.edit"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
+        reveal(app.buttons["core.review.add.email"])
+        XCTAssertEqual(emails.count, 1)
+        XCTAssertFalse(app.textFields.matching(NSPredicate(format: "value == %@", "discarded@example.com")).firstMatch.exists)
     }
 
     func testKnownGapDetailOffersImageAndRealContactActions() {

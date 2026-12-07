@@ -15,6 +15,7 @@ struct CamCardReplicaApp: App {
     init() {
         do {
             modelContainer = try ModelContainer(for: BusinessCard.self, CardGroup.self)
+            try CardContactMigration.materializeLegacyContacts(in: modelContainer.mainContext)
 
             if ProcessInfo.processInfo.arguments.contains("-ResetUITestStore") {
                 let context = ModelContext(modelContainer)

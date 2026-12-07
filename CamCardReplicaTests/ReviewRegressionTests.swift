@@ -20,8 +20,10 @@ final class ReviewRegressionTests: XCTestCase {
                 "selectedSource": result.selectedSource.rawValue,
                 "expected": ["mobile": fixture.contacts.mobile, "office": fixture.contacts.office,
                              "fax": fixture.contacts.fax, "emails": fixture.contacts.emails],
-                "actual": ["mobile": result.draft.mobilePhone, "office": result.draft.officePhone,
-                           "fax": result.draft.faxPhone, "emails": result.draft.email],
+                "actual": ["mobile": result.draft.phones.filter { $0.kind == .mobile }.map(\.value),
+                           "office": result.draft.phones.filter { $0.kind == .office }.map(\.value),
+                           "fax": result.draft.phones.filter { $0.kind == .fax }.map(\.value),
+                           "emails": result.draft.emails.map(\.value)],
                 "valueMetrics": contactMetrics(expected: fixture.contacts, actual: result.draft),
                 "issues": result.issues.map { ["stage": $0.stage.rawValue, "domain": $0.domain, "code": $0.code] as [String: Any] }
             ])
@@ -72,21 +74,19 @@ final class ReviewRegressionTests: XCTestCase {
         }
     }
 
-    func testKnownGapMultipleContactsReachExport() throws {
-        try assertAllContactsReachExport(caseID: "multi", issue: "R01: same-type contacts are lost before export; pending R1")
+    func testMultipleContactsReachExport() throws {
+        try assertAllContactsReachExport(caseID: "multi")
     }
 
-    func testKnownGapInlineContactsReachExport() throws {
-        try assertAllContactsReachExport(caseID: "inline", issue: "R01: multiple values on one OCR line are lost; pending R1")
+    func testInlineContactsReachExport() throws {
+        try assertAllContactsReachExport(caseID: "inline")
     }
 
-    func testKnownGapPhoneQueriesIgnoreSeparators() throws {
+    func testPhoneQueriesIgnoreSeparators() throws {
         let fixture = try XCTUnwrap(fixtures().first { $0.id == "search" })
         let card = BusinessCard(draft: BusinessCardFieldParser.parse(fixture.rawText))
-        XCTExpectFailure("R04: equivalent digit-only and formatted numbers do not match; pending R1") {
-            for query in fixture.matchingQueries ?? [] {
-                XCTAssertTrue(card.matches(query), "Equivalent phone query should match: \(query)")
-            }
+        for query in fixture.matchingQueries ?? [] {
+            XCTAssertTrue(card.matches(query), "Equivalent phone query should match: \(query)")
         }
         XCTAssertFalse(card.matches("不存在的公司"))
     }
@@ -196,15 +196,13 @@ final class ReviewRegressionTests: XCTestCase {
         }
     }
 
-    private func assertAllContactsReachExport(caseID: String, issue: String) throws {
+    private func assertAllContactsReachExport(caseID: String) throws {
         let fixture = try XCTUnwrap(fixtures().first { $0.id == caseID })
         let contact = try SystemContactExporter.makeContact(from: BusinessCardFieldParser.parse(fixture.rawText))
         let numbers = contact.phoneNumbers.map { digits($0.value.stringValue) }
         let emails = contact.emailAddresses.map { $0.value as String }
-        XCTExpectFailure(issue) {
-            XCTAssertEqual(Set(numbers), Set((fixture.contacts.mobile + fixture.contacts.office + fixture.contacts.fax).map(digits)))
-            XCTAssertEqual(Set(emails), Set(fixture.contacts.emails))
-        }
+        XCTAssertEqual(Set(numbers), Set((fixture.contacts.mobile + fixture.contacts.office + fixture.contacts.fax).map(digits)))
+        XCTAssertEqual(Set(emails), Set(fixture.contacts.emails))
     }
 
     private func digits(_ text: String) -> String {
@@ -220,12 +218,14 @@ final class ReviewRegressionTests: XCTestCase {
     }
 
     private func contactMetrics(expected: ReviewFixture.Contacts, actual: BusinessCardDraft) -> [String: [String: Double]] {
-        let groups = [("mobile", expected.mobile, actual.mobilePhone), ("office", expected.office, actual.officePhone),
-                      ("fax", expected.fax, actual.faxPhone), ("emails", expected.emails, actual.email)]
-        return Dictionary(uniqueKeysWithValues: groups.map { type, expectedValues, actualValue in
+        let groups = [("mobile", expected.mobile, actual.phones.filter { $0.kind == .mobile }.map(\.value)),
+                      ("office", expected.office, actual.phones.filter { $0.kind == .office }.map(\.value)),
+                      ("fax", expected.fax, actual.phones.filter { $0.kind == .fax }.map(\.value)),
+                      ("emails", expected.emails, actual.emails.map(\.value))]
+        return Dictionary(uniqueKeysWithValues: groups.map { type, expectedValues, actualValues in
             let normalize: (String) -> String = type == "emails" ? { $0.lowercased() } : digits
             let expectedSet = Set(expectedValues.map(normalize))
-            let actualSet = Set(actualValue.isEmpty ? [] : [normalize(actualValue)])
+            let actualSet = Set(actualValues.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.map(normalize))
             let correct = Double(expectedSet.intersection(actualSet).count)
             return (type, ["correct": correct, "expected": Double(expectedSet.count), "actual": Double(actualSet.count),
                            "recall": expectedSet.isEmpty ? (actualSet.isEmpty ? 1 : 0) : correct / Double(expectedSet.count),

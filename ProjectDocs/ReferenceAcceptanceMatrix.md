@@ -1,10 +1,10 @@
 # Reference Test Suite 验收矩阵
 
-建立日期：2026-12-07，R0。每行都是验收规格，不以测试方法数量替代业务场景数量。
+建立日期：2026-12-07，R0；已按 R1 更新多值、搜索及升级状态。每行都是验收规格，不以测试方法数量替代业务场景数量。
 
 状态：**历史验证**表示来自此前阶段文档，本轮尚未重新运行；**本轮测试**需对应 R0 结果记录；**待修复**表示已知缺口；**待外部条件**表示缺少真机或教师锁定资料。模拟替身不作为真实硬件/通讯录通过证据。
 
-本轮执行结果与 xcresult 索引统一记录在 [StageR0AcceptanceBaseline.md](StageR0AcceptanceBaseline.md)。表中代码证据用于定位，不能单凭存在测试方法就视为已执行通过。
+执行结果与 xcresult 索引分别记录在 [R0](StageR0AcceptanceBaseline.md) 和 [R1](StageR1MultipleContacts.md)。表中代码证据用于定位，不能单凭存在测试方法就视为已执行通过。
 
 | 场景 | 前提与输入 | 操作与预期 | 核实现状 | 证据与替身边界 |
 |---|---|---|---|---|
@@ -15,28 +15,28 @@
 | T05 相册导入 | 合法 PNG/JPEG/HEIC，系统选图器 | 选图后进入识别，取消不生成记录 | 历史验证；本轮单元覆盖服务与 OCR，系统选择器未重测 | `CardImportSession.importPhoto`；UI 的 Fixture 不等于 PhotosPicker 实测 |
 | T06 边缘检测 | `boundary.png` 与现有倾斜卡 | 检测并显示区域；手动拖角、旋转、确认/取消 | 自动校正有历史验证；**手动与区域确认待 R2** | `testPerspectiveCorrectionProducesAReadableCroppedImage`；`testKnownGapReviewOpensManualCropEditor` 为预期失败 |
 | T07 OCR | 原 30 张固定集、中英卡、空白对照 | 标准卡非空原文；空白无文字；引擎错误单独提示 | R0 增加强门禁、故障注入和真实 Vision 复核 | `BusinessCardDatasetTests`、`ReviewRegressionTests`；OCR 使用真实 Vision，故障分支使用注入 |
-| T08 字段结构化 | 固定 Ground Truth、专项多值卡 | 字段正确分类，所有候选可核对 | 单值回归历史 270/270；**同类多值待 R1** | 固定集强门禁；`testKnownGapMultipleContactsReachExport`、`testKnownGapInlineContactsReachExport` 为预期失败 |
+| T08 字段结构化 | 固定 Ground Truth、专项多值卡 | 字段正确分类，所有候选可核对 | **R1 已支持同类及同行多值**，原固定集门禁保留 | `testMultipleContactsReachExport`、`testInlineContactsReachExport` 已改为普通断言；图片逐类型结果见 R1 |
 | T09 缺失字段 | `missing.png`、原集缺失字段卡 | 不生成不存在的网站、地址、联系方式 | 历史验证；R0 再测空字段与固定集 46 项 | `testChineseCardParsingKeepsMissingWebsiteEmpty`、`testMissingFieldsAndSecondaryRawTextArePreserved` |
 | T10 多电话分类 | 同时有 Mobile/Office/Fax | 各值分类、保存和显示正确 | 已有实现和历史测试；本轮回归 | `testMultiplePhoneTypesAreClassifiedWithoutLosingFax`；第二个同类型电话另按 RV01 验收 |
-| T11 人工修改 | 有识别草稿 | 修改字段后确认保存；取消不覆盖旧记录；可补录多值 | 固定槽位编辑历史验证；**增加多值待 R1** | `testSavedCardPersistsCanBeSearchedEditedAndDeleted`；新增加号用预期失败标记 |
+| T11 人工修改 | 有识别草稿 | 修改字段后确认保存；取消不覆盖旧记录；可补录多值 | **R1 支持添加、改类型、排序、删除和取消** | `testReviewCanAddAndPersistSecondPhoneAndEmail`、`testContactRowsCanChangeTypeMoveDeleteAndCancel`，真实表单与存储 |
 | T12 保存 | 核对后确认 | 列表出现记录，取消无半成品，失败可重试 | 历史验证；本轮回归 | `testPersistenceCreatesUpdatesSearchesAndDeletesCardWithImage`、核心 UI 流程；SwiftData 与文件真实 |
 | T13 详情 | 已保存完整字段 | 所有字段可查看；正文还要求原图、电话/邮箱/网站操作 | 字段显示已实现；**图片/系统动作待 R2/R3** | `testDetailDisplaysEverySavedContactField`；`testKnownGapDetailOffersImageAndRealContactActions` 中两项预期失败 |
 | T14 编辑 | 已保存记录及原图 | 修改姓名/公司保存，列表、详情同步；取消不改 | 历史验证；本轮回归 | 持久化单元及 `testSavedCardPersistsCanBeSearchedEditedAndDeleted` |
-| T15 搜索 | 姓名、公司、职位、电话、邮箱 | 搜索片段返回正确记录；不存在内容为空 | 文本匹配已有实现；**电话格式归一化待 R1** | 持久化与 UI 搜索测试；`testKnownGapPhoneQueriesIgnoreSeparators` 是扩展预期失败，不将其等同 T15 全失败 |
+| T15 搜索 | 姓名、公司、职位、电话、邮箱 | 搜索片段返回正确记录；不存在内容为空 | **R1 支持搜索全部电话/邮箱及电话号码格式归一化** | `testPhoneQueriesIgnoreSeparators`、`testPhoneSearchAndEmptyQueriesDoNotMisMatchText` 和重启 UI 搜索；普通文字不会走空数字串匹配 |
 | T16 标签/分组 | 已保存记录及自定义分组 | 新建→添加成员→按组查看→移除/删除，不删名片 | 历史验证；本轮回归 | `testCardGroupsCreateRenameAssignAndDeleteWithoutDeletingCard`、分组 UI 测试；真实 SwiftData |
 | T17 删除 | 已保存记录及图片 | 确认后列表消失、图片清理；取消仍存在 | 历史验证；本轮回归 | 持久化单元和编辑删除 UI；正常路径真实文件清理 |
-| T18 持久化 | 保存并人工修改、备注、分组 | Kill→Relaunch，字段、图像、分组保留 | 字段/关系/单图片历史验证；**双图、升级待 R1/R2** | 容器重建单元及真实终止重启 UI；不会把校正图误称为已保留输入原图 |
-| T19 导出 | 已确认字段、完整/有限/拒绝权限 | 真实 Contacts 创建/更新，全部值及标签映射正确 | 单值映射单元可测；**真实写入待 R5，多值待 R1** | `makeContact` 单元构造真实内存对象；现有 UI 在 `-UITesting` 下模拟导出成功，不是真实写入证据 |
+| T18 持久化 | 保存并人工修改、备注、分组 | Kill→Relaunch，字段、图像、分组保留 | **R1 验证多值与旧文件库兼容升级**；双图仍待 R2 | `testRealLegacyFileStoreUpgradesAndMigrationIsIdempotent` 与真实重启 UI；不会把校正图误称为已保留输入原图 |
+| T19 导出 | 已确认字段、完整/有限/拒绝权限 | 真实 Contacts 创建/更新，全部值及标签映射正确 | **R1 多值与类型映射可测；真实写入待 R5** | `testUpdatingSameContactKeepsIdentifierAndMapsEveryValueAndLabel` 验证内存联系人更新；现有 UI 在 `-UITesting` 下模拟导出成功，不是真实写入证据 |
 | T20 异常 | 取消、坏图、空图、权限拒绝、空字段、存储失败 | 无半成品；可返回/重试；无文字与执行失败区分 | R0 补故障分类；权限与存储故障完整覆盖仍待 R5 | 注入测试验证引擎失败恢复；空白图为真实 Vision；未覆盖的错误不可补填通过 |
 
 ## 评审主题到扩展验收的映射
 
 | 主题 | 明确验收 | R0 保护方式 | 后续关闭条件 |
 |---|---|---|---|
-| R01 多值/加号 | RV01、RV02、RV03 | 两个解析→联系人映射预期失败、加号 UI 预期失败、完整多值 GT | R1 全链及旧库升级通过后移除预期失败 |
+| R01 多值/加号 | RV01、RV02、RV03 | R0 预期失败已在 R1 转为普通断言，保留完整多值 GT | R1 已实现并验证数据链、表单及文件库升级；真实 Contacts 写入仍由 R5 验收 |
 | R02 手动裁剪 | RV05 | 四角 GT、校正单元、裁剪 UI 预期失败 | R2 坐标、交叉/越界、确认取消及重识别保护通过 |
 | R03 游客 | RV08 | 首启 UI 预期失败 | R4 普通启动与测试启动均可达游客名片夹 |
-| R04 电话搜索 | RV04 | 四种等价查询，严格预期失败 | R1 格式变体均命中，普通文字不误匹配 |
+| R04 电话搜索 | RV04 | R0 预期失败已转为普通断言，增加重启搜索 UI | R1 已验证格式变体命中、普通文字不误匹配 |
 | R05 系统操作 | RV07 | 网站按钮仍弹占位的 UI 预期失败 | R3 拨号/邮件/网页/地图实际交接及失败恢复 |
 | R06 看图 | RV07 | 直接图片入口 UI 预期失败 | R3 图片放大、缺图恢复、原/处理图切换 |
 | R07 真机交付 | RV10 | 明确真机检查步骤，标记未验收 | R5 真机、签名与交付证据齐全 |

@@ -124,7 +124,7 @@ enum SystemContactExporter {
         }
     }
 
-    private static func populate(
+    static func populate(
         _ contact: CNMutableContact,
         from draft: BusinessCardDraft
     ) throws {
@@ -139,16 +139,27 @@ enum SystemContactExporter {
         contact.organizationName = company
         contact.jobTitle = draft.jobTitle.trimmingCharacters(in: .whitespacesAndNewlines)
 
-        contact.phoneNumbers = [
-            labeledPhone(draft.mobilePhone, label: CNLabelPhoneNumberMobile),
-            labeledPhone(draft.officePhone, label: CNLabelWork),
-            labeledPhone(draft.faxPhone, label: CNLabelPhoneNumberWorkFax)
-        ].compactMap { $0 }
-
-        let email = draft.email.trimmingCharacters(in: .whitespacesAndNewlines)
-        contact.emailAddresses = email.isEmpty ? [] : [
-            CNLabeledValue(label: CNLabelWork, value: email as NSString)
-        ]
+        contact.phoneNumbers = draft.phones.compactMap { phone in
+            let label: String
+            switch phone.kind {
+            case .mobile: label = CNLabelPhoneNumberMobile
+            case .office: label = CNLabelWork
+            case .fax: label = CNLabelPhoneNumberWorkFax
+            case .other: label = CNLabelOther
+            }
+            return labeledPhone(phone.value, label: label)
+        }
+        contact.emailAddresses = draft.emails.compactMap { email in
+            let value = email.value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !value.isEmpty else { return nil }
+            let label: String
+            switch email.kind {
+            case .work: label = CNLabelWork
+            case .personal: label = CNLabelHome
+            case .other: label = CNLabelOther
+            }
+            return CNLabeledValue(label: label, value: value as NSString)
+        }
 
         let website = draft.website.trimmingCharacters(in: .whitespacesAndNewlines)
         contact.urlAddresses = website.isEmpty ? [] : [
