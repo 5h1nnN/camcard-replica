@@ -14,7 +14,7 @@ struct ContentView: View {
 
     init() {
         let isUITesting = ProcessInfo.processInfo.arguments.contains("-UITesting")
-        _navigation = State(initialValue: AppNavigationModel(initialStage: isUITesting ? .login : .launch))
+        _navigation = State(initialValue: AppNavigationModel(initialStage: isUITesting ? .main : .launch))
         if isUITesting {
             let fixtureRecognizer: @Sendable (Data) async -> BusinessCardRecognitionResult = { data in
                 BusinessCardRecognitionResult(imageData: data, rawText: BusinessCardDraft.fixture.ocrRawText,
@@ -36,11 +36,9 @@ struct ContentView: View {
             case .launch:
                 LaunchView {
                     withAnimation(.easeInOut(duration: 0.35)) {
-                        navigation.stage = .login
+                        navigation.finishLaunch()
                     }
                 }
-            case .login:
-                LoginView()
             case .main:
                 NavigationStack(path: $navigation.path) {
                     MainTabView()
@@ -62,6 +60,8 @@ struct ContentView: View {
     @ViewBuilder
     private func destination(for route: AppRoute) -> some View {
         switch route {
+        case .login:
+            LoginView()
         case .capture:
             CaptureView()
         case .review:

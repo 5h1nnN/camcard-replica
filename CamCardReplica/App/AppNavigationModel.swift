@@ -3,7 +3,6 @@ import Observation
 
 enum AppStage: Equatable {
     case launch
-    case login
     case main
 }
 
@@ -17,6 +16,7 @@ enum AppTab: String, CaseIterable, Identifiable {
 }
 
 enum AppRoute: Hashable {
+    case login
     case capture
     case review
     case saveResult
@@ -58,7 +58,7 @@ enum CaptureFlowState: Equatable {
 @Observable
 final class AppNavigationModel {
     var stage: AppStage
-    var selectedTab: AppTab = .home
+    var selectedTab: AppTab = .cards
     var path: [AppRoute] = []
     var captureState: CaptureFlowState = .idle
     var placeholderAction: PlaceholderAction?
@@ -95,10 +95,24 @@ final class AppNavigationModel {
         )
     }
 
-    func enterMainApp() {
+    func finishLaunch() {
+        guard stage == .launch else { return }
         stage = .main
-        selectedTab = .home
+        selectedTab = .cards
         path.removeAll()
+        captureState = .idle
+        placeholderAction = nil
+    }
+
+    func openDemoLogin() {
+        guard stage == .main, !path.contains(.login) else { return }
+        path.append(.login)
+    }
+
+    func dismissDemoLogin() {
+        guard path.last == .login else { return }
+        path.removeLast()
+        placeholderAction = nil
     }
 
     func returnToCards() {

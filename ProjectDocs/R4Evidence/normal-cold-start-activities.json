@@ -1,0 +1,352 @@
+{
+  "testIdentifier" : "CamCardReplicaUITests/testNormalColdLaunchAndRestartReachEmptyCardsWithoutLogin()",
+  "testIdentifierURL" : "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testNormalColdLaunchAndRestartReachEmptyCardsWithoutLogin",
+  "testName" : "testNormalColdLaunchAndRestartReachEmptyCardsWithoutLogin()",
+  "testRuns" : [
+    {
+      "activities" : [
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715799.914,
+          "title" : "Start Test at 2026-12-08 15:43:19.914"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "childActivities" : [
+                    {
+                      "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                      "isAssociatedWithFailure" : false,
+                      "startTime" : 1796715799.946,
+                      "title" : "Terminate shinn.CamCardReplica:11789"
+                    },
+                    {
+                      "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                      "isAssociatedWithFailure" : false,
+                      "startTime" : 1796715801.211,
+                      "title" : "Setting up automation session"
+                    },
+                    {
+                      "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                      "isAssociatedWithFailure" : false,
+                      "startTime" : 1796715801.847,
+                      "title" : "Wait for shinn.CamCardReplica to idle"
+                    }
+                  ],
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715799.946,
+                  "title" : "Launch shinn.CamCardReplica"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715799.945,
+              "title" : "Open shinn.CamCardReplica"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715799.944,
+          "title" : "Set Up"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715803.123,
+          "title" : "Terminate shinn.CamCardReplica:11798"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715804.389,
+                  "title" : "Setting up automation session"
+                },
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715805.015,
+                  "title" : "Wait for shinn.CamCardReplica to idle"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715804.18,
+              "title" : "Launch shinn.CamCardReplica"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715804.18,
+          "title" : "Open shinn.CamCardReplica"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715807.179,
+                  "title" : "Checking existence of `\"screen.cards\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.177,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.cards\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715806.163,
+          "title" : "Waiting 8.0s for \"screen.cards\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715807.259,
+          "title" : "Checking existence of `\"core.cards.empty\" Any`"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715807.278,
+          "title" : "Checking existence of `\"screen.login\" Any`"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.294,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.295,
+              "title" : "Find the \"core.tab.profile\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.311,
+              "title" : "Check for interrupting elements affecting \"core.tab.profile\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.325,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.612,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715807.294,
+          "title" : "Tap \"core.tab.profile\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.614,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.616,
+              "title" : "Find the \"core.profile.login\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.636,
+              "title" : "Check for interrupting elements affecting \"core.profile.login\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.65,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715807.931,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715807.614,
+          "title" : "Tap \"core.profile.login\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715809.29,
+                  "title" : "Checking existence of `\"screen.login\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715809.289,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.login\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715808.264,
+          "title" : "Waiting 3.0s for \"screen.login\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715809.315,
+          "title" : "Terminate shinn.CamCardReplica:11800"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715810.569,
+                  "title" : "Setting up automation session"
+                },
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715811.209,
+                  "title" : "Wait for shinn.CamCardReplica to idle"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715810.357,
+              "title" : "Launch shinn.CamCardReplica"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715810.357,
+          "title" : "Open shinn.CamCardReplica"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715813.379,
+                  "title" : "Checking existence of `\"screen.cards\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715813.378,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.cards\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715812.359,
+          "title" : "Waiting 8.0s for \"screen.cards\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715813.453,
+          "title" : "Find the \"core.tab.cards\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715813.471,
+          "title" : "Checking existence of `\"screen.login\" Any`"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715813.488,
+          "title" : "Checking existence of `\"core.cards.empty\" Any`"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715813.505,
+          "title" : "Find the Target Application 'shinn.CamCardReplica'"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.attachmentContainer",
+          "attachments" : [
+            {
+              "lifetime" : "keepAlways",
+              "name" : "R4-normal-cold-start_0_B278B55F-A01C-43B3-822E-C49A383A47FC.png",
+              "payloadId" : "0~kJxlpHpOJcg2rYFrKLBOzpJq1RiZJ_IDzZLDMKHy-_g2rS-lBUzneMv213XjODln2zhkxn8QLQdLxLVPecrYkA==",
+              "timestamp" : 1796715813.582,
+              "userInfos" : [
+                {
+                  "key" : "Scale",
+                  "value" : "3"
+                }
+              ],
+              "uuid" : "8927BA4D-F78A-47D4-BA4E-4398B849EB1F"
+            }
+          ],
+          "childActivities" : [
+            {
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715813.582,
+              "title" : "R4-normal-cold-start"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715813.582,
+          "title" : "Added attachment named 'R4-normal-cold-start'"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715813.583,
+          "title" : "Tear Down"
+        }
+      ],
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "5B47D4ED-71E2-4E3B-9933-1537BD6441AE",
+        "deviceName" : "iPhone 17 Pro",
+        "modelName" : "iPhone 17 Pro",
+        "osBuildNumber" : "23E244",
+        "osVersion" : "26.4",
+        "platform" : "iOS Simulator"
+      },
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ]
+}

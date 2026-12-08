@@ -10,15 +10,32 @@ final class CamCardReplicaUITests: XCTestCase {
         app.launch()
     }
 
-    func testLocalLoginAndMainTabs() {
-        XCTAssertTrue(element("screen.login").waitForExistence(timeout: 5))
+    func testGuestTabsAndOptionalLoginCanBeCancelledOrCompleted() {
+        XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("screen.login").exists)
+        attachCropScreenshot("R4-guest-cards")
+        app.buttons["core.tab.profile"].tap()
+        app.buttons["core.profile.login"].tap()
+        XCTAssertTrue(element("screen.login").waitForExistence(timeout: 3))
+        attachCropScreenshot("R4-optional-login")
 
         app.buttons["core.login.submit"].tap()
         XCTAssertTrue(app.alerts["请先同意协议"].waitForExistence(timeout: 2))
         app.alerts.buttons["知道了"].tap()
 
-        login()
-        XCTAssertTrue(element("screen.home").waitForExistence(timeout: 5))
+        app.buttons["core.login.back"].tap()
+        XCTAssertTrue(element("screen.profile").waitForExistence(timeout: 3))
+        attachCropScreenshot("R4-guest-profile")
+        app.buttons["core.profile.login"].tap()
+        XCTAssertEqual(app.buttons["core.login.agreement"].value as? String, "未同意")
+        app.buttons["placeholder.login.agreement.privacy"].tap()
+        XCTAssertTrue(element("placeholder.sheet").waitForExistence(timeout: 3))
+        app.buttons["placeholder.close"].tap()
+        XCTAssertTrue(element("screen.login").waitForExistence(timeout: 3))
+        app.buttons["core.login.agreement"].tap()
+        app.buttons["core.login.submit"].tap()
+        XCTAssertTrue(element("screen.profile").waitForExistence(timeout: 3))
+        XCTAssertFalse(element("screen.login").exists)
 
         app.buttons["core.tab.cards"].tap()
         XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 2))
@@ -31,10 +48,11 @@ final class CamCardReplicaUITests: XCTestCase {
 
         app.buttons["core.tab.home"].tap()
         XCTAssertTrue(element("screen.home").waitForExistence(timeout: 2))
+        attachCropScreenshot("R4-home")
     }
 
     func testCaptureReviewResultAndDetailFlow() {
-        login()
+        openHomeAsGuest()
 
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
@@ -50,7 +68,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     func testDetailDisplaysEverySavedContactField() {
-        login()
+        openHomeAsGuest()
 
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
@@ -78,7 +96,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     func testPlaceholderFeedbackCanBeClosed() {
-        login()
+        openHomeAsGuest()
 
         app.buttons["placeholder.home.messages"].tap()
         XCTAssertTrue(element("placeholder.sheet").waitForExistence(timeout: 3))
@@ -88,7 +106,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     func testEmptySearchKeyboardAndCardsTabStateAreStable() {
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.cards"].tap()
 
         XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 3))
@@ -118,7 +136,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     func testSavedCardCanBeAssignedToACreatedGroupAndOpenedFromIt() {
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
         captureFixtureAndConfirm()
@@ -155,7 +173,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     func testSavedCardCanCreateAndThenUpdateASystemContact() {
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
         captureFixtureAndConfirm()
@@ -178,7 +196,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     func testSavedCardPersistsCanBeSearchedEditedAndDeleted() {
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
         captureFixtureAndConfirm()
@@ -195,7 +213,7 @@ final class CamCardReplicaUITests: XCTestCase {
         app.terminate()
         app.launchArguments = ["-UITesting", "-AppleInterfaceStyle", "Light"]
         app.launch()
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.cards"].tap()
         XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 3))
 
@@ -233,10 +251,73 @@ final class CamCardReplicaUITests: XCTestCase {
         XCTAssertFalse(savedCardButton.exists)
     }
 
-    func testKnownGapGuestCanReachCardHolderWithoutLogin() {
-        XCTExpectFailure("R03: first launch requires demo login; pending R4") {
-            XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 2))
-        }
+    func testGuestCanReachCardHolderWithoutLogin() {
+        XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("core.cards.empty").exists)
+        XCTAssertEqual(app.buttons["core.tab.cards"].value as? String, "已选中")
+        XCTAssertFalse(element("screen.login").exists)
+        app.buttons["core.tab.capture"].tap()
+        XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
+        app.buttons["core.capture.close"].tap()
+        XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 3))
+    }
+
+    func testNormalColdLaunchAndRestartReachEmptyCardsWithoutLogin() {
+        app.terminate()
+        // No -UITesting: use the production launch screen and routing.
+        app.launchArguments = ["-ResetUITestStore", "-AppleInterfaceStyle", "Light"]
+        app.launch()
+        XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("core.cards.empty").exists)
+        XCTAssertFalse(element("screen.login").exists)
+        app.buttons["core.tab.profile"].tap()
+        app.buttons["core.profile.login"].tap()
+        XCTAssertTrue(element("screen.login").waitForExistence(timeout: 3))
+        app.terminate()
+        app.launchArguments = ["-AppleInterfaceStyle", "Light"]
+        app.launch()
+        XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 8))
+        XCTAssertEqual(app.buttons["core.tab.cards"].value as? String, "已选中")
+        XCTAssertFalse(element("screen.login").exists)
+        XCTAssertTrue(element("core.cards.empty").exists)
+        attachCropScreenshot("R4-normal-cold-start")
+    }
+
+    func testGuestRecordSurvivesOptionalLoginAndNormalColdRestart() {
+        openReviewForKnownGap()
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        // Existing export UI tests also now enter as guests. This remains the
+        // explicit Contacts substitute, not a claim of real system writes.
+        app.buttons["core.result.contacts"].tap()
+        let notice = app.alerts["已存入系统通讯录"]
+        XCTAssertTrue(notice.waitForExistence(timeout: 3))
+        notice.buttons["完成"].tap()
+        app.buttons["core.result.returnCards"].tap()
+        app.buttons["core.tab.profile"].tap()
+        app.buttons["core.profile.login"].tap()
+        XCTAssertTrue(element("screen.login").waitForExistence(timeout: 3))
+        app.buttons["core.login.back"].tap()
+        app.buttons["core.profile.login"].tap()
+        app.buttons["core.login.agreement"].tap()
+        app.buttons["core.login.submit"].tap()
+        XCTAssertTrue(element("screen.profile").waitForExistence(timeout: 3))
+        app.terminate()
+        app.launchArguments = ["-AppleInterfaceStyle", "Light"]
+        app.launch()
+        XCTAssertTrue(element("screen.cards").waitForExistence(timeout: 8))
+        XCTAssertTrue(savedCardButton.waitForExistence(timeout: 5))
+        let search = app.textFields["core.cards.search"]
+        search.tap()
+        search.typeText("demo@example.com")
+        XCTAssertTrue(savedCardButton.waitForExistence(timeout: 3))
+        search.typeText("\n")
+        savedCardButton.tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["示例用户"].exists)
+        attachCropScreenshot("R4-restored-guest-card")
+        app.buttons["core.detail.imagePreview"].tap()
+        XCTAssertTrue(app.images["core.image.content"].waitForExistence(timeout: 5))
     }
 
     func testReviewCanAddAndPersistSecondPhoneAndEmail() {
@@ -282,7 +363,7 @@ final class CamCardReplicaUITests: XCTestCase {
         app.terminate()
         app.launchArguments = ["-UITesting", "-AppleInterfaceStyle", "Light"]
         app.launch()
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.cards"].tap()
         let search = app.textFields["core.cards.search"]
         search.tap()
@@ -398,7 +479,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     func testCaptureCropSupportsCancelRetakeRotationAndSavedRestart() {
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.capture"].tap()
         app.buttons["core.capture.shutter"].tap()
         waitUntilEnabled(app.buttons["core.crop.rotate"])
@@ -427,7 +508,7 @@ final class CamCardReplicaUITests: XCTestCase {
         app.terminate()
         app.launchArguments = ["-UITesting", "-AppleInterfaceStyle", "Light"]
         app.launch()
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.cards"].tap()
         XCTAssertTrue(savedCardButton.waitForExistence(timeout: 5))
         savedCardButton.tap()
@@ -528,7 +609,7 @@ final class CamCardReplicaUITests: XCTestCase {
         app.terminate()
         app.launchArguments = ["-UITesting", "-UITestingRemoveSavedImages", "-AppleInterfaceStyle", "Light"]
         app.launch()
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.cards"].tap()
         XCTAssertTrue(savedCardButton.waitForExistence(timeout: 5))
         savedCardButton.tap()
@@ -583,7 +664,7 @@ final class CamCardReplicaUITests: XCTestCase {
     }
 
     private func openReviewForKnownGap() {
-        login()
+        openHomeAsGuest()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
         captureFixtureAndConfirm()
@@ -624,11 +705,11 @@ final class CamCardReplicaUITests: XCTestCase {
         add(attachment)
     }
 
-    private func login() {
-        XCTAssertTrue(element("screen.login").waitForExistence(timeout: 5))
-        app.buttons["core.login.agreement"].tap()
-        app.buttons["core.login.submit"].tap()
+    private func openHomeAsGuest() {
         XCTAssertTrue(element("main.shell").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("screen.login").exists)
+        app.buttons["core.tab.home"].tap()
+        XCTAssertTrue(element("screen.home").waitForExistence(timeout: 3))
     }
 
     private func element(_ identifier: String) -> XCUIElement {

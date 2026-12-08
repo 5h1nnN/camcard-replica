@@ -2,7 +2,6 @@ import SwiftUI
 
 struct LaunchView: View {
     let onFinished: () -> Void
-    @State private var didScheduleTransition = false
 
     private let symbols = [
         "person.2", "envelope", "phone", "building.2", "star",
@@ -73,13 +72,11 @@ struct LaunchView: View {
             }
         }
         .screenIdentifier("screen.launch")
-        .onAppear {
-            guard !didScheduleTransition else { return }
-            didScheduleTransition = true
-            Task { @MainActor in
-                try? await Task.sleep(for: .seconds(1.35))
-                onFinished()
-            }
+        .task {
+            do { try await Task.sleep(for: .seconds(1.35)) }
+            catch { return }
+            guard !Task.isCancelled else { return }
+            onFinished()
         }
     }
 }

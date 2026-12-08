@@ -19,6 +19,7 @@ CamCardReplica 是一个使用 SwiftUI 实现的本地名片管理 iOS App。它
 - 详情查看原始/处理/留存图片，支持缩放；电话、邮件、网站及地图系统入口与失败复制。
 - 自定义分组、多分组成员关系及智能分组。
 - 创建或更新系统联系人，避免重复导出。
+- 默认游客使用本地名片功能；“我”页提供可选的登录演示。
 - 开屏、登录、首页、名片夹、拍摄、核对、结果和详情等完整 SwiftUI 页面。
 
 ## 技术栈
@@ -46,14 +47,14 @@ CamCardReplica 是一个使用 SwiftUI 实现的本地名片管理 iOS App。它
 
 Deployment Target 为 iOS 26.4，Bundle Identifier 为 `shinn.CamCardReplica`。
 
-R2/R3 实际验证环境为 Xcode 27.2（27B52）、SDK 27.2、iPhone 17 Pro / iOS 26.4 模拟器；部署版本保持 26.4。
+R2–R4 实际验证环境为 Xcode 27.2（27B52）、SDK 27.2、iPhone 17 Pro / iOS 26.4 模拟器；部署版本保持 26.4。
 
 ## 快速开始
 
 1. 使用 Xcode 打开 `CamCardReplica.xcodeproj`。
 2. 选择 `CamCardReplica` Scheme。
 3. 选择一台 iOS 26.4 模拟器或真机。
-4. 点击 Run，启动后勾选用户协议并进入本地演示登录流程。
+4. 点击 Run，开屏结束后直接进入游客名片夹；可从“我 → 登录演示”查看原登录外观。
 
 命令行构建：
 
@@ -70,7 +71,7 @@ xcodebuild \
 ## 使用流程
 
 ```text
-开屏 → 本地演示登录 → 首页/名片夹
+开屏 → 名片夹（游客，可切换首页）
                          ↓
                  拍照或相册导入
                          ↓
@@ -91,6 +92,8 @@ xcodebuild \
 
 详情中的“查看名片图片”可切换图片版本并缩放。点击联系方式交给对应系统应用；快捷电话有多个号码时先选择。模拟器无法拨号或系统无法打开时，可复制原文或返回编辑，不会显示虚假的通话/邮件发送成功。
 
+本地导入、保存、搜索、分组和导出无需登录。可选登录演示保留协议交互，取消或完成后返回原页面，不发起真实认证，也不影响已有名片；重启默认回到名片夹。
+
 ## 测试
 
 串行运行全部单元测试，避免 Xcode 同时创建多个模拟器 Clone：
@@ -105,7 +108,7 @@ xcodebuild \
   test
 ```
 
-R3 最终完整回归为 96 项：95 项普通通过、1 项 R4 游客入口严格预期失败、无意外失败或跳过；其中 78 项单元与基准测试全部通过。覆盖原有 OCR/存储/裁剪与新增图片切换缩放、缺图编辑、URL 编码、系统交接及失败恢复。详见 [R3 验证记录](ProjectDocs/StageR3DetailActions.md)。预期失败不计作游客入口已经验收。
+R4 最终完整回归为 102 项全部普通通过，0 预期失败、0 意外失败、0 跳过；包含 82 项单元与基准、20 项 UI。新增验证游客直达、可选登录退出、普通冷启动及已保存字段/图片恢复。详见 [R4 验证记录](ProjectDocs/StageR4GuestStartup.md)。真实相机、Contacts 权限/写入和统一原版对照等 R5 项仍待验收。
 
 ### 30 张名片基准
 
@@ -163,7 +166,7 @@ Artifacts/               Release 构建产物与校验信息
 
 ## 构建产物
 
-仓库中的 [Artifacts/CamCardReplica-1.0-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 是源码 `d3dc38f` 的历史 Release 模拟器构建，不包含后续 R0–R3 改动。测试当前代码请重新构建。历史包解压后得到 `CamCardReplica.app`，可通过以下命令安装到已经启动的模拟器：
+仓库中的 [Artifacts/CamCardReplica-1.0-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 是源码 `d3dc38f` 的历史 Release 模拟器构建，不包含后续 R0–R4 改动。测试当前代码请重新构建。历史包解压后得到 `CamCardReplica.app`，可通过以下命令安装到已经启动的模拟器：
 
 ```bash
 xcrun simctl install booted CamCardReplica.app
@@ -196,6 +199,7 @@ xcrun simctl launch booted shinn.CamCardReplica
 - [R1 多联系方式与兼容升级](ProjectDocs/StageR1MultipleContacts.md)
 - [R2 原图留存与手动校正](ProjectDocs/StageR2ImageReview.md)
 - [R3 详情图片与系统联系操作](ProjectDocs/StageR3DetailActions.md)
+- [R4 游客进入与冷启动](ProjectDocs/StageR4GuestStartup.md)
 - [相机与透视校正](ProjectDocs/Stage5CameraAndCorrection.md)
 - [分组功能](ProjectDocs/Stage5Grouping.md)
 - [系统联系人导出](ProjectDocs/Stage5SystemContacts.md)

@@ -1,0 +1,1344 @@
+{
+  "testIdentifier" : "CamCardReplicaUITests/testGuestRecordSurvivesOptionalLoginAndNormalColdRestart()",
+  "testIdentifierURL" : "test://com.apple.xcode/CamCardReplica/CamCardReplicaUITests/CamCardReplicaUITests/testGuestRecordSurvivesOptionalLoginAndNormalColdRestart",
+  "testName" : "testGuestRecordSurvivesOptionalLoginAndNormalColdRestart()",
+  "testRuns" : [
+    {
+      "activities" : [
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715703.208,
+          "title" : "Start Test at 2026-12-08 15:41:43.208"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "childActivities" : [
+                    {
+                      "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                      "isAssociatedWithFailure" : false,
+                      "startTime" : 1796715703.239,
+                      "title" : "Terminate shinn.CamCardReplica:11725"
+                    },
+                    {
+                      "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                      "isAssociatedWithFailure" : false,
+                      "startTime" : 1796715704.482,
+                      "title" : "Setting up automation session"
+                    },
+                    {
+                      "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                      "isAssociatedWithFailure" : false,
+                      "startTime" : 1796715705.145,
+                      "title" : "Wait for shinn.CamCardReplica to idle"
+                    }
+                  ],
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715703.239,
+                  "title" : "Launch shinn.CamCardReplica"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715703.238,
+              "title" : "Open shinn.CamCardReplica"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715703.237,
+          "title" : "Set Up"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715707.446,
+                  "title" : "Checking existence of `\"main.shell\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715707.445,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"main.shell\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715706.425,
+          "title" : "Waiting 5.0s for \"main.shell\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715707.507,
+          "title" : "Checking existence of `\"screen.login\" Any`"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715707.526,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715707.527,
+              "title" : "Find the \"core.tab.home\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715707.544,
+              "title" : "Check for interrupting elements affecting \"core.tab.home\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715707.56,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715707.846,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715707.526,
+          "title" : "Tap \"core.tab.home\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715708.88,
+                  "title" : "Checking existence of `\"screen.home\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715708.878,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.home\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715707.848,
+          "title" : "Waiting 3.0s for \"screen.home\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715708.918,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715708.919,
+              "title" : "Find the \"core.tab.capture\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715708.939,
+              "title" : "Check for interrupting elements affecting \"core.tab.capture\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715708.955,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715709.241,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715708.917,
+          "title" : "Tap \"core.tab.capture\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715710.622,
+                  "title" : "Checking existence of `\"screen.capture\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715710.621,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.capture\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715709.585,
+          "title" : "Waiting 3.0s for \"screen.capture\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715710.648,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715710.649,
+              "title" : "Find the \"core.capture.shutter\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715710.657,
+              "title" : "Check for interrupting elements affecting \"core.capture.shutter\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715710.665,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715710.946,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715710.648,
+          "title" : "Tap \"core.capture.shutter\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715712.437,
+                  "title" : "Checking existence of `\"screen.cropEditor\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715712.436,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.cropEditor\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715711.415,
+          "title" : "Waiting 5.0s for \"screen.cropEditor\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715713.463,
+                  "title" : "Checking existence of `\"core.crop.keepWhole\" Button`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715713.462,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"core.crop.keepWhole\" Button`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715712.45,
+          "title" : "Waiting 5.0s for \"core.crop.keepWhole\" Button to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715714.513,
+                  "title" : "Checking existence of `\"core.crop.keepWhole\" Button`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715714.511,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"core.crop.keepWhole\" Button`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715713.49,
+          "title" : "Waiting 8.0s for \"core.crop.keepWhole\" Button to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.571,
+              "title" : "Find the \"core.crop.keepWhole\" Button"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715715.57,
+          "title" : "Checking `Expect predicate `enabled == 1` for object \"core.crop.keepWhole\" Button`"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.604,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.606,
+              "title" : "Find the \"core.crop.keepWhole\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.622,
+              "title" : "Check for interrupting elements affecting \"core.crop.keepWhole\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.636,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.924,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715715.604,
+          "title" : "Tap \"core.crop.keepWhole\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.93,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.932,
+              "title" : "Find the \"core.crop.previewButton\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.953,
+              "title" : "Check for interrupting elements affecting \"core.crop.previewButton\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715715.968,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715716.257,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715715.929,
+          "title" : "Tap \"core.crop.previewButton\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715717.29,
+                  "title" : "Checking existence of `\"core.crop.confirm\" Button`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715717.288,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"core.crop.confirm\" Button`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715716.26,
+          "title" : "Waiting 5.0s for \"core.crop.confirm\" Button to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715717.318,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715717.32,
+              "title" : "Find the \"core.crop.confirm\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715717.337,
+              "title" : "Check for interrupting elements affecting \"core.crop.confirm\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715717.351,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715717.638,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715717.317,
+          "title" : "Tap \"core.crop.confirm\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715719.025,
+                  "title" : "Checking existence of `\"screen.review\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715719.024,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.review\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715718.005,
+          "title" : "Waiting 3.0s for \"screen.review\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715719.12,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715719.122,
+              "title" : "Find the \"core.review.save\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715719.147,
+              "title" : "Check for interrupting elements affecting \"core.review.save\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715719.168,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715719.456,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715719.12,
+          "title" : "Tap \"core.review.save\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715720.904,
+                  "title" : "Checking existence of `\"screen.result\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715720.903,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.result\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715719.877,
+          "title" : "Waiting 5.0s for \"screen.result\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715720.94,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715720.942,
+              "title" : "Find the \"core.result.contacts\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715720.957,
+              "title" : "Check for interrupting elements affecting \"core.result.contacts\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715720.969,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715721.257,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715720.939,
+          "title" : "Tap \"core.result.contacts\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715722.605,
+                  "title" : "Checking existence of `\"已存入系统通讯录\" Alert`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715722.603,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"已存入系统通讯录\" Alert`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715721.586,
+          "title" : "Waiting 3.0s for \"已存入系统通讯录\" Alert to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715722.649,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715722.651,
+              "title" : "Find the \"完成\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715722.67,
+              "title" : "Check for interrupting elements affecting \"完成\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715722.69,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715722.977,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715722.649,
+          "title" : "Tap \"完成\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.219,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.221,
+              "title" : "Find the \"core.result.returnCards\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.237,
+              "title" : "Check for interrupting elements affecting \"core.result.returnCards\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.25,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.538,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715723.219,
+          "title" : "Tap \"core.result.returnCards\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.879,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.881,
+              "title" : "Find the \"core.tab.profile\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.898,
+              "title" : "Check for interrupting elements affecting \"core.tab.profile\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715723.912,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715724.196,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715723.879,
+          "title" : "Tap \"core.tab.profile\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715724.199,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715724.201,
+              "title" : "Find the \"core.profile.login\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715724.22,
+              "title" : "Check for interrupting elements affecting \"core.profile.login\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715724.233,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715724.512,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715724.199,
+          "title" : "Tap \"core.profile.login\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715725.913,
+                  "title" : "Checking existence of `\"screen.login\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715725.911,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.login\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715724.893,
+          "title" : "Waiting 3.0s for \"screen.login\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715725.938,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715725.94,
+              "title" : "Find the \"core.login.back\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715725.954,
+              "title" : "Check for interrupting elements affecting \"core.login.back\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715725.965,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715726.256,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715725.938,
+          "title" : "Tap \"core.login.back\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715726.57,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715726.573,
+              "title" : "Find the \"core.profile.login\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715726.596,
+              "title" : "Check for interrupting elements affecting \"core.profile.login\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715726.61,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715726.897,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715726.569,
+          "title" : "Tap \"core.profile.login\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.196,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.2,
+              "title" : "Find the \"core.login.agreement\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.215,
+              "title" : "Check for interrupting elements affecting \"core.login.agreement\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.227,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.514,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715727.196,
+          "title" : "Tap \"core.login.agreement\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.52,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.524,
+              "title" : "Find the \"core.login.submit\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.54,
+              "title" : "Check for interrupting elements affecting \"core.login.submit\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.553,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715727.845,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715727.519,
+          "title" : "Tap \"core.login.submit\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715729.171,
+                  "title" : "Checking existence of `\"screen.profile\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715729.17,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.profile\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715728.151,
+          "title" : "Waiting 3.0s for \"screen.profile\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715729.208,
+          "title" : "Terminate shinn.CamCardReplica:11748"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715730.46,
+                  "title" : "Setting up automation session"
+                },
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715731.132,
+                  "title" : "Wait for shinn.CamCardReplica to idle"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715730.247,
+              "title" : "Launch shinn.CamCardReplica"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715730.247,
+          "title" : "Open shinn.CamCardReplica"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715733.381,
+                  "title" : "Checking existence of `\"screen.cards\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715733.38,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.cards\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715732.362,
+          "title" : "Waiting 8.0s for \"screen.cards\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715734.496,
+                  "title" : "Checking existence of `Button (First Match)`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.495,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715733.465,
+          "title" : "Waiting 5.0s for Button (First Match) to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.541,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.543,
+              "title" : "Find the \"core.cards.search\" TextField"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.562,
+              "title" : "Check for interrupting elements affecting \"core.cards.search\" TextField"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.577,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.863,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715734.541,
+          "title" : "Tap \"core.cards.search\" TextField"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.865,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.866,
+              "title" : "Find the \"core.cards.search\" TextField"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.896,
+              "title" : "Check for interrupting elements affecting \"core.cards.search\" TextField"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715734.917,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715735.379,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715734.864,
+          "title" : "Type 'demo@example.com' into \"core.cards.search\" TextField"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715736.413,
+                  "title" : "Checking existence of `Button (First Match)`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.412,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715735.381,
+          "title" : "Waiting 3.0s for Button (First Match) to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.487,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.489,
+              "title" : "Find the \"core.cards.search\" TextField"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.514,
+              "title" : "Check for interrupting elements affecting \"core.cards.search\" TextField"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.534,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.746,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715736.487,
+          "title" : "Type '\n' into \"core.cards.search\" TextField"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.969,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715736.973,
+              "title" : "Find the Button (First Match)"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715737.004,
+              "title" : "Check for interrupting elements affecting \"core.cards.savedCard.7E1AB360-88D8-4431-BC5C-FA804A43FBCB\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715737.02,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715737.307,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715736.969,
+          "title" : "Tap Button (First Match)"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715738.73,
+                  "title" : "Checking existence of `\"screen.detail\" Any`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715738.728,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"screen.detail\" Any`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715737.715,
+          "title" : "Waiting 5.0s for \"screen.detail\" Any to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715738.785,
+          "title" : "Checking existence of `\"示例用户\" StaticText`"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715738.807,
+          "title" : "Find the Target Application 'shinn.CamCardReplica'"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.attachmentContainer",
+          "attachments" : [
+            {
+              "lifetime" : "keepAlways",
+              "name" : "R4-restored-guest-card_0_348128C0-B268-4005-AA45-5DFB00C3110D.png",
+              "payloadId" : "0~dKOaloRr24cfzUqUEOH5VdhDVbiZiLaCvBjvChrGBbA2Qfas6ZlKR_Ne8ujXSBIXCPW85QW-Fm5T2KDaMo5VdQ==",
+              "timestamp" : 1796715738.89,
+              "userInfos" : [
+                {
+                  "key" : "Scale",
+                  "value" : "3"
+                }
+              ],
+              "uuid" : "0FE10318-85A3-4618-9C16-AA915653B5D0"
+            }
+          ],
+          "childActivities" : [
+            {
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715738.89,
+              "title" : "R4-restored-guest-card"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715738.89,
+          "title" : "Added attachment named 'R4-restored-guest-card'"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715738.89,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715738.892,
+              "title" : "Find the \"core.detail.imagePreview\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715738.911,
+              "title" : "Check for interrupting elements affecting \"core.detail.imagePreview\" Button"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715738.926,
+              "title" : "Synthesize event"
+            },
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715739.212,
+              "title" : "Wait for shinn.CamCardReplica to idle"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715738.89,
+          "title" : "Tap \"core.detail.imagePreview\" Button"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "childActivities" : [
+            {
+              "activityType" : "com.apple.dt.xctest.activity-type.internal",
+              "childActivities" : [
+                {
+                  "activityType" : "com.apple.dt.xctest.activity-type.internal",
+                  "isAssociatedWithFailure" : false,
+                  "startTime" : 1796715740.703,
+                  "title" : "Checking existence of `\"core.image.content\" Image`"
+                }
+              ],
+              "isAssociatedWithFailure" : false,
+              "startTime" : 1796715740.703,
+              "title" : "Checking `Expect predicate `existsNoRetry == 1` for object \"core.image.content\" Image`"
+            }
+          ],
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715739.682,
+          "title" : "Waiting 5.0s for \"core.image.content\" Image to exist"
+        },
+        {
+          "activityType" : "com.apple.dt.xctest.activity-type.internal",
+          "isAssociatedWithFailure" : false,
+          "startTime" : 1796715740.749,
+          "title" : "Tear Down"
+        }
+      ],
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "5B47D4ED-71E2-4E3B-9933-1537BD6441AE",
+        "deviceName" : "iPhone 17 Pro",
+        "modelName" : "iPhone 17 Pro",
+        "osBuildNumber" : "23E244",
+        "osVersion" : "26.4",
+        "platform" : "iOS Simulator"
+      },
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ]
+}

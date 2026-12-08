@@ -1,14 +1,14 @@
 # Reference Test Suite 验收矩阵
 
-建立日期：2026-12-07，R0；2026-12-08 按 R3 更新详情图片及系统联系操作状态。每行都是验收规格，不以测试方法数量替代业务场景数量。
+建立日期：2026-12-07，R0；2026-12-08 按 R4 更新游客进入与普通冷启动状态。每行都是验收规格，不以测试方法数量替代业务场景数量。
 
 状态：**历史验证**表示来自此前阶段文档；各阶段的**本轮测试**需对应其结果记录；**待修复**表示已知缺口；**待外部条件**表示缺少真机或教师锁定资料。模拟替身不作为真实硬件/通讯录通过证据。
 
-执行结果与 xcresult 索引分别记录在 [R0](StageR0AcceptanceBaseline.md)、[R1](StageR1MultipleContacts.md)、[R2](StageR2ImageReview.md) 和 [R3](StageR3DetailActions.md)。表中代码证据用于定位，不能单凭存在测试方法就视为已执行通过。
+执行结果与 xcresult 索引分别记录在 [R0](StageR0AcceptanceBaseline.md)、[R1](StageR1MultipleContacts.md)、[R2](StageR2ImageReview.md)、[R3](StageR3DetailActions.md) 和 [R4](StageR4GuestStartup.md)。表中代码证据用于定位，不能单凭存在测试方法就视为已执行通过。
 
 | 场景 | 前提与输入 | 操作与预期 | 核实现状 | 证据与替身边界 |
 |---|---|---|---|---|
-| T01 首次启动 | 干净安装、零记录、未登录 | 启动后可达空名片夹，扫描入口可用 | **待修复 R4**：强制演示登录；有意保留严格预期失败 | `testKnownGapGuestCanReachCardHolderWithoutLogin`；现有 UI 启动参数跳过开屏，但未绕过登录 |
+| T01 首次启动 | 干净安装、零记录、未登录 | 启动后可达空名片夹，扫描入口可用 | **R4 已改为游客直达名片夹**；验证干净本地库、普通冷启动与重启 | `testGuestCanReachCardHolderWithoutLogin` 已转为普通断言；`testNormalColdLaunchAndRestartReachEmptyCardsWithoutLogin` 不带 `-UITesting`，运行实际开屏与路由，测试库重置不冒充 OS 重新安装 |
 | T02 进入扫描 | 空名片夹或已有记录 | 点扫描，显示拍摄页并可返回原标签 | 历史验证；本轮 UI 复核 | `testCaptureReviewResultAndDetailFlow`、`testEmptySearchKeyboardAndCardsTabStateAreStable`；页面真实，拍照输入为 Fixture |
 | T03 相机权限 | 真机首次授权、拒绝、设置恢复 | 允许可预览；拒绝可退出/去设置，不死锁 | **待外部条件 R5** | `CameraCaptureController` 分支仅为代码证据；模拟器 `.unavailable` 不代表授权验收 |
 | T04 拍摄 | 真机标准卡 | 预览→拍照→确认→识别，支持重拍/取消 | **R2 确认、重拍及取消已实现；硬件待 R5** | 真机分支无签名编译通过；UI 快门注入固定图片，不作相机证据 |
@@ -25,7 +25,7 @@
 | T15 搜索 | 姓名、公司、职位、电话、邮箱 | 搜索片段返回正确记录；不存在内容为空 | **R1 支持搜索全部电话/邮箱及电话号码格式归一化** | `testPhoneQueriesIgnoreSeparators`、`testPhoneSearchAndEmptyQueriesDoNotMisMatchText` 和重启 UI 搜索；普通文字不会走空数字串匹配 |
 | T16 标签/分组 | 已保存记录及自定义分组 | 新建→添加成员→按组查看→移除/删除，不删名片 | 历史验证；本轮回归 | `testCardGroupsCreateRenameAssignAndDeleteWithoutDeletingCard`、分组 UI 测试；真实 SwiftData |
 | T17 删除 | 已保存记录及图片 | 确认后列表消失、图片清理；取消仍存在 | 历史验证；本轮回归 | 持久化单元和编辑删除 UI；正常路径真实文件清理 |
-| T18 持久化 | 保存并人工修改、备注、分组 | Kill→Relaunch，字段、图像、分组保留 | **R1 多值升级；R2 双图、快照及 R0/R1 旧库升级已测** | `testBothImagesAndIndependentAutomaticSnapshotsSurviveFileStoreRestart`、`testR1FileStoreWithMultipleValuesUpgradesWithoutInventingOriginalOrSnapshot`、真实重启 UI；旧图来源未知 |
+| T18 持久化 | 保存并人工修改、备注、分组 | Kill→Relaunch，字段、图像、分组保留 | **R1 多值升级；R2 双图/快照升级；R4 游客重启及可选登录不清数据** | 原真实文件库升级/重启测试及 `testGuestRecordSurvivesOptionalLoginAndNormalColdRestart`；普通重启不带 `-UITesting`，字段和图片读取真实存储，旧图来源未知 |
 | T19 导出 | 已确认字段、完整/有限/拒绝权限 | 真实 Contacts 创建/更新，全部值及标签映射正确 | **R1 多值与类型映射可测；真实写入待 R5** | `testUpdatingSameContactKeepsIdentifierAndMapsEveryValueAndLabel` 验证内存联系人更新；现有 UI 在 `-UITesting` 下模拟导出成功，不是真实写入证据 |
 | T20 异常 | 取消、坏图、空图、权限拒绝、空字段、存储失败 | 无半成品；可返回/重试；无文字与执行失败区分 | R0 故障分类；R2 文件/数据库失败回滚与裁剪取消已测；权限仍待 R5 | `CardCropTests` 注入部分写入与数据库提交失败；空白图为真实 Vision；未覆盖的错误不可补填通过 |
 
@@ -35,7 +35,7 @@
 |---|---|---|---|
 | R01 多值/加号 | RV01、RV02、RV03 | R0 预期失败已在 R1 转为普通断言，保留完整多值 GT | R1 已实现并验证数据链、表单及文件库升级；真实 Contacts 写入仍由 R5 验收 |
 | R02 手动裁剪 | RV05 | R0 裁剪 UI 预期失败已转为普通断言；增加坐标、方向及流程测试 | R2 已实现坐标、交叉/越界、确认取消及重识别保护 |
-| R03 游客 | RV08 | 首启 UI 预期失败 | R4 普通启动与测试启动均可达游客名片夹 |
+| R03 游客 | RV08 | 首启预期失败转为普通断言，增加真实启动与登录退出/重启覆盖 | R4 已实现；本地业务不受登录阻断，首页和可选登录演示保留 |
 | R04 电话搜索 | RV04 | R0 预期失败已转为普通断言，增加重启搜索 UI | R1 已验证格式变体命中、普通文字不误匹配 |
 | R05 系统操作 | RV07 | 预期失败转为普通断言；URL/分派单元、失败注入与真实 Safari/地图 UI | R3 已实现；模拟器不冒充真实拨号/邮件发送，真机通话与邮件配置保留验收边界 |
 | R06 看图 | RV07 | 图片角色/解码单元、切换缩放与真实删图后的字段编辑 UI | R3 已实现图片浏览及缺图恢复，历史留存图片不假称原图 |

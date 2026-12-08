@@ -6,11 +6,11 @@ import Contacts
 
 @MainActor
 final class CamCardReplicaTests: XCTestCase {
-    func testNavigationStartsAtLaunchWithHomeSelectedAndIdleCaptureFlow() {
+    func testNavigationStartsAtLaunchWithCardsSelectedAndIdleCaptureFlow() {
         let navigation = AppNavigationModel()
 
         XCTAssertEqual(navigation.stage, .launch)
-        XCTAssertEqual(navigation.selectedTab, .home)
+        XCTAssertEqual(navigation.selectedTab, .cards)
         XCTAssertTrue(navigation.path.isEmpty)
         XCTAssertEqual(navigation.captureState, .idle)
     }
@@ -27,16 +27,67 @@ final class CamCardReplicaTests: XCTestCase {
         XCTAssertEqual(navigation.captureState, .idle)
     }
 
-    func testEnteringMainAppResetsRouteAndSelectsHome() {
-        let navigation = AppNavigationModel(initialStage: .login)
+    func testFinishingLaunchEntersGuestCardsAndResetsTransientNavigation() {
+        let navigation = AppNavigationModel()
         navigation.selectedTab = .profile
         navigation.push(.capture)
+        navigation.captureState = .recognizing
+        navigation.showPlaceholder(id: "test", title: "Test", source: "test")
 
-        navigation.enterMainApp()
+        navigation.finishLaunch()
 
         XCTAssertEqual(navigation.stage, .main)
-        XCTAssertEqual(navigation.selectedTab, .home)
+        XCTAssertEqual(navigation.selectedTab, .cards)
         XCTAssertTrue(navigation.path.isEmpty)
+        XCTAssertEqual(navigation.captureState, .idle)
+        XCTAssertNil(navigation.placeholderAction)
+    }
+
+    func testOptionalDemoLoginReturnsToOriginWithoutResettingOtherRoutes() {
+        let navigation = AppNavigationModel(initialStage: .main)
+        navigation.selectedTab = .profile
+        navigation.push(.groupManagement)
+        navigation.captureState = .reviewing
+        navigation.openDemoLogin()
+        navigation.openDemoLogin()
+        XCTAssertEqual(navigation.path, [.groupManagement, .login])
+        navigation.dismissDemoLogin()
+        XCTAssertEqual(navigation.stage, .main)
+        XCTAssertEqual(navigation.selectedTab, .profile)
+        XCTAssertEqual(navigation.path, [.groupManagement])
+        XCTAssertEqual(navigation.captureState, .reviewing)
+    }
+
+    func testLateLaunchCallbackCannotDismissAnOptionalLoginOrResetSelectedTab() {
+        let navigation = AppNavigationModel()
+        navigation.finishLaunch()
+        navigation.selectedTab = .profile
+        navigation.openDemoLogin()
+        navigation.finishLaunch()
+        XCTAssertEqual(navigation.path, [.login])
+        XCTAssertEqual(navigation.selectedTab, .profile)
+    }
+
+    func testDismissLoginCannotPopAnUnrelatedCardDetail() {
+        let navigation = AppNavigationModel(initialStage: .main)
+        let id = UUID()
+        navigation.push(.cardDetail(id))
+        navigation.dismissDemoLogin()
+        XCTAssertEqual(navigation.path, [.cardDetail(id)])
+    }
+
+    func testLoginCannotBecomeTheLaunchGateAndEveryColdSessionStartsAtCards() {
+        let first = AppNavigationModel()
+        first.openDemoLogin()
+        XCTAssertTrue(first.path.isEmpty)
+        first.finishLaunch()
+        first.selectedTab = .home
+        first.openDemoLogin()
+        let relaunched = AppNavigationModel()
+        relaunched.finishLaunch()
+        XCTAssertEqual(relaunched.stage, .main)
+        XCTAssertEqual(relaunched.selectedTab, .cards)
+        XCTAssertTrue(relaunched.path.isEmpty)
     }
 
     func testPlaceholderActionHasStableIdentityAndSource() {

@@ -69,10 +69,12 @@ struct EnterpriseView: View {
 }
 
 struct ProfileView: View {
+    @Environment(AppNavigationModel.self) private var navigation
+
     var body: some View {
         PlaceholderTabPage(
             title: "我",
-            subtitle: "本地演示账号",
+            subtitle: "游客 · 本地名片无需登录",
             symbol: "person.crop.circle.fill",
             accent: Color.indigo,
             cards: [
@@ -80,7 +82,8 @@ struct ProfileView: View {
                 ("识别与导入设置", "语言、相册与隐私偏好", "slider.horizontal.3"),
                 ("帮助与反馈", "查看教程和常见问题", "questionmark.bubble.fill")
             ],
-            source: "profile"
+            source: "profile",
+            loginAction: { navigation.openDemoLogin() }
         )
         .screenIdentifier("screen.profile")
     }
@@ -93,6 +96,7 @@ private struct PlaceholderTabPage: View {
     let accent: Color
     let cards: [(String, String, String)]
     let source: String
+    var loginAction: (() -> Void)? = nil
     @Environment(AppNavigationModel.self) private var navigation
 
     var body: some View {
@@ -118,6 +122,23 @@ private struct PlaceholderTabPage: View {
                     LinearGradient(colors: [accent, accent.opacity(0.72)], startPoint: .topLeading, endPoint: .bottomTrailing),
                     in: RoundedRectangle(cornerRadius: AppRadius.large, style: .continuous)
                 )
+
+                if let loginAction {
+                    Button(action: loginAction) {
+                        HStack(spacing: 16) {
+                            Image(systemName: "person.badge.key.fill").font(.title2).foregroundStyle(accent)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("登录演示").font(.headline).foregroundStyle(AppColors.textPrimary)
+                                Text("可选体验，不影响本地名片使用").font(.subheadline).foregroundStyle(AppColors.textSecondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                            .appCard(padding: 16)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("core.profile.login")
+                }
 
                 ForEach(Array(cards.enumerated()), id: \.offset) { index, card in
                     Button {
