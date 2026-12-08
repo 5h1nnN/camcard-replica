@@ -30,6 +30,12 @@ struct CamCardReplicaApp: App {
                 try context.save()
                 try CardImageStore.live.removeAllImages()
             }
+            if ProcessInfo.processInfo.arguments.contains("-UITesting"),
+               ProcessInfo.processInfo.arguments.contains("-UITestingRemoveSavedImages") {
+                // Explicit UI fault injection: remove fixture files while keeping
+                // their database references, to exercise genuine missing files.
+                try CardImageStore.live.removeAllImages()
+            }
         } catch {
             fatalError("Unable to initialize the local card store: \(error.localizedDescription)")
         }

@@ -148,7 +148,16 @@ struct CardReviewView: View {
                             .frame(maxHeight: 280)
                             .accessibilityLabel("已选择的名片图片")
                     } else {
-                        DemoBusinessCardImage()
+                        VStack(spacing: 10) {
+                            Label("名片图片不可用", systemImage: "photo.badge.exclamationmark")
+                                .font(.headline)
+                            Text("仍可核对、编辑并保存名片字段")
+                                .font(.footnote)
+                        }
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, minHeight: 130)
+                        .background(.white)
+                        .accessibilityIdentifier("core.review.imageUnavailable")
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))

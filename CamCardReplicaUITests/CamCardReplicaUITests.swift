@@ -439,21 +439,147 @@ final class CamCardReplicaUITests: XCTestCase {
         app.buttons["core.crop.cancel"].tap()
     }
 
-    func testKnownGapDetailOffersImageAndRealContactActions() {
+    func testDetailShowsImagesAndHandsWebsiteAndAddressToSystemApps() {
         openReviewForKnownGap()
         app.buttons["core.review.save"].tap()
         XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
         app.buttons["core.result.detail"].tap()
         XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
-        XCTExpectFailure("R06: detail has no direct image preview; pending R3") {
-            XCTAssertTrue(element("core.detail.imagePreview").exists)
-        }
-        let website = app.buttons["placeholder.detail.website"]
+        let preview = app.buttons["core.detail.imagePreview"]
+        XCTAssertTrue(preview.exists)
+        attachCropScreenshot("R3-detail")
+        preview.tap()
+        XCTAssertTrue(element("screen.imageGallery").waitForExistence(timeout: 5))
+        let image = app.images["core.image.content"]
+        XCTAssertTrue(image.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["core.image.provenance"].label, "原始图片")
+        app.buttons["core.image.zoomIn"].tap()
+        waitForValue("200%", of: image)
+        attachCropScreenshot("R3-original-zoomed")
+        app.segmentedControls.buttons["处理图片"].tap()
+        waitForValue("100%", of: image)
+        XCTAssertEqual(app.staticTexts["core.image.provenance"].label, "处理图片")
+        app.buttons["core.image.zoomIn"].tap()
+        waitForValue("200%", of: image)
+        app.buttons["core.image.reset"].tap()
+        waitForValue("100%", of: image)
+        app.buttons["core.image.zoomIn"].tap()
+        waitForValue("200%", of: image)
+        app.buttons["core.image.zoomOut"].tap()
+        waitForValue("100%", of: image)
+        attachCropScreenshot("R3-processed-image")
+        app.buttons["core.image.close"].tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
+        let website = app.buttons["core.detail.website"]
         reveal(website)
         website.tap()
-        XCTExpectFailure("R05: website opens a placeholder instead of a system action; pending R3") {
-            XCTAssertFalse(element("placeholder.sheet").waitForExistence(timeout: 2))
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 10))
+        app.activate()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 5))
+        let address = app.buttons["core.detail.addressField"]
+        reveal(address)
+        address.tap()
+        let maps = XCUIApplication(bundleIdentifier: "com.apple.Maps")
+        XCTAssertTrue(maps.wait(for: .runningForeground, timeout: 10))
+        app.activate()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("placeholder.sheet").exists)
+    }
+
+    func testDetailPhoneChoiceAndUnavailableActionsCanCopyAndEdit() {
+        app.terminate()
+        app.launchArguments.append("-UITestingContactActionsUnavailable")
+        app.launch()
+        openReviewForKnownGap()
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.buttons["core.result.detail"].tap()
+        XCTAssertTrue(element("screen.detail").waitForExistence(timeout: 3))
+        app.buttons["core.detail.call"].tap()
+        let office = app.buttons["座机：021-5555-0102"]
+        XCTAssertTrue(office.waitForExistence(timeout: 3))
+        office.tap()
+        XCTAssertTrue(element("screen.contactActionFailure").waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["core.contactAction.value"].label, "021-5555-0102")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "模拟器无法拨打电话")).firstMatch.exists)
+        app.buttons["core.contactAction.copy"].tap()
+        XCTAssertEqual(app.buttons["core.contactAction.copy"].label, "已复制")
+        attachCropScreenshot("R3-phone-unavailable")
+        app.buttons["core.contactAction.close"].tap()
+        let email = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "core.detail.email.")).firstMatch
+        reveal(email)
+        email.tap()
+        XCTAssertTrue(element("screen.contactActionFailure").waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["core.contactAction.value"].label, "demo@example.com")
+        app.buttons["core.contactAction.close"].tap()
+        let website = app.buttons["core.detail.website"]
+        reveal(website)
+        website.tap()
+        XCTAssertTrue(element("screen.contactActionFailure").waitForExistence(timeout: 5))
+        app.buttons["core.contactAction.edit"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 5))
+    }
+
+    func testMissingImagesStillAllowViewingAndEditingSavedFields() {
+        openReviewForKnownGap()
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments = ["-UITesting", "-UITestingRemoveSavedImages", "-AppleInterfaceStyle", "Light"]
+        app.launch()
+        login()
+        app.buttons["core.tab.cards"].tap()
+        XCTAssertTrue(savedCardButton.waitForExistence(timeout: 5))
+        savedCardButton.tap()
+        app.buttons["core.detail.imagePreview"].tap()
+        XCTAssertTrue(element("core.image.unavailable").waitForExistence(timeout: 5))
+        attachCropScreenshot("R3-missing-images")
+        app.buttons["core.image.edit"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("core.review.imageUnavailable").exists)
+        attachCropScreenshot("R3-edit-missing-image")
+        let name = app.textFields["core.review.field.姓名"]
+        reveal(name)
+        name.tap()
+        name.typeText(" 缺图仍可编辑")
+        app.buttons["core.review.keyboardDone"].tap()
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.buttons["core.result.detail"].tap()
+        XCTAssertTrue(app.staticTexts["示例用户 缺图仍可编辑"].waitForExistence(timeout: 5))
+    }
+
+    func testOfficeOnlyShortcutAndEmptyWebsiteAndAddress() {
+        openReviewForKnownGap()
+        for id in ["00000000-0000-0000-0000-000000000001", "00000000-0000-0000-0000-000000000003"] {
+            let options = app.buttons["core.review.phone.options.\(id)"]
+            reveal(options)
+            options.tap()
+            app.buttons["删除"].tap()
         }
+        for field in ["网站", "工作地址"] {
+            let row = app.textFields["core.review.field.\(field)"]
+            reveal(row)
+            app.buttons["清空\(field)"].tap()
+        }
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.buttons["core.result.detail"].tap()
+        app.buttons["core.detail.call"].tap()
+        XCTAssertTrue(element("screen.contactActionFailure").waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["core.contactAction.value"].label, "021-5555-0102")
+        app.buttons["core.contactAction.close"].tap()
+        XCTAssertFalse(app.buttons["core.detail.address"].isEnabled)
+        let website = app.buttons["core.detail.website"]
+        reveal(website)
+        XCTAssertFalse(website.isEnabled)
+        XCTAssertFalse(app.buttons["core.detail.addressField"].isEnabled)
+    }
+
+    private func waitForValue(_ value: String, of element: XCUIElement) {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 5), .completed)
     }
 
     private func openReviewForKnownGap() {

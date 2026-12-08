@@ -1,10 +1,10 @@
 # Reference Test Suite 验收矩阵
 
-建立日期：2026-12-07，R0；2026-12-08 按 R2 更新原图、裁剪及升级状态。每行都是验收规格，不以测试方法数量替代业务场景数量。
+建立日期：2026-12-07，R0；2026-12-08 按 R3 更新详情图片及系统联系操作状态。每行都是验收规格，不以测试方法数量替代业务场景数量。
 
 状态：**历史验证**表示来自此前阶段文档；各阶段的**本轮测试**需对应其结果记录；**待修复**表示已知缺口；**待外部条件**表示缺少真机或教师锁定资料。模拟替身不作为真实硬件/通讯录通过证据。
 
-执行结果与 xcresult 索引分别记录在 [R0](StageR0AcceptanceBaseline.md)、[R1](StageR1MultipleContacts.md) 和 [R2](StageR2ImageReview.md)。表中代码证据用于定位，不能单凭存在测试方法就视为已执行通过。
+执行结果与 xcresult 索引分别记录在 [R0](StageR0AcceptanceBaseline.md)、[R1](StageR1MultipleContacts.md)、[R2](StageR2ImageReview.md) 和 [R3](StageR3DetailActions.md)。表中代码证据用于定位，不能单凭存在测试方法就视为已执行通过。
 
 | 场景 | 前提与输入 | 操作与预期 | 核实现状 | 证据与替身边界 |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@
 | T10 多电话分类 | 同时有 Mobile/Office/Fax | 各值分类、保存和显示正确 | 已有实现和历史测试；本轮回归 | `testMultiplePhoneTypesAreClassifiedWithoutLosingFax`；第二个同类型电话另按 RV01 验收 |
 | T11 人工修改 | 有识别草稿 | 修改字段后确认保存；取消不覆盖旧记录；可补录多值 | **R1 支持添加、改类型、排序、删除和取消** | `testReviewCanAddAndPersistSecondPhoneAndEmail`、`testContactRowsCanChangeTypeMoveDeleteAndCancel`，真实表单与存储 |
 | T12 保存 | 核对后确认 | 列表出现记录，取消无半成品，失败可重试 | 历史验证；本轮回归 | `testPersistenceCreatesUpdatesSearchesAndDeletesCardWithImage`、核心 UI 流程；SwiftData 与文件真实 |
-| T13 详情 | 已保存完整字段 | 所有字段可查看；正文还要求原图、电话/邮箱/网站操作 | 字段显示已实现；R2 分离图片存储，**详情图片入口/系统动作待 R3** | `testDetailDisplaysEverySavedContactField`；`testKnownGapDetailOffersImageAndRealContactActions` 中两项预期失败 |
+| T13 详情 | 已保存完整字段 | 所有字段可查看；正文还要求原图、电话/邮箱/网站操作 | **R3 支持图片切换缩放、电话/邮件/网站/地图交接及失败恢复**；实体通话和邮件账号依赖外部条件 | `testDetailDisplaysEverySavedContactField`；原 R3 预期失败已转为 `testDetailShowsImagesAndHandsWebsiteAndAddressToSystemApps` 普通断言，实际打开 Safari/地图；其余链接构造及失败恢复另有专项测试 |
 | T14 编辑 | 已保存记录及原图 | 修改姓名/公司保存，列表、详情同步；取消不改 | 历史验证；本轮回归 | 持久化单元及 `testSavedCardPersistsCanBeSearchedEditedAndDeleted` |
 | T15 搜索 | 姓名、公司、职位、电话、邮箱 | 搜索片段返回正确记录；不存在内容为空 | **R1 支持搜索全部电话/邮箱及电话号码格式归一化** | `testPhoneQueriesIgnoreSeparators`、`testPhoneSearchAndEmptyQueriesDoNotMisMatchText` 和重启 UI 搜索；普通文字不会走空数字串匹配 |
 | T16 标签/分组 | 已保存记录及自定义分组 | 新建→添加成员→按组查看→移除/删除，不删名片 | 历史验证；本轮回归 | `testCardGroupsCreateRenameAssignAndDeleteWithoutDeletingCard`、分组 UI 测试；真实 SwiftData |
@@ -37,8 +37,8 @@
 | R02 手动裁剪 | RV05 | R0 裁剪 UI 预期失败已转为普通断言；增加坐标、方向及流程测试 | R2 已实现坐标、交叉/越界、确认取消及重识别保护 |
 | R03 游客 | RV08 | 首启 UI 预期失败 | R4 普通启动与测试启动均可达游客名片夹 |
 | R04 电话搜索 | RV04 | R0 预期失败已转为普通断言，增加重启搜索 UI | R1 已验证格式变体命中、普通文字不误匹配 |
-| R05 系统操作 | RV07 | 网站按钮仍弹占位的 UI 预期失败 | R3 拨号/邮件/网页/地图实际交接及失败恢复 |
-| R06 看图 | RV07 | 直接图片入口 UI 预期失败 | R3 图片放大、缺图恢复、原/处理图切换 |
+| R05 系统操作 | RV07 | 预期失败转为普通断言；URL/分派单元、失败注入与真实 Safari/地图 UI | R3 已实现；模拟器不冒充真实拨号/邮件发送，真机通话与邮件配置保留验收边界 |
+| R06 看图 | RV07 | 图片角色/解码单元、切换缩放与真实删图后的字段编辑 UI | R3 已实现图片浏览及缺图恢复，历史留存图片不假称原图 |
 | R07 真机交付 | RV10 | 明确真机检查步骤，标记未验收 | R5 真机、签名与交付证据齐全 |
 | R08 原版基线 | RV11 | 锁定条件清单，历史/本轮分离 | 教师版本与同输入同条件原版证据补齐 |
 | R09 数据泛化 | RV11 | 冻结开发回归集与校验值，不冒充留出集 | 教师统一集或独立留出集单独测评 |

@@ -16,6 +16,7 @@ CamCardReplica 是一个使用 SwiftUI 实现的本地名片管理 iOS App。它
 - 电话/邮箱可添加、修改类型、排序和删除，兼容升级已有单值记录。
 - SwiftData 本地持久化，独立保存原始输入、处理图、自动识别快照和人工确认值。
 - 名片列表、搜索、收藏、详情、编辑、备注和删除。
+- 详情查看原始/处理/留存图片，支持缩放；电话、邮件、网站及地图系统入口与失败复制。
 - 自定义分组、多分组成员关系及智能分组。
 - 创建或更新系统联系人，避免重复导出。
 - 开屏、登录、首页、名片夹、拍摄、核对、结果和详情等完整 SwiftUI 页面。
@@ -45,7 +46,7 @@ CamCardReplica 是一个使用 SwiftUI 实现的本地名片管理 iOS App。它
 
 Deployment Target 为 iOS 26.4，Bundle Identifier 为 `shinn.CamCardReplica`。
 
-R2 实际验证环境为 Xcode 27.2（27B52）、SDK 27.2、iPhone 17 Pro / iOS 26.4 模拟器；部署版本保持 26.4。
+R2/R3 实际验证环境为 Xcode 27.2（27B52）、SDK 27.2、iPhone 17 Pro / iOS 26.4 模拟器；部署版本保持 26.4。
 
 ## 快速开始
 
@@ -88,6 +89,8 @@ xcodebuild \
 
 拍摄或选图后可拖动四角、旋转、重置或保留完整图片，预览确认后才开始识别。核对页的裁剪按钮支持再次调整，并在重新识别后选择保留当前字段或采用新字段；人工备注继续保留。
 
+详情中的“查看名片图片”可切换图片版本并缩放。点击联系方式交给对应系统应用；快捷电话有多个号码时先选择。模拟器无法拨号或系统无法打开时，可复制原文或返回编辑，不会显示虚假的通话/邮件发送成功。
+
 ## 测试
 
 串行运行全部单元测试，避免 Xcode 同时创建多个模拟器 Clone：
@@ -102,7 +105,7 @@ xcodebuild \
   test
 ```
 
-R2 最终完整回归为 85 项：83 项普通通过、2 项后续阶段严格预期失败、无意外失败或跳过；其中 70 项单元与基准测试全部通过。新增覆盖手动裁剪、双图与快照持久化、旧库升级和存储失败回滚。详见 [R2 验证记录](ProjectDocs/StageR2ImageReview.md)。剩余预期失败对应 R3 详情图片/系统动作与 R4 游客入口，不计作业务验收通过。
+R3 最终完整回归为 96 项：95 项普通通过、1 项 R4 游客入口严格预期失败、无意外失败或跳过；其中 78 项单元与基准测试全部通过。覆盖原有 OCR/存储/裁剪与新增图片切换缩放、缺图编辑、URL 编码、系统交接及失败恢复。详见 [R3 验证记录](ProjectDocs/StageR3DetailActions.md)。预期失败不计作游客入口已经验收。
 
 ### 30 张名片基准
 
@@ -160,7 +163,7 @@ Artifacts/               Release 构建产物与校验信息
 
 ## 构建产物
 
-仓库中的 [Artifacts/CamCardReplica-1.0-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 是源码 `d3dc38f` 的历史 Release 模拟器构建，不包含后续 R0–R2 改动。测试当前代码请重新构建。历史包解压后得到 `CamCardReplica.app`，可通过以下命令安装到已经启动的模拟器：
+仓库中的 [Artifacts/CamCardReplica-1.0-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 是源码 `d3dc38f` 的历史 Release 模拟器构建，不包含后续 R0–R3 改动。测试当前代码请重新构建。历史包解压后得到 `CamCardReplica.app`，可通过以下命令安装到已经启动的模拟器：
 
 ```bash
 xcrun simctl install booted CamCardReplica.app
@@ -176,12 +179,13 @@ xcrun simctl launch booted shinn.CamCardReplica
 - OCR、图片和名片数据默认只保存在本地。
 - App 不会将名片上传到服务器。
 - 只有用户主动导出时，确认后的字段才会写入系统通讯录。
+- 电话、邮件、网站和地图仅在用户点击后交给系统应用处理。
 
 ## 已知限制
 
 - 模拟器不能测试真实相机硬件、自动闪光和实际拍摄质量。
 - 旧版本单图的原始性无法追溯，旧自动识别快照也无法恢复；可重新选择原图补充。
-- 详情中的图片浏览及系统联系操作仍待 R3。
+- 模拟器无法进行真实通话；邮件交接依赖系统邮件应用和账号配置。
 - 账号、会员、企业、社交分享和提醒属于演示入口，不连接线上服务。
 
 ## 文档
@@ -191,6 +195,7 @@ xcrun simctl launch booted shinn.CamCardReplica
 - [R0 验收基线与回归保护](ProjectDocs/StageR0AcceptanceBaseline.md)
 - [R1 多联系方式与兼容升级](ProjectDocs/StageR1MultipleContacts.md)
 - [R2 原图留存与手动校正](ProjectDocs/StageR2ImageReview.md)
+- [R3 详情图片与系统联系操作](ProjectDocs/StageR3DetailActions.md)
 - [相机与透视校正](ProjectDocs/Stage5CameraAndCorrection.md)
 - [分组功能](ProjectDocs/Stage5Grouping.md)
 - [系统联系人导出](ProjectDocs/Stage5SystemContacts.md)

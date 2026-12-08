@@ -8,6 +8,7 @@ struct CardDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.openURL) private var openURL
     @Query private var cards: [BusinessCard]
     @Query(sort: \CardGroup.sortOrder) private var groups: [CardGroup]
     @State private var demoIsFavorite = false
@@ -15,6 +16,11 @@ struct CardDetailView: View {
     @State private var operationError: String?
     @State private var isExportingContact = false
     @State private var contactExportNotice: ContactExportNotice?
+    @State private var showsImages = false
+    @State private var showsPhoneChoice = false
+    @State private var contactActionFailure: CardContactActionFailure?
+    @State private var isOpeningContactAction = false
+    @State private var editsAfterDismissal = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,6 +38,7 @@ struct CardDetailView: View {
             ScrollView {
                 LazyVStack(spacing: 12) {
                     quickActions
+                    imagePreviewButton
                     metadataSection
                     contactSection
                 }
@@ -49,6 +56,24 @@ struct CardDetailView: View {
         .navigationBarBackButtonHidden(true)
         .screenIdentifier("screen.detail")
         .contactExportAlert(notice: $contactExportNotice)
+        .fullScreenCover(isPresented: $showsImages, onDismiss: editAfterDismissal) {
+            CardImageGalleryView(references: storedCard.map(CardDetailImageReference.references(for:)) ?? []) {
+                editsAfterDismissal = true
+                showsImages = false
+            }
+        }
+        .sheet(item: $contactActionFailure, onDismiss: editAfterDismissal) { failure in
+            CardContactActionFailureView(failure: failure) {
+                editsAfterDismissal = true
+                contactActionFailure = nil
+            }
+        }
+        .confirmationDialog("选择电话号码", isPresented: $showsPhoneChoice, titleVisibility: .visible) {
+            ForEach(availablePhones) { phone in
+                Button("\(phone.kind.title)：\(phone.value)") { perform(.init(kind: .phone, value: phone.value)) }
+            }
+            Button("取消", role: .cancel) {}
+        }
         .confirmationDialog(
             "删除这张名片？",
             isPresented: $showsDeleteConfirmation,
@@ -116,7 +141,7 @@ struct CardDetailView: View {
             identityHeader
 
             VStack(alignment: .leading, spacing: 10) {
-                Label(display(currentDraft.mobilePhone, fallback: "未填写电话"), systemImage: "phone.fill")
+                Label(display(availablePhones.first?.value ?? "", fallback: "未填写电话"), systemImage: "phone.fill")
                 Label(display(currentDraft.address, fallback: "未填写地址"), systemImage: "mappin.and.ellipse")
                     .lineLimit(2)
             }
@@ -173,8 +198,14 @@ struct CardDetailView: View {
 
     private var quickActions: some View {
         HStack(spacing: 0) {
-            quickButton("电话", "phone.fill", .blue, "call")
-            quickButton("地址", "mappin", .orange, "address")
+            FeatureIconButton(title: "电话", symbol: "phone.fill", color: .blue, action: callContact)
+                .disabled(availablePhones.isEmpty || isOpeningContactAction)
+                .accessibilityIdentifier("core.detail.call")
+            FeatureIconButton(title: "地址", symbol: "mappin", color: .orange) {
+                perform(.init(kind: .address, value: currentDraft.address))
+            }
+            .disabled(currentDraft.address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isOpeningContactAction)
+            .accessibilityIdentifier("core.detail.address")
             FeatureIconButton(title: "备注", symbol: "note.text", color: .green) {
                 beginEditing()
             }
@@ -188,11 +219,18 @@ struct CardDetailView: View {
         .background(.white)
     }
 
-    private func quickButton(_ title: String, _ symbol: String, _ color: Color, _ id: String) -> some View {
-        FeatureIconButton(title: title, symbol: symbol, color: color) {
-            placeholder(id, title, symbol)
+    private var imagePreviewButton: some View {
+        Button { showsImages = true } label: {
+            HStack(spacing: 16) {
+                Image(systemName: "photo.on.rectangle.angled").frame(width: 28).foregroundStyle(AppColors.primary)
+                Text("查看名片图片").foregroundStyle(AppColors.textPrimary)
+                Spacer()
+                Image(systemName: "arrow.up.left.and.arrow.down.right").foregroundStyle(.secondary)
+            }
+            .font(.subheadline).padding(16).contentShape(Rectangle())
         }
-        .accessibilityIdentifier("placeholder.detail.\(id)")
+        .buttonStyle(.plain).background(.white)
+        .accessibilityIdentifier("core.detail.imagePreview")
     }
 
     private var metadataSection: some View {
@@ -250,19 +288,19 @@ struct CardDetailView: View {
     private var contactSection: some View {
         VStack(spacing: 0) {
             ForEach(currentDraft.phones.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) { phone in
-                contactRow(phone.value, phone.kind == .fax ? "printer.fill" : "phone.fill", id: "phone.\(phone.id)")
+                contactRow(phone.value, phone.kind == .fax ? "printer.fill" : "phone.fill", id: "phone.\(phone.id)", kind: .phone)
                     .accessibilityHint(phone.kind.title)
                 Divider().padding(.leading, 52)
             }
             ForEach(currentDraft.emails.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) { email in
-                contactRow(email.value, "envelope.fill", id: "email.\(email.id)")
+                contactRow(email.value, "envelope.fill", id: "email.\(email.id)", kind: .email)
                     .accessibilityHint(email.kind.title)
                 Divider().padding(.leading, 52)
             }
             Divider().padding(.leading, 52)
-            contactRow(display(currentDraft.website, fallback: "未填写网站"), "globe", id: "website")
+            contactRow(currentDraft.website, "globe", id: "website", kind: .website, fallback: "未填写网站")
             Divider().padding(.leading, 52)
-            contactRow(display(currentDraft.address, fallback: "未填写地址"), "mappin.and.ellipse", id: "addressField")
+            contactRow(currentDraft.address, "mappin.and.ellipse", id: "addressField", kind: .address, fallback: "未填写地址")
             if !currentDraft.ocrRawText.isEmpty {
                 Divider().padding(.leading, 52)
                 DisclosureGroup {
@@ -284,30 +322,27 @@ struct CardDetailView: View {
         .background(.white)
     }
 
-    private func contactRow(_ title: String, _ symbol: String, trailingSymbol: String? = nil, id: String) -> some View {
+    private func contactRow(_ value: String, _ symbol: String, id: String, kind: CardContactAction.Kind, fallback: String = "") -> some View {
         Button {
-            placeholder(id, title, symbol)
+            perform(.init(kind: kind, value: value))
         } label: {
             HStack(spacing: 16) {
                 Image(systemName: symbol)
                     .foregroundStyle(.secondary)
                     .frame(width: 28)
-                Text(title)
+                Text(value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? fallback : value)
                     .font(.subheadline)
                     .foregroundStyle(AppColors.textPrimary)
                     .multilineTextAlignment(.leading)
-                    .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()
-                if let trailingSymbol {
-                    Image(systemName: trailingSymbol)
-                        .foregroundStyle(.secondary)
-                }
             }
             .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("placeholder.detail.\(id)")
+        .disabled(value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isOpeningContactAction)
+        .accessibilityIdentifier("core.detail.\(id)")
     }
 
     private var bottomActions: some View {
@@ -429,15 +464,47 @@ struct CardDetailView: View {
             return
         }
 
-        do {
-            let imageData = try CardImageStore.live.load(relativePath: card.originalImagePath)
-            let processed = try CardImageStore.live.load(relativePath: card.processedImagePath)
-            let legacy = try CardImageStore.live.load(relativePath: card.legacyImagePath)
-            importSession.prepareForEditing(card, imageData: imageData, processedImageData: processed, legacyImageData: legacy)
-            navigation.push(.review)
-        } catch {
-            operationError = "无法读取原图，名片字段仍然安全保留。请释放存储空间后重试。"
+        let imageData = try? CardImageStore.live.load(relativePath: card.originalImagePath)
+        let processed = try? CardImageStore.live.load(relativePath: card.processedImagePath)
+        let legacy = try? CardImageStore.live.load(relativePath: card.legacyImagePath)
+        importSession.prepareForEditing(card, imageData: imageData, processedImageData: processed, legacyImageData: legacy)
+        navigation.push(.review)
+    }
+
+    private var availablePhones: [CardPhone] {
+        currentDraft.phones.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+
+    private func callContact() {
+        guard let phone = availablePhones.first else { return }
+        if availablePhones.count == 1 { perform(.init(kind: .phone, value: phone.value)) }
+        else { showsPhoneChoice = true }
+    }
+
+    private func perform(_ action: CardContactAction) {
+        guard !isOpeningContactAction else { return }
+        isOpeningContactAction = true
+        Task {
+            defer { isOpeningContactAction = false }
+            #if targetEnvironment(simulator)
+            let isSimulator = true
+            #else
+            let isSimulator = false
+            #endif
+            contactActionFailure = await CardContactActionDispatcher.perform(action, isSimulator: isSimulator) { url in
+                let arguments = ProcessInfo.processInfo.arguments
+                if arguments.contains("-UITesting") && arguments.contains("-UITestingContactActionsUnavailable") { return false }
+                return await withCheckedContinuation { continuation in
+                    openURL(url) { accepted in continuation.resume(returning: accepted) }
+                }
+            }
         }
+    }
+
+    private func editAfterDismissal() {
+        guard editsAfterDismissal else { return }
+        editsAfterDismissal = false
+        beginEditing()
     }
 
     private func toggleFavorite() {
