@@ -10,6 +10,7 @@ struct CardReviewView: View {
     @State private var usesPrecision = true
     @State private var isSaving = false
     @State private var saveError: String?
+    @State private var cropInput: CardCropInput?
     @FocusState private var focusedField: String?
 
     var body: some View {
@@ -80,6 +81,12 @@ struct CardReviewView: View {
         .navigationBarBackButtonHidden(true)
         .screenIdentifier("screen.review")
         .onAppear { importSession.draft.prepareContactRows() }
+        .fullScreenCover(item: $cropInput) { input in
+            CardCropFlowView(input: input, isRecropping: true, onCompleted: { _ in
+                cropInput = nil
+                importSession.draft.prepareContactRows()
+            }, onCancel: { cropInput = nil })
+        }
         .overlay {
             if isSaving {
                 ZStack {
@@ -138,6 +145,7 @@ struct CardReviewView: View {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFit()
+                            .frame(maxHeight: 280)
                             .accessibilityLabel("已选择的名片图片")
                     } else {
                         DemoBusinessCardImage()
@@ -145,15 +153,8 @@ struct CardReviewView: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 Button {
-                    navigation.showPlaceholder(
-                        id: "review.crop",
-                        title: "边缘检测与透视校正",
-                        message: importSession.didApplyPerspectiveCorrection
-                            ? "已在设备本地自动检测名片四角并完成透视校正。"
-                            : "未检测到可信的名片四边形，当前保留原图；可返回后重新拍摄或选择边缘更清晰的图片。",
-                        source: "核对信息",
-                        symbol: "crop.rotate"
-                    )
+                    focusedField = nil
+                    cropInput = importSession.cropInput
                 } label: {
                     Image(systemName: "crop.rotate")
                         .font(.title3)
@@ -163,13 +164,19 @@ struct CardReviewView: View {
                 }
                 .padding(10)
                 .accessibilityIdentifier("core.review.perspectiveCorrection")
+                .disabled(importSession.cropInput == nil)
             }
 
             if importSession.didApplyPerspectiveCorrection {
-                Label("已自动检测边缘并校正透视", systemImage: "viewfinder.circle.fill")
+                Label("已校正名片边界", systemImage: "viewfinder.circle.fill")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(AppColors.success)
                     .accessibilityIdentifier("core.review.correctionApplied")
+            }
+            if importSession.originalImageData == nil, importSession.imageData != nil {
+                Text("当前显示留存图片，原始版本不可确认；可重新选择原图补充。")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("core.review.legacyImage")
             }
         }
         .padding(.horizontal, AppSize.pageInset)
@@ -347,9 +354,10 @@ struct CardReviewView: View {
         do {
             let card = try BusinessCardPersistence.save(
                 draft: importSession.draft,
-                imageData: importSession.imageData,
+                imageData: nil,
                 editingCardID: importSession.editingCardID,
-                in: modelContext
+                in: modelContext,
+                assets: importSession.pendingAssets
             )
             importSession.markSaved(cardID: card.id)
             isSaving = false

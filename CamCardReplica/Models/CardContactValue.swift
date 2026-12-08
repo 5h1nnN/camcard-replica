@@ -1,6 +1,6 @@
 import Foundation
 
-enum CardPhoneKind: String, Codable, CaseIterable, Sendable {
+nonisolated enum CardPhoneKind: String, Codable, CaseIterable, Sendable {
     case mobile, office, fax, other
 
     nonisolated var title: String {
@@ -13,7 +13,7 @@ enum CardPhoneKind: String, Codable, CaseIterable, Sendable {
     }
 }
 
-enum CardEmailKind: String, Codable, CaseIterable, Sendable {
+nonisolated enum CardEmailKind: String, Codable, CaseIterable, Sendable {
     case work, personal, other
 
     nonisolated var title: String {
@@ -25,7 +25,7 @@ enum CardEmailKind: String, Codable, CaseIterable, Sendable {
     }
 }
 
-struct CardPhone: Identifiable, Codable, Equatable, Sendable {
+nonisolated struct CardPhone: Identifiable, Codable, Equatable, Sendable {
     var id: UUID
     var kind: CardPhoneKind
     var value: String
@@ -37,7 +37,7 @@ struct CardPhone: Identifiable, Codable, Equatable, Sendable {
     }
 }
 
-struct CardEmail: Identifiable, Codable, Equatable, Sendable {
+nonisolated struct CardEmail: Identifiable, Codable, Equatable, Sendable {
     var id: UUID
     var kind: CardEmailKind
     var value: String

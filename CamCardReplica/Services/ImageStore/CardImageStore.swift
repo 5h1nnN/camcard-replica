@@ -17,11 +17,17 @@ enum CardImageStoreError: LocalizedError {
 }
 
 struct CardImageStore: Sendable {
+    enum Role: String, Sendable { case original, processed, retained }
     nonisolated static let live = CardImageStore()
 
     let baseDirectory: URL
+    private let writeData: @Sendable (Data, URL) throws -> Void
 
-    nonisolated init(baseDirectory: URL? = nil) {
+    nonisolated init(
+        baseDirectory: URL? = nil,
+        writeData: @escaping @Sendable (Data, URL) throws -> Void = { try $0.write(to: $1, options: [.atomic]) }
+    ) {
+        self.writeData = writeData
         if let baseDirectory {
             self.baseDirectory = baseDirectory
         } else {
@@ -32,14 +38,15 @@ struct CardImageStore: Sendable {
         }
     }
 
-    nonisolated func save(_ data: Data, for id: UUID) throws -> String {
+    nonisolated func save(_ data: Data, for id: UUID, role: Role = .original) throws -> String {
         guard !data.isEmpty else { throw CardImageStoreError.emptyImageData }
         let directory = imageDirectory
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
 
-        let filename = "\(id.uuidString).\(preferredExtension(for: data))"
+        let filename = "\(id.uuidString)-\(role.rawValue)-\(UUID().uuidString).\(preferredExtension(for: data))"
         let destination = directory.appendingPathComponent(filename, isDirectory: false)
-        try data.write(to: destination, options: [.atomic])
+        do { try writeData(data, destination) }
+        catch { try? FileManager.default.removeItem(at: destination); throw error }
         return "CardImages/\(filename)"
     }
 

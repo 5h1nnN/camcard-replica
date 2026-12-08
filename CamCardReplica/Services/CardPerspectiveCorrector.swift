@@ -4,7 +4,7 @@ import Foundation
 import UIKit
 import Vision
 
-struct CardQuadrilateral: Equatable, Sendable {
+nonisolated struct CardQuadrilateral: Codable, Equatable, Sendable {
     let topLeft: CGPoint
     let topRight: CGPoint
     let bottomRight: CGPoint
@@ -20,6 +20,7 @@ struct CardImageCorrectionResult: Equatable, Sendable {
 enum CardPerspectiveCorrectionError: LocalizedError {
     case unreadableImage
     case renderingFailed
+    case invalidQuadrilateral
 
     var errorDescription: String? {
         switch self {
@@ -27,6 +28,8 @@ enum CardPerspectiveCorrectionError: LocalizedError {
             "无法读取图片，不能执行边缘检测。"
         case .renderingFailed:
             "已检测到名片边缘，但透视校正失败。"
+        case .invalidQuadrilateral:
+            "四角不能交叉、重合或超出图片，请重新调整。"
         }
     }
 }
@@ -61,6 +64,7 @@ enum CardPerspectiveCorrector {
         in imageData: Data,
         quadrilateral: CardQuadrilateral
     ) throws -> CardImageCorrectionResult {
+        guard CardCropGeometry.isValid(quadrilateral) else { throw CardPerspectiveCorrectionError.invalidQuadrilateral }
         guard let inputImage = CIImage(
             data: imageData,
             options: [.applyOrientationProperty: true]
@@ -95,7 +99,7 @@ enum CardPerspectiveCorrector {
         )
     }
 
-    nonisolated private static func detectQuadrilateral(in image: CIImage) throws -> CardQuadrilateral? {
+    nonisolated static func detectQuadrilateral(in image: CIImage) throws -> CardQuadrilateral? {
         let request = VNDetectRectanglesRequest()
         request.maximumObservations = 8
         request.minimumConfidence = 0.6
@@ -122,6 +126,25 @@ enum CardPerspectiveCorrector {
             bottomRight: rectangle.bottomRight,
             bottomLeft: rectangle.bottomLeft
         )
+    }
+
+    nonisolated static func preparedImage(_ data: Data, quarterTurns: Int) throws -> Data {
+        guard var image = CIImage(data: data, options: [.applyOrientationProperty: true]) else {
+            throw CardPerspectiveCorrectionError.unreadableImage
+        }
+        let turns = ((quarterTurns % 4) + 4) % 4
+        for _ in 0..<turns { image = image.oriented(.right) }
+        let context = CIContext(options: [.cacheIntermediates: false])
+        guard let cgImage = context.createCGImage(image, from: image.extent),
+              let result = UIImage(cgImage: cgImage).pngData() else { throw CardPerspectiveCorrectionError.renderingFailed }
+        return result
+    }
+
+    nonisolated static func suggestedQuadrilateral(_ data: Data) throws -> CardQuadrilateral? {
+        guard let image = CIImage(data: data, options: [.applyOrientationProperty: true]) else {
+            throw CardPerspectiveCorrectionError.unreadableImage
+        }
+        return try detectQuadrilateral(in: image)
     }
 
     nonisolated private static func isPlausibleBusinessCard(_ rectangle: VNRectangleObservation) -> Bool {

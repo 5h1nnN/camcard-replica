@@ -12,6 +12,8 @@ struct CaptureView: View {
     @State private var activeAlert: CaptureAlert?
     @State private var didPrepareImport = false
     @State private var camera = CameraCaptureController()
+    @State private var cropInput: CardCropInput?
+    @State private var pendingCropOutcome: CardImportOutcome?
 
     private var isUITesting: Bool {
         ProcessInfo.processInfo.arguments.contains("-UITesting")
@@ -56,6 +58,25 @@ struct CaptureView: View {
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
         .screenIdentifier("screen.capture")
+        .fullScreenCover(item: $cropInput, onDismiss: {
+            if let outcome = pendingCropOutcome {
+                pendingCropOutcome = nil
+                handleImportOutcome(outcome)
+            } else {
+                Task { if !isUITesting { await camera.start() } }
+            }
+        }) { input in
+            CardCropFlowView(input: input, isRecropping: false, onCompleted: { outcome in
+                pendingCropOutcome = outcome
+                cropInput = nil
+            }, onCancel: {
+                cropInput = nil
+                navigation.captureState = .idle
+            }, onRetake: {
+                cropInput = nil
+                navigation.captureState = .idle
+            })
+        }
         .onAppear {
             guard !didPrepareImport else { return }
             didPrepareImport = true
@@ -361,16 +382,20 @@ struct CaptureView: View {
     }
 
     private func openFixtureForUITest() {
-        importSession.loadFixture()
-        navigation.captureState = .reviewing
-        navigation.push(.review)
+        guard let data = UIImage(named: FixtureCatalog.syntheticBusinessCard.assetName)?.pngData() else { return }
+        cropInput = try? importSession.stageImageData(data)
+        navigation.captureState = .previewing
     }
 
     private func importPhoto(_ item: PhotosPickerItem) async {
         navigation.captureState = .previewing
-        let outcome = await importSession.importPhoto(item)
-        selectedPhoto = nil
-        handleImportOutcome(outcome)
+        do {
+            cropInput = try await importSession.stagePhoto(item)
+            selectedPhoto = nil
+        } catch {
+            selectedPhoto = nil
+            activeAlert = .failure(error.localizedDescription)
+        }
     }
 
     private func capturePhoto() async {
@@ -399,7 +424,7 @@ struct CaptureView: View {
         do {
             let data = try await camera.capturePhoto()
             navigation.captureState = .previewing
-            handleImportOutcome(await importSession.importImageData(data))
+            cropInput = try importSession.stageImageData(data)
         } catch {
             activeAlert = .failure(error.localizedDescription)
         }

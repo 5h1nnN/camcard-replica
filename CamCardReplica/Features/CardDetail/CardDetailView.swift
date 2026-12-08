@@ -431,7 +431,9 @@ struct CardDetailView: View {
 
         do {
             let imageData = try CardImageStore.live.load(relativePath: card.originalImagePath)
-            importSession.prepareForEditing(card, imageData: imageData)
+            let processed = try CardImageStore.live.load(relativePath: card.processedImagePath)
+            let legacy = try CardImageStore.live.load(relativePath: card.legacyImagePath)
+            importSession.prepareForEditing(card, imageData: imageData, processedImageData: processed, legacyImageData: legacy)
             navigation.push(.review)
         } catch {
             operationError = "无法读取原图，名片字段仍然安全保留。请释放存储空间后重试。"

@@ -1,8 +1,9 @@
 import Foundation
 
-enum CardRecognitionImageSource: String, Equatable {
+nonisolated enum CardRecognitionImageSource: String, Codable, Equatable, Sendable {
     case original
     case corrected
+    case manualCrop
 }
 
 struct CardRecognitionIssue: Codable, Equatable, Sendable {
@@ -37,6 +38,15 @@ struct BusinessCardRecognitionResult: Sendable {
 }
 
 enum BusinessCardRecognitionPipeline {
+    nonisolated static func recognizeConfirmed(
+        _ imageData: Data,
+        recognize: @Sendable (Data) async throws -> String = VisionTextRecognizer.recognizeText
+    ) async -> BusinessCardRecognitionResult {
+        let attempt = await recognizeImage(imageData, stage: .correctedOCR, recognize: recognize)
+        return result(imageData: imageData, rawText: attempt.rawText, didApplyPerspectiveCorrection: true,
+                      selectedSource: .manualCrop, originalRawText: "", correctedRawText: attempt.rawText,
+                      issues: [attempt.issue].compactMap { $0 }, didFailRecognition: attempt.issue != nil)
+    }
     nonisolated static func process(
         _ imageData: Data,
         correct: @Sendable (Data) async throws -> CardImageCorrectionResult = CardPerspectiveCorrector.correct,

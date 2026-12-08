@@ -10,11 +10,22 @@ import SwiftData
 
 struct ContentView: View {
     @State private var navigation: AppNavigationModel
-    @State private var importSession = CardImportSession()
+    @State private var importSession: CardImportSession
 
     init() {
         let isUITesting = ProcessInfo.processInfo.arguments.contains("-UITesting")
         _navigation = State(initialValue: AppNavigationModel(initialStage: isUITesting ? .login : .launch))
+        if isUITesting {
+            let fixtureRecognizer: @Sendable (Data) async -> BusinessCardRecognitionResult = { data in
+                BusinessCardRecognitionResult(imageData: data, rawText: BusinessCardDraft.fixture.ocrRawText,
+                                              draft: .fixture, didApplyPerspectiveCorrection: false,
+                                              selectedSource: .original, originalRawText: BusinessCardDraft.fixture.ocrRawText,
+                                              correctedRawText: "", issues: [], didFailRecognition: false)
+            }
+            _importSession = State(initialValue: CardImportSession(recognizeImage: fixtureRecognizer, recognizeConfirmedImage: fixtureRecognizer))
+        } else {
+            _importSession = State(initialValue: CardImportSession())
+        }
     }
 
     var body: some View {

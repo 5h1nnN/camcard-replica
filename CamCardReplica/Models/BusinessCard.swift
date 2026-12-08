@@ -5,6 +5,12 @@ import SwiftData
 final class BusinessCard {
     @Attribute(.unique) var id: UUID
     var originalImagePath: String?
+    var processedImagePath: String? = nil
+    var legacyImagePath: String? = nil
+    var hasVerifiedOriginal: Bool = false
+    var imageProcessingData: Data? = nil
+    var initialRecognitionData: Data? = nil
+    var latestRecognitionData: Data? = nil
     var ocrRawText: String
     var name: String
     var company: String
@@ -73,6 +79,18 @@ final class BusinessCard {
             phones: phoneItems,
             emails: emailItems
         )
+    }
+
+    var imageProcessing: CardImageProcessing? {
+        imageProcessingData.flatMap { try? JSONDecoder().decode(CardImageProcessing.self, from: $0) }
+    }
+
+    var initialRecognition: CardRecognitionSnapshot? {
+        initialRecognitionData.flatMap { try? JSONDecoder().decode(CardRecognitionSnapshot.self, from: $0) }
+    }
+
+    var latestRecognition: CardRecognitionSnapshot? {
+        latestRecognitionData.flatMap { try? JSONDecoder().decode(CardRecognitionSnapshot.self, from: $0) }
     }
 
     func apply(_ draft: BusinessCardDraft, updatedAt: Date = .now) {

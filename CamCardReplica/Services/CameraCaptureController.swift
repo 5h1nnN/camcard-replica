@@ -41,13 +41,20 @@ final class CameraCaptureController: NSObject {
     private let photoOutput = AVCapturePhotoOutput()
     private var isConfigured = false
     private var continuation: CheckedContinuation<Data, Error>?
+    private var sessionOperation: Task<Void, Never>?
+    private var runGeneration = 0
+    private var wantsCamera = false
 
     private(set) var status: CameraCaptureStatus = .idle
 
     func start() async {
+        wantsCamera = true
 #if targetEnvironment(simulator)
         status = .unavailable
 #else
+        let generation = runGeneration
+        await sessionOperation?.value
+        guard wantsCamera, generation == runGeneration, !Task.isCancelled else { return }
         guard status != .ready,
               status != .capturing,
               status != .requestingPermission,
@@ -57,6 +64,7 @@ final class CameraCaptureController: NSObject {
         if authorization == .notDetermined {
             status = .requestingPermission
             let granted = await AVCaptureDevice.requestAccess(for: .video)
+            guard wantsCamera, generation == runGeneration, !Task.isCancelled else { return }
             guard granted else {
                 status = .denied
                 return
@@ -70,11 +78,14 @@ final class CameraCaptureController: NSObject {
             status = .configuring
             try configureIfNeeded()
             let session = session
-            await Task.detached(priority: .userInitiated) {
+            let operation = Task.detached(priority: .userInitiated) {
                 if !session.isRunning {
                     session.startRunning()
                 }
-            }.value
+            }
+            sessionOperation = operation
+            await operation.value
+            guard wantsCamera, generation == runGeneration, !Task.isCancelled else { return }
             status = .ready
         } catch {
             status = .failed(message: error.localizedDescription)
@@ -83,10 +94,14 @@ final class CameraCaptureController: NSObject {
     }
 
     func stop() {
-        guard session.isRunning else { return }
+        wantsCamera = false
+        runGeneration += 1
+        status = .idle
         let session = session
-        Task.detached(priority: .utility) {
-            session.stopRunning()
+        let previous = sessionOperation
+        sessionOperation = Task.detached(priority: .utility) {
+            await previous?.value
+            if session.isRunning { session.stopRunning() }
         }
     }
 

@@ -173,7 +173,7 @@ final class ReviewRegressionTests: XCTestCase {
         XCTAssertEqual(session.imageData, data)
     }
 
-    func testKnownGapOriginalImageSurvivesSavingCorrectedResult() async throws {
+    func testOriginalImageSurvivesSavingCorrectedResult() async throws {
         let original = imageData(.white)
         let processed = imageData(.gray)
         let session = CardImportSession(recognizeImage: { _ in
@@ -188,12 +188,12 @@ final class ReviewRegressionTests: XCTestCase {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = CardImageStore(baseDirectory: directory)
-        let card = try BusinessCardPersistence.save(draft: session.draft, imageData: session.imageData,
-                                                    editingCardID: nil, in: container.mainContext, imageStore: store)
+        let card = try BusinessCardPersistence.save(draft: session.draft, imageData: nil,
+                                                    editingCardID: nil, in: container.mainContext, imageStore: store, assets: session.pendingAssets)
         let stored = try store.load(relativePath: card.originalImagePath)
-        XCTExpectFailure("N01: selected correction replaces the original input on save; pending R2") {
-            XCTAssertEqual(stored, original, "Original bytes must survive correction and persistence")
-        }
+        XCTAssertEqual(stored, original, "Original bytes must survive correction and persistence")
+        XCTAssertEqual(try store.load(relativePath: card.processedImagePath), processed)
+        XCTAssertTrue(card.hasVerifiedOriginal)
     }
 
     private func assertAllContactsReachExport(caseID: String) throws {

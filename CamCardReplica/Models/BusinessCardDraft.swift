@@ -1,6 +1,6 @@
 import Foundation
 
-struct BusinessCardDraft: Equatable, Sendable {
+nonisolated struct BusinessCardDraft: Codable, Equatable, Sendable {
     var ocrRawText: String
     var name: String
     var company: String

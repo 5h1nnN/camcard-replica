@@ -27,6 +27,6 @@ python3 Tools/generate_review_regression.py
 
 `ReviewRegressionTests` 的 `testKnownGap*` 使用严格 `XCTExpectFailure`：断言仍表达应有行为，修复前在 xcresult 显示预期失败；修复后未移除该声明会产生 unexpected success 并使测试失败。不能把这类记录计作已完成的业务验收。UI 中新增字段、手动裁剪、原图查看、游客入口和系统动作也各有对应预期失败。
 
-R1 已将多值、同行多值、电话格式搜索及新增字段的四个测试方法转为普通断言；原 R0 失败证据保持不变。剩余原图、手动裁剪、游客和系统动作仍按后续阶段处理。R1 的多值报告读取完整集合，按类型计分，详见 `ProjectDocs/StageR1MultipleContacts.md`。
+R1 已将多值、同行多值、电话格式搜索及新增字段的四个测试方法转为普通断言；原 R0 失败证据保持不变。R2 再将输入原图留存、手动裁剪两个方法转为普通断言，并增加坐标、图像方向、存储故障、旧库升级及 UI 流程测试。游客、详情图片查看和系统动作仍待 R3/R4。阶段结果详见 `ProjectDocs/StageR1MultipleContacts.md` 与 `ProjectDocs/StageR2ImageReview.md`。
 
 多值评价必须逐类型计算归一化值集合的交集：召回率为正确值数/期望值数，精确率为正确值数/实际值数；类型错误不算正确；空期望且空实际才是正确的缺失处理。人工修正后的值不能参与自动提取评分。

@@ -39,7 +39,7 @@ final class CamCardReplicaUITests: XCTestCase {
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
 
-        app.buttons["core.capture.shutter"].tap()
+        captureFixtureAndConfirm()
         XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
 
         app.buttons["core.review.save"].tap()
@@ -54,7 +54,7 @@ final class CamCardReplicaUITests: XCTestCase {
 
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
-        app.buttons["core.capture.shutter"].tap()
+        captureFixtureAndConfirm()
         XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
 
         app.buttons["core.review.save"].tap()
@@ -121,7 +121,7 @@ final class CamCardReplicaUITests: XCTestCase {
         login()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
-        app.buttons["core.capture.shutter"].tap()
+        captureFixtureAndConfirm()
         XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
         app.buttons["core.review.save"].tap()
         XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
@@ -158,7 +158,7 @@ final class CamCardReplicaUITests: XCTestCase {
         login()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
-        app.buttons["core.capture.shutter"].tap()
+        captureFixtureAndConfirm()
         XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
         app.buttons["core.review.save"].tap()
         XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
@@ -181,7 +181,7 @@ final class CamCardReplicaUITests: XCTestCase {
         login()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
-        app.buttons["core.capture.shutter"].tap()
+        captureFixtureAndConfirm()
         XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
         app.buttons["core.review.save"].tap()
         XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
@@ -295,12 +295,12 @@ final class CamCardReplicaUITests: XCTestCase {
         XCTAssertTrue(restored.exists)
     }
 
-    func testKnownGapReviewOpensManualCropEditor() {
+    func testReviewOpensManualCropEditor() {
         openReviewForKnownGap()
         app.buttons["core.review.perspectiveCorrection"].tap()
-        XCTExpectFailure("R02: correction opens explanation instead of a crop editor; pending R2") {
-            XCTAssertTrue(element("screen.cropEditor").waitForExistence(timeout: 2))
-        }
+        XCTAssertTrue(element("screen.cropEditor").waitForExistence(timeout: 3))
+        app.buttons["core.crop.cancel"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
     }
 
     func testContactRowsCanChangeTypeMoveDeleteAndCancel() {
@@ -354,6 +354,91 @@ final class CamCardReplicaUITests: XCTestCase {
         XCTAssertFalse(app.textFields.matching(NSPredicate(format: "value == %@", "discarded@example.com")).firstMatch.exists)
     }
 
+    func testCropDragPreviewCanKeepOrReplaceEditedFields() {
+        openReviewForKnownGap()
+        let name = app.textFields["core.review.field.姓名"]
+        reveal(name)
+        name.tap()
+        name.typeText(" 手工")
+        app.buttons["core.review.keyboardDone"].tap()
+        openCropFromReview()
+        let corner = element("core.crop.corner.0")
+        attachCropScreenshot("R2-editor-ready")
+        XCTAssertTrue(corner.waitForExistence(timeout: 5))
+        let initialCorner = corner.frame
+        let start = corner.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.2, thenDragTo: start.withOffset(CGVector(dx: 24, dy: 18)))
+        XCTAssertGreaterThan(corner.frame.midX - initialCorner.midX, 10)
+        XCTAssertGreaterThan(corner.frame.midY - initialCorner.midY, 8)
+        attachCropScreenshot("R2-adjust-corners")
+        app.buttons["core.crop.previewButton"].tap()
+        XCTAssertTrue(element("core.crop.preview").waitForExistence(timeout: 5))
+        attachCropScreenshot("R2-corrected-preview")
+        app.buttons["core.crop.confirm"].tap()
+        XCTAssertTrue(element("core.crop.comparison").waitForExistence(timeout: 5))
+        attachCropScreenshot("R2-field-comparison")
+        app.buttons["core.crop.keepFields"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 5))
+        reveal(name)
+        XCTAssertTrue((name.value as? String)?.contains("手工") == true)
+        openCropFromReview()
+        app.buttons["core.crop.cancel"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 5))
+        reveal(name)
+        XCTAssertTrue((name.value as? String)?.contains("手工") == true)
+        openCropFromReview()
+        app.buttons["core.crop.previewButton"].tap()
+        XCTAssertTrue(element("core.crop.confirm").waitForExistence(timeout: 5))
+        app.buttons["core.crop.confirm"].tap()
+        XCTAssertTrue(element("core.crop.comparison").waitForExistence(timeout: 5))
+        app.buttons["core.crop.replaceFields"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 5))
+        reveal(name)
+        XCTAssertEqual(name.value as? String, "示例用户")
+    }
+
+    func testCaptureCropSupportsCancelRetakeRotationAndSavedRestart() {
+        login()
+        app.buttons["core.tab.capture"].tap()
+        app.buttons["core.capture.shutter"].tap()
+        waitUntilEnabled(app.buttons["core.crop.rotate"])
+        app.buttons["core.crop.cancel"].tap()
+        XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 5))
+        app.buttons["core.capture.shutter"].tap()
+        waitUntilEnabled(app.buttons["core.crop.retake"])
+        app.buttons["core.crop.retake"].tap()
+        XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 5))
+        app.buttons["core.capture.close"].tap()
+        app.buttons["core.tab.cards"].tap()
+        XCTAssertFalse(savedCardButton.exists)
+        app.buttons["core.tab.capture"].tap()
+        app.buttons["core.capture.shutter"].tap()
+        waitUntilEnabled(app.buttons["core.crop.rotate"])
+        app.buttons["core.crop.rotate"].tap()
+        waitUntilEnabled(app.buttons["core.crop.reset"])
+        app.buttons["core.crop.reset"].tap()
+        attachCropScreenshot("R2-rotated-source")
+        app.buttons["core.crop.previewButton"].tap()
+        XCTAssertTrue(element("core.crop.confirm").waitForExistence(timeout: 5))
+        app.buttons["core.crop.confirm"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 5))
+        app.buttons["core.review.save"].tap()
+        XCTAssertTrue(element("screen.result").waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments = ["-UITesting", "-AppleInterfaceStyle", "Light"]
+        app.launch()
+        login()
+        app.buttons["core.tab.cards"].tap()
+        XCTAssertTrue(savedCardButton.waitForExistence(timeout: 5))
+        savedCardButton.tap()
+        app.buttons["core.detail.edit"].tap()
+        XCTAssertTrue(element("screen.review").waitForExistence(timeout: 5))
+        openCropFromReview()
+        XCTAssertTrue(element("core.crop.corner.0").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("core.crop.legacyNotice").exists)
+        app.buttons["core.crop.cancel"].tap()
+    }
+
     func testKnownGapDetailOffersImageAndRealContactActions() {
         openReviewForKnownGap()
         app.buttons["core.review.save"].tap()
@@ -375,8 +460,42 @@ final class CamCardReplicaUITests: XCTestCase {
         login()
         app.buttons["core.tab.capture"].tap()
         XCTAssertTrue(element("screen.capture").waitForExistence(timeout: 3))
-        app.buttons["core.capture.shutter"].tap()
+        captureFixtureAndConfirm()
         XCTAssertTrue(element("screen.review").waitForExistence(timeout: 3))
+    }
+
+    private func captureFixtureAndConfirm() {
+        app.buttons["core.capture.shutter"].tap()
+        XCTAssertTrue(element("screen.cropEditor").waitForExistence(timeout: 5))
+        let whole = app.buttons["core.crop.keepWhole"]
+        XCTAssertTrue(whole.waitForExistence(timeout: 5))
+        waitUntilEnabled(whole)
+        whole.tap()
+        app.buttons["core.crop.previewButton"].tap()
+        let confirm = app.buttons["core.crop.confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+    }
+
+    private func openCropFromReview() {
+        let crop = app.buttons["core.review.perspectiveCorrection"]
+        for _ in 0..<8 where !crop.isHittable { app.swipeDown() }
+        crop.tap()
+        XCTAssertTrue(element("screen.cropEditor").waitForExistence(timeout: 5))
+        waitUntilEnabled(app.buttons["core.crop.previewButton"])
+    }
+
+    private func waitUntilEnabled(_ element: XCUIElement) {
+        XCTAssertTrue(element.waitForExistence(timeout: 8))
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 10), .completed)
+    }
+
+    private func attachCropScreenshot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func login() {
