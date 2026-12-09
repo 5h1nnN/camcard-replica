@@ -1,0 +1,2081 @@
+{
+  "cases" : [
+    {
+      "automaticFields" : {
+        "address" : "示例市梧桐路 201 号",
+        "company" : "澄空示例设计事务所",
+        "emails" : [
+          {
+            "id" : "BB41A301-69C8-40A2-8B6A-947D9963BBC1",
+            "kind" : "work",
+            "value" : "cval01@example.com"
+          }
+        ],
+        "jobTitle" : "品牌顾问",
+        "name" : "许知夏",
+        "notes" : "",
+        "ocrRawText" : "许知夏\n澄空示例设计事务所\n品牌顾问\n手机：13900007001\ncval01@example.com\n网站：https:\/\/example.com\/evaluation\/01\n地址：示例市梧桐路 201 号",
+        "phones" : [
+          {
+            "id" : "57A0E8C4-6D4F-4393-AE74-F70D6E3B4CC9",
+            "kind" : "mobile",
+            "value" : "13900007001"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/01"
+      },
+      "correctedRecognizedText" : "许知夏\n澄空示例设计事务所\n品牌顾问\n手机：13900007001\ncval01@example.com\n网站：https:\/\/example.com\/evaluation\/01\n地址：示例市梧桐路 201 号",
+      "durationMilliseconds" : 1683.052541,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "ZH01",
+      "inputSHA256" : "52aea44e5ef926762599a89e5b890823215d9fea815a1af8012156ec77bf2d70",
+      "interference" : "none",
+      "issues" : [
+
+      ],
+      "language" : "zh",
+      "layout" : "serif",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "许知夏\n澄空示例设计事务所\n品牌顾问\n手机：13900007001\neval01@cxample.com\n网站：https:\/\/cxamplc.com\/cvaluation\/01\n地址：示例市梧桐路201号",
+      "recognizedText" : "许知夏\n澄空示例设计事务所\n品牌顾问\n手机：13900007001\ncval01@example.com\n网站：https:\/\/example.com\/evaluation\/01\n地址：示例市梧桐路 201 号",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "示例市梧桐路 201 号",
+          "expected" : "示例市梧桐路 201 号",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "澄空示例设计事务所",
+          "expected" : "澄空示例设计事务所",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "品牌顾问",
+          "expected" : "品牌顾问",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "许知夏",
+          "expected" : "许知夏",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/01",
+          "expected" : "https:\/\/example.com\/evaluation\/01",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 0,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 0,
+          "recall" : 0
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "202 Sample Road, Demo City",
+        "company" : "Cobalt Example Partners",
+        "emails" : [
+          {
+            "id" : "28D6827F-B0C8-465E-822D-4C470D4ACBDD",
+            "kind" : "work",
+            "value" : "eval02@example.com"
+          },
+          {
+            "id" : "CE2F5D03-5615-469D-A903-C24ACB1FE393",
+            "kind" : "work",
+            "value" : "eval02.personal@example.com"
+          }
+        ],
+        "jobTitle" : "Operations Lead",
+        "name" : "Rowan Blake",
+        "notes" : "",
+        "ocrRawText" : "Rowan Blake\nCobalt Example Partners\nOperations Lead\nMobile: 13900007002\nMobile: 13900008002\nOffice: 010-5555-7002\nFax: 010-5556-7002\neval02@example.com\neval02.personal@example.com\nWebsite: https:\/\/example.com\/evaluation\/02\nAddress: 202 Sample Road, Demo City",
+        "phones" : [
+          {
+            "id" : "BBDD084E-C592-4845-8BD4-33994A5E1681",
+            "kind" : "mobile",
+            "value" : "13900007002"
+          },
+          {
+            "id" : "60826105-98F8-4A3A-8CCF-094F7A8D7E4B",
+            "kind" : "mobile",
+            "value" : "13900008002"
+          },
+          {
+            "id" : "9B05739A-B937-4E76-BC8B-0397F6431377",
+            "kind" : "office",
+            "value" : "010-5555-7002"
+          },
+          {
+            "id" : "F501890C-4980-49A8-BCCD-6307662A6DFE",
+            "kind" : "fax",
+            "value" : "010-5556-7002"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/02"
+      },
+      "correctedRecognizedText" : "Rowan Blake\nCobalt Example Partners\nOperations Lead\nMobile: 13900007002\nMobile: 13900008002\nOffice: 010-5555-7002\nFax: 010-5556-7002\neval02@example.com\neval02.personal@example.com\nWebsite: https:\/\/example.com\/evaluation\/02\nAddress: 202 Sample Road, Demo City",
+      "durationMilliseconds" : 1827.323625,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "EN02",
+      "inputSHA256" : "b4255ee24e9332ab0a13bc4f307d606c3bd2c85b7e02fb618b9aa8c0e5ef65ba",
+      "interference" : "none",
+      "issues" : [
+
+      ],
+      "language" : "en",
+      "layout" : "center",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "Rowan Blake\nCobalt Example Partners\nOperations Lead\nMobile: 13900007002\nMobile: 13900008002\nOffice: 010-5555-7002\nFax: 010-5556-7002\neval02@example.com\neval02.personal@example.com\nWebsite: https:\/\/example.com\/evaluation\/02\nAddress: 202 Sample Road, Demo City",
+      "recognizedText" : "Rowan Blake\nCobalt Example Partners\nOperations Lead\nMobile: 13900007002\nMobile: 13900008002\nOffice: 010-5555-7002\nFax: 010-5556-7002\neval02@example.com\neval02.personal@example.com\nWebsite: https:\/\/example.com\/evaluation\/02\nAddress: 202 Sample Road, Demo City",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "202 Sample Road, Demo City",
+          "expected" : "202 Sample Road, Demo City",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "Cobalt Example Partners",
+          "expected" : "Cobalt Example Partners",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "Operations Lead",
+          "expected" : "Operations Lead",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "Rowan Blake",
+          "expected" : "Rowan Blake",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/02",
+          "expected" : "https:\/\/example.com\/evaluation\/02",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 4,
+          "correct" : 4,
+          "emptyCorrect" : 0,
+          "expected" : 4,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "示例市梧桐路203号",
+        "company" : "芦岸测试科技有限公司",
+        "emails" : [
+          {
+            "id" : "52B8E3DA-E704-4913-A248-B89C54AC9C50",
+            "kind" : "work",
+            "value" : "eval03@example.com"
+          },
+          {
+            "id" : "4E1E982A-DE61-4EF8-89C4-5FE54E7C70B8",
+            "kind" : "work",
+            "value" : "eval03.personal@example.com"
+          }
+        ],
+        "jobTitle" : "系统工程师",
+        "name" : "温屿",
+        "notes" : "",
+        "ocrRawText" : "温屿\n芦岸测试科技有限公司\n系统工程师\n手机：13900007003\n手机：13900008003\n座机：010-5555-7003\n传真：010-5556-7003\neval03@example.com\neval03.personal@example.com\n网站：https:\/\/example.com\/evaluation\/03\n地址：示例市梧桐路203号",
+        "phones" : [
+          {
+            "id" : "BEFC6F5C-0DE2-43F4-8C35-E7DFADB360CA",
+            "kind" : "mobile",
+            "value" : "13900007003"
+          },
+          {
+            "id" : "DDE4C5FF-3BE2-44BB-ACBB-DF05946B5D03",
+            "kind" : "mobile",
+            "value" : "13900008003"
+          },
+          {
+            "id" : "1AE22D27-56D5-48FA-A931-88D3CA40B266",
+            "kind" : "office",
+            "value" : "010-5555-7003"
+          },
+          {
+            "id" : "14D17732-A6F2-4BBC-A6C3-9DE0BFE8E448",
+            "kind" : "fax",
+            "value" : "010-5556-7003"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/03"
+      },
+      "correctedRecognizedText" : "温屿\n芦岸测试科技有限公司\n系统工程师\n手机：13900007003\n手机：13900008003\n座机：010-5555-7003\n传真：010-5556-7003\neval03@example.com\neval03.personal@example.com\n网站：https:\/\/example.com\/evaluation\/03\n地址：示例市梧桐路203号",
+      "durationMilliseconds" : 1815.377667,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "ZH03",
+      "inputSHA256" : "d4c12b0a5d381071863f25a3c9afe20fbc9ae5c450915ee968b43755cf1dcd28",
+      "interference" : "none",
+      "issues" : [
+
+      ],
+      "language" : "zh",
+      "layout" : "portrait",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "温屿\n芦岸测试科技有限公司\n系统工程师\n手机：13900007003\n手机：13900008003\n座机：010-5555-7003\n传真：010-5556-7003\neval03@example.com\neval03.personal@example.com\n网站：https:\/\/example.com\/evaluation\/03\n地址：示例市梧桐路203号",
+      "recognizedText" : "温屿\n芦岸测试科技有限公司\n系统工程师\n手机：13900007003\n手机：13900008003\n座机：010-5555-7003\n传真：010-5556-7003\neval03@example.com\neval03.personal@example.com\n网站：https:\/\/example.com\/evaluation\/03\n地址：示例市梧桐路203号",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "示例市梧桐路203号",
+          "expected" : "示例市梧桐路 203 号",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "芦岸测试科技有限公司",
+          "expected" : "芦岸测试科技有限公司",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "系统工程师",
+          "expected" : "系统工程师",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "温屿",
+          "expected" : "温屿",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/03",
+          "expected" : "https:\/\/example.com\/evaluation\/03",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 4,
+          "correct" : 4,
+          "emptyCorrect" : 0,
+          "expected" : 4,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "",
+        "company" : "Lab Coordinator",
+        "emails" : [
+          {
+            "id" : "99DBA85E-2AC4-4BDB-9C87-E197CEFF7F80",
+            "kind" : "work",
+            "value" : "l04@example.com"
+          }
+        ],
+        "jobTitle" : "",
+        "name" : "Ellis Hart",
+        "notes" : "",
+        "ocrRawText" : "Ellis Hart\nAcorn Sample Research\nLab Coordinator\nMobile: 13900007004\neva l04@example.com",
+        "phones" : [
+          {
+            "id" : "770E1930-AFC3-4936-84A1-6DEB67A62060",
+            "kind" : "mobile",
+            "value" : "13900007004"
+          }
+        ],
+        "website" : ""
+      },
+      "correctedRecognizedText" : "ELLis Hart\nAcorn Sample Research\nLab Coordinator\nMobile: 13900007004\neval04@example.com",
+      "durationMilliseconds" : 1650.9070839999999,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "EN04",
+      "inputSHA256" : "210e6350fa1354125b5964e177542c1c1217bac8c7d6131f876992caac4b1424",
+      "interference" : "none",
+      "issues" : [
+
+      ],
+      "language" : "en",
+      "layout" : "portrait",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "Ellis Hart\nAcorn Sample Research\nLab Coordinator\nMobile: 13900007004\neva l04@example.com",
+      "recognizedText" : "Ellis Hart\nAcorn Sample Research\nLab Coordinator\nMobile: 13900007004\neva l04@example.com",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "Lab Coordinator",
+          "expected" : "Acorn Sample Research",
+          "matched" : false
+        },
+        "jobTitle" : {
+          "actual" : "",
+          "expected" : "Lab Coordinator",
+          "matched" : false
+        },
+        "name" : {
+          "actual" : "Ellis Hart",
+          "expected" : "Ellis Hart",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "original",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 0,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 0,
+          "recall" : 0
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "示例市梧桐路 205号",
+        "company" : "青禾示例咨询中心",
+        "emails" : [
+          {
+            "id" : "0B7C0B9B-C08E-4CCF-8EBC-797D1E060BCF",
+            "kind" : "work",
+            "value" : "eval05@example.com"
+          }
+        ],
+        "jobTitle" : "商务经理",
+        "name" : "程映秋",
+        "notes" : "",
+        "ocrRawText" : "程映秋\n青禾示例咨询中心\n商务经理\n手机：13900007005\n网站：https:\/\/cxample.com\/cvaluation\/05\neval05@example.com\n地址：示例市梧桐路 205号",
+        "phones" : [
+          {
+            "id" : "AFC3303A-022B-4F0B-85E7-77482CBDB446",
+            "kind" : "mobile",
+            "value" : "13900007005"
+          }
+        ],
+        "website" : "https:\/\/cxample.com\/cvaluation\/05"
+      },
+      "correctedRecognizedText" : "程映秋\n青禾示例咨询中心\n商务经理\n手机：13900007005\n网站：https:\/\/cxample.com\/cvaluation\/05\neval05@example.com\n地址：示例市梧桐路 205号",
+      "durationMilliseconds" : 1693.3217500000001,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "ZH05",
+      "inputSHA256" : "d069be02fd2b80f8ffce9b6891bf9fccf1648ef6724647c08e8d29708f3a9887",
+      "interference" : "glare",
+      "issues" : [
+
+      ],
+      "language" : "zh",
+      "layout" : "split",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "程映秋\n青禾示例咨询中心\n商务经理\n手机：13900007005\n网站：https:\/\/example.com\/evaluation\/05\neval05@example.com\n地址：示例市梧桐路205号",
+      "recognizedText" : "程映秋\n青禾示例咨询中心\n商务经理\n手机：13900007005\n网站：https:\/\/cxample.com\/cvaluation\/05\neval05@example.com\n地址：示例市梧桐路 205号",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "示例市梧桐路 205号",
+          "expected" : "示例市梧桐路 205 号",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "青禾示例咨询中心",
+          "expected" : "青禾示例咨询中心",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "商务经理",
+          "expected" : "商务经理",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "程映秋",
+          "expected" : "程映秋",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/cxample.com\/cvaluation\/05",
+          "expected" : "https:\/\/example.com\/evaluation\/05",
+          "matched" : false
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "206 Sample Road, Demo City",
+        "company" : "Copper Test Analytics",
+        "emails" : [
+          {
+            "id" : "43D86B2A-85E7-4F7D-8A8B-EAA9C587CF7B",
+            "kind" : "work",
+            "value" : "eval06@example.com"
+          }
+        ],
+        "jobTitle" : "",
+        "name" : "Sage Monroe",
+        "notes" : "",
+        "ocrRawText" : "Sage Monroe\nCopper Test Analytics\nData Scientist\nMobile: 13900007006\neval06@example.com\nWebsite: https:\/\/example.com\/evaluation\/06\nAddress: 206 Sample Road, Demo City",
+        "phones" : [
+          {
+            "id" : "E485E2C7-31C0-4AE8-AEF9-F7288539D2A3",
+            "kind" : "mobile",
+            "value" : "13900007006"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/06"
+      },
+      "correctedRecognizedText" : "Sage Monroe\nCopper Test Analytics\nData Scientist\nMobile: 13900007006\neval06@example.com\nWebsite: https:\/\/example.com\/evaluation\/06\nAddress: 206 Sample Road, Demo City",
+      "durationMilliseconds" : 1709.8619169999999,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "EN06",
+      "inputSHA256" : "a9f07b62862334b7524185264c1f0f8ea057a8af0745f74b25e1f3e4e3bbd577",
+      "interference" : "lowlight",
+      "issues" : [
+
+      ],
+      "language" : "en",
+      "layout" : "dark",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "Sage Monroe\nCopper Test Analytics\nData Scientist\nMobile: 13900007006\neval06@example.com\nWebsite: https:\/\/example.com\/evaluation\/06\nAddress: 206 Sample Road, Demo City",
+      "recognizedText" : "Sage Monroe\nCopper Test Analytics\nData Scientist\nMobile: 13900007006\neval06@example.com\nWebsite: https:\/\/example.com\/evaluation\/06\nAddress: 206 Sample Road, Demo City",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "206 Sample Road, Demo City",
+          "expected" : "206 Sample Road, Demo City",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "Copper Test Analytics",
+          "expected" : "Copper Test Analytics",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "",
+          "expected" : "Data Scientist",
+          "matched" : false
+        },
+        "name" : {
+          "actual" : "Sage Monroe",
+          "expected" : "Sage Monroe",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/06",
+          "expected" : "https:\/\/example.com\/evaluation\/06",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "示例市梧桐路207号",
+        "company" : "鹿鸣 Example Studio",
+        "emails" : [
+          {
+            "id" : "4C012C9F-A592-4B90-8809-FEB5011D01D9",
+            "kind" : "work",
+            "value" : "eval07@example.com"
+          },
+          {
+            "id" : "8E667325-13DA-4ED7-8D6D-4614555A5B54",
+            "kind" : "work",
+            "value" : "eval07.personal@example.com"
+          }
+        ],
+        "jobTitle" : "视觉设计师 Visual Designer",
+        "name" : "夏宁 XIA NING",
+        "notes" : "",
+        "ocrRawText" : "夏宁 XIA NING\n鹿鸣 Example Studio\n视觉设计师 Visual Designer\n手机：13900007007\neval07@example.com\n手机：13900008007\neval07.personal@example.com\n座机：010-5555-7007\n网站：https:\/\/example.com\/evaluation\/07\n传真：010-5556-7007\n地址：示例市梧桐路207号",
+        "phones" : [
+          {
+            "id" : "D8D7BCBC-2D72-48B3-B4BA-72B84D4B5838",
+            "kind" : "mobile",
+            "value" : "13900007007"
+          },
+          {
+            "id" : "3D882D03-771D-414B-914C-8F950FBBE698",
+            "kind" : "mobile",
+            "value" : "13900008007"
+          },
+          {
+            "id" : "18C7E960-1054-4952-880B-81991137946D",
+            "kind" : "office",
+            "value" : "010-5555-7007"
+          },
+          {
+            "id" : "0253EC7D-65D5-49FB-B668-6B0DF8DB747E",
+            "kind" : "fax",
+            "value" : "010-5556-7007"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/07"
+      },
+      "correctedRecognizedText" : "夏宁 XIA NING\n鹿鸣 Example Studio\n视觉设计师 Visual Designer\n手机：13900007007\neval07@example.com\n手机：13900008007\neval07.personal@example.com\n座机：010-5555-7007\n网站：https:\/\/example.com\/evaluation\/07\n传真：010-5556-7007\n地址：示例市梧桐路207号",
+      "durationMilliseconds" : 1786.3707079999999,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "BI07",
+      "inputSHA256" : "778ecb10cdcf4cc75d32b68828f8574cf8b762ea116410a19237b3182b1d7eb8",
+      "interference" : "none",
+      "issues" : [
+
+      ],
+      "language" : "bilingual",
+      "layout" : "split",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "夏宁 XIA NING\n鹿鸣 Example Studio\n视觉设计师 Visual Designer\n手机：13900007007\neval07@example.com\n手机：13900008007\neval07.personal@example.com\n座机：010-5555-7007\n网站：https:\/\/example.com\/evaluation\/07\n传真：010-5556-7007\n地址：示例市梧桐路207号",
+      "recognizedText" : "夏宁 XIA NING\n鹿鸣 Example Studio\n视觉设计师 Visual Designer\n手机：13900007007\neval07@example.com\n手机：13900008007\neval07.personal@example.com\n座机：010-5555-7007\n网站：https:\/\/example.com\/evaluation\/07\n传真：010-5556-7007\n地址：示例市梧桐路207号",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "示例市梧桐路207号",
+          "expected" : "示例市梧桐路 207 号",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "鹿鸣 Example Studio",
+          "expected" : "鹿鸣 Example Studio",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "视觉设计师 Visual Designer",
+          "expected" : "视觉设计师 Visual Designer",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "夏宁 XIA NING",
+          "expected" : "夏宁 XIA NING",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/07",
+          "expected" : "https:\/\/example.com\/evaluation\/07",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 4,
+          "correct" : 4,
+          "emptyCorrect" : 0,
+          "expected" : 4,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "208 Sample Road, Demo City",
+        "company" : "Juniper Example Systems",
+        "emails" : [
+          {
+            "id" : "3AB055CB-4DBE-4149-9FEA-39C87A8C076C",
+            "kind" : "work",
+            "value" : "eval08@example.com"
+          }
+        ],
+        "jobTitle" : "Account Executive",
+        "name" : "Quinn Mercer",
+        "notes" : "",
+        "ocrRawText" : "Quinn Mercer\nJuniper Example Systems\nAccount Executive\nMobile: 13900007008\neval08@example.com\nWebsite: https:\/\/example.com\/evaluation\/08\nAddress: 208 Sample Road, Demo City",
+        "phones" : [
+          {
+            "id" : "42E203F5-4E06-406C-95FA-CF3307F94BB8",
+            "kind" : "mobile",
+            "value" : "13900007008"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/08"
+      },
+      "correctedRecognizedText" : "Quinn Mercer\nJuniper Example Systems\nAccount Executive\nMobile: 13900007008\neval08@example.com\nWebsite: https:\/\/example.com\/evaluation\/08\nAddress: 208 Sample Road, Demo City",
+      "durationMilliseconds" : 1720.196375,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "EN08",
+      "inputSHA256" : "07783f26da75caa4316ba6edf21219f714dedc1ef80bcbe761e95ab151e82bc0",
+      "interference" : "perspective",
+      "issues" : [
+
+      ],
+      "language" : "en",
+      "layout" : "serif",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "Quinn Mercer\nJuniper Example Systems\nAccount Executive\nMobile: 13900007008\neval08@example.com\nWebsite: https:\/\/example.com\/evaluation\/08\nAddress: 208 Sample Road, Demo City",
+      "recognizedText" : "Quinn Mercer\nJuniper Example Systems\nAccount Executive\nMobile: 13900007008\neval08@example.com\nWebsite: https:\/\/example.com\/evaluation\/08\nAddress: 208 Sample Road, Demo City",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "208 Sample Road, Demo City",
+          "expected" : "208 Sample Road, Demo City",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "Juniper Example Systems",
+          "expected" : "Juniper Example Systems",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "Account Executive",
+          "expected" : "Account Executive",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "Quinn Mercer",
+          "expected" : "Quinn Mercer",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/08",
+          "expected" : "https:\/\/example.com\/evaluation\/08",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "示例市梧桐路 209号",
+        "company" : "微澜测试工作室",
+        "emails" : [
+          {
+            "id" : "B4C1D16D-52DA-45DE-AD39-C8DCD9375830",
+            "kind" : "work",
+            "value" : "eval09@example.com"
+          }
+        ],
+        "jobTitle" : "技术顾问",
+        "name" : "沈泊舟",
+        "notes" : "",
+        "ocrRawText" : "沈泊舟\n微澜测试工作室\n技术顾问\n手机：13900007009\neval09@example.com\n网站：https:\/\/example.com\/evaluation\/09\n地址：示例市梧桐路 209号",
+        "phones" : [
+          {
+            "id" : "49AB4C91-8C4F-47FE-8EF7-2638EB30528D",
+            "kind" : "mobile",
+            "value" : "13900007009"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/09"
+      },
+      "correctedRecognizedText" : "沈泊舟\n微澜测试工作室\n技术顾问\n手机：13900007009\neval09@example.com\n网站：https:\/\/example.com\/evaluation\/09\n地址：示例市梧桐路 209号",
+      "durationMilliseconds" : 1721.886,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "ZH09",
+      "inputSHA256" : "bc4a298aa6c213d7ad8e8dae33394589ed7d37ccb9b029c3858790ec7625d848",
+      "interference" : "rotate_minus_12",
+      "issues" : [
+
+      ],
+      "language" : "zh",
+      "layout" : "center",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "泷泊脉\n微澜测试工作室\n技术顾问\n手机：13900007009\neval09@example.com\n网站：https:\/\/example.com\/evaluation\/09\n地址：示例市梧桐路209号",
+      "recognizedText" : "沈泊舟\n微澜测试工作室\n技术顾问\n手机：13900007009\neval09@example.com\n网站：https:\/\/example.com\/evaluation\/09\n地址：示例市梧桐路 209号",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "示例市梧桐路 209号",
+          "expected" : "示例市梧桐路 209 号",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "微澜测试工作室",
+          "expected" : "微澜测试工作室",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "技术顾问",
+          "expected" : "技术顾问",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "沈泊舟",
+          "expected" : "沈泊舟",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/09",
+          "expected" : "https:\/\/example.com\/evaluation\/09",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "210 Sample Road, Demo City",
+        "company" : "Pebble Example Works",
+        "emails" : [
+          {
+            "id" : "6A230C29-5CD2-4D99-A2F2-D2DA0E8E843B",
+            "kind" : "work",
+            "value" : "eval10@example.com"
+          }
+        ],
+        "jobTitle" : "Quality Engineer",
+        "name" : "Finley Brooks",
+        "notes" : "",
+        "ocrRawText" : "Website: https:\/\/example.com\/evaluation\/10\nAddress: 210 Sample Road, Demo City\nFinley Brooks\nPebble Example Works\nQuality Engineer\nMobile: 13900007010\neval10@example.com",
+        "phones" : [
+          {
+            "id" : "DC2FD3DF-68FF-4573-958E-A93835CE41AD",
+            "kind" : "mobile",
+            "value" : "13900007010"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/10"
+      },
+      "correctedRecognizedText" : "Website: https:\/\/example.com\/evaluation\/10\nAddress: 210 Sample Road,Demo City\nFinley Brooks\nPebble Example Works\nMobile: 13900007010\nQuality Engineer\nevaL10@exampLe.com",
+      "durationMilliseconds" : 1776.5711659999999,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "EN10",
+      "inputSHA256" : "d1115a119b98f00115eba5f0fa05128e9f7aeb87edb2df15bcdf2fe0afb8323f",
+      "interference" : "rotate_90",
+      "issues" : [
+
+      ],
+      "language" : "en",
+      "layout" : "serif",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "Website: https:\/\/example.com\/evaluation\/10\nAddress: 210 Sample Road, Demo City\nFinley Brooks\nPebble Example Works\nQuality Engineer\nMobile: 13900007010\neval10@example.com",
+      "recognizedText" : "Website: https:\/\/example.com\/evaluation\/10\nAddress: 210 Sample Road, Demo City\nFinley Brooks\nPebble Example Works\nQuality Engineer\nMobile: 13900007010\neval10@example.com",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "210 Sample Road, Demo City",
+          "expected" : "210 Sample Road, Demo City",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "Pebble Example Works",
+          "expected" : "Pebble Example Works",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "Quality Engineer",
+          "expected" : "Quality Engineer",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "Finley Brooks",
+          "expected" : "Finley Brooks",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/10",
+          "expected" : "https:\/\/example.com\/evaluation\/10",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "original",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "示例市梧桐路 211号",
+        "company" : "木棉 Sample Labs",
+        "emails" : [
+          {
+            "id" : "1600F123-1FD2-4434-8944-8E828A2A142C",
+            "kind" : "work",
+            "value" : "evall1@example.com"
+          },
+          {
+            "id" : "5A8AFB35-6D79-4846-B660-35774CC25FF6",
+            "kind" : "work",
+            "value" : "l.personal@example.com"
+          }
+        ],
+        "jobTitle" : "研究主管 Research Lead",
+        "name" : "尹逼 YIN YAO",
+        "notes" : "",
+        "ocrRawText" : "尹逼 YIN YAO\n木棉 Sample Labs\n研究主管 Research Lead\n手机：13900007011\n手机：13900008011\n座机：010-5555-7011\n传真：010-5556-7011\nevall1@example.com\nevall l.personal@example.com\n网站：https:\/\/example.com\/evaluation\/11\n地址：示例市梧桐路 211号",
+        "phones" : [
+          {
+            "id" : "D1637D26-5D97-4768-AF33-05B31C24DC3B",
+            "kind" : "mobile",
+            "value" : "13900007011"
+          },
+          {
+            "id" : "BDE61875-7791-45FC-9553-44280B2FDCC4",
+            "kind" : "mobile",
+            "value" : "13900008011"
+          },
+          {
+            "id" : "66B064CC-5796-44F9-8BE3-27C1309E6F4F",
+            "kind" : "office",
+            "value" : "010-5555-7011"
+          },
+          {
+            "id" : "BC78FBC9-B41C-4594-B3D9-0D7452E4BA1D",
+            "kind" : "fax",
+            "value" : "010-5556-7011"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/11"
+      },
+      "correctedRecognizedText" : "尹逼 YIN YAO\n木棉 Sample Labs\n研究主管 Research Lead\n手机：13900007011\n手机：13900008011\n座机：010-5555-7011\n传真：010-5556-7011\nevall1@example.com\nevall l.personal@example.com\n网站：https:\/\/example.com\/evaluation\/11\n地址：示例市梧桐路 211号",
+      "durationMilliseconds" : 1833.444084,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "BI11",
+      "inputSHA256" : "f19a6b18d5cbb9ee3fce9811e2da5e7d3a124324f803f302865204af385b574f",
+      "interference" : "glare",
+      "issues" : [
+
+      ],
+      "language" : "bilingual",
+      "layout" : "portrait",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "尹遥 YIN YAO\n木棉 Sample Labs\n研究主管 Research Lead\n手机：13900007011\n手机：13900008011\n座机：010-5555-7011\n传真：010-5556-7011\nevall1@example.com\nevalll.persona @example.com\n网站：https:\/\/example.com\/evaluation\/11\n地址：示例市梧桐路211号",
+      "recognizedText" : "尹逼 YIN YAO\n木棉 Sample Labs\n研究主管 Research Lead\n手机：13900007011\n手机：13900008011\n座机：010-5555-7011\n传真：010-5556-7011\nevall1@example.com\nevall l.personal@example.com\n网站：https:\/\/example.com\/evaluation\/11\n地址：示例市梧桐路 211号",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "示例市梧桐路 211号",
+          "expected" : "示例市梧桐路 211 号",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "木棉 Sample Labs",
+          "expected" : "木棉 Sample Labs",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "研究主管 Research Lead",
+          "expected" : "研究主管 Research Lead",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "尹逼 YIN YAO",
+          "expected" : "尹遥 YIN YAO",
+          "matched" : false
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/11",
+          "expected" : "https:\/\/example.com\/evaluation\/11",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 4,
+          "correct" : 4,
+          "emptyCorrect" : 0,
+          "expected" : 4,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 2,
+          "correct" : 0,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 0,
+          "recall" : 0
+        },
+        "fax" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "212 Sample Road, Demo City",
+        "company" : "Delta Test Collective",
+        "emails" : [
+          {
+            "id" : "0EF1A181-E742-4E14-B5F9-6F134E5DD86B",
+            "kind" : "work",
+            "value" : "eval12@example.com"
+          }
+        ],
+        "jobTitle" : "",
+        "name" : "Arden Wells",
+        "notes" : "",
+        "ocrRawText" : "Arden Wells\nDelta Test Collective\nField Specialist\nMobile： 13900007012\neval12@example.com\nWebsite: https:\/\/example.com\/evaluation\/12\nAddress: 212 Sample Road, Demo City",
+        "phones" : [
+          {
+            "id" : "A96D4EA5-7DEA-4428-A79C-E3CAA0F6DA2A",
+            "kind" : "mobile",
+            "value" : "13900007012"
+          }
+        ],
+        "website" : "https:\/\/example.com\/evaluation\/12"
+      },
+      "correctedRecognizedText" : "Arden Wells\nDelta Test Collective\nField Specialist\nMobile： 13900007012\neval12@example.com\nWebsite: https:\/\/example.com\/evaluation\/12\nAddress: 212 Sample Road, Demo City",
+      "durationMilliseconds" : 1786.2392500000001,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "EN12",
+      "inputSHA256" : "b76f2727f79953b291bf6c3bc2272b85b7e6511749c4eb3b5929af320ad3999e",
+      "interference" : "shadow",
+      "issues" : [
+
+      ],
+      "language" : "en",
+      "layout" : "compact",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "Arden Wells\nDelta Test Collective\nField Specialist\nMobile: 13900007012\neval12@examp le.com\nWebsite: https:\/\/example.com\/evaluation\/12\nAddress: 212 Sample Road,Demo City",
+      "recognizedText" : "Arden Wells\nDelta Test Collective\nField Specialist\nMobile： 13900007012\neval12@example.com\nWebsite: https:\/\/example.com\/evaluation\/12\nAddress: 212 Sample Road, Demo City",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "212 Sample Road, Demo City",
+          "expected" : "212 Sample Road, Demo City",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "Delta Test Collective",
+          "expected" : "Delta Test Collective",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "",
+          "expected" : "Field Specialist",
+          "matched" : false
+        },
+        "name" : {
+          "actual" : "Arden Wells",
+          "expected" : "Arden Wells",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "https:\/\/example.com\/evaluation\/12",
+          "expected" : "https:\/\/example.com\/evaluation\/12",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "",
+        "company" : "水杉示例研究所",
+        "emails" : [
+
+        ],
+        "jobTitle" : "",
+        "name" : "周听澜",
+        "notes" : "",
+        "ocrRawText" : "周听澜\n水杉示例研究所\n研究助理",
+        "phones" : [
+
+        ],
+        "website" : ""
+      },
+      "correctedRecognizedText" : "周听澜\n水杉示例研究所\n研究助理",
+      "durationMilliseconds" : 1526.587125,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "ZH13",
+      "inputSHA256" : "0986206a2d9202d4332eca51f8f08b9c8583c29a113190b66f874fd3ee9c51eb",
+      "interference" : "none",
+      "issues" : [
+
+      ],
+      "language" : "zh",
+      "layout" : "serif",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "周听澜\n水杉示例研究所\n研究助理",
+      "recognizedText" : "周听澜\n水杉示例研究所\n研究助理",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "水杉示例研究所",
+          "expected" : "水杉示例研究所",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "",
+          "expected" : "研究助理",
+          "matched" : false
+        },
+        "name" : {
+          "actual" : "周听澜",
+          "expected" : "周听澜",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "corrected",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "214 Sample Road, Demo City",
+        "company" : "Olive Example Consulting",
+        "emails" : [
+          {
+            "id" : "406DCEDC-D8C4-4B4F-AF7E-883FE813095E",
+            "kind" : "work",
+            "value" : "eval14@example.com"
+          },
+          {
+            "id" : "78DD85AA-9D6B-4790-AE59-46FF43590AC0",
+            "kind" : "work",
+            "value" : "eval14.persona_@example.com"
+          }
+        ],
+        "jobTitle" : "Client Advisor",
+        "name" : "Reese Palmer",
+        "notes" : "",
+        "ocrRawText" : "Reese Palmer\nOlive Example Consulting\nClient Advisor\nMobile: 13900007014 \/ 13900008014\nOffice: 010-5555-7014\nFax: 010-5556-7014\neval14@example.com \/ eval14.persona_@example.com\nAddress: 214 Sample Road, Demo City",
+        "phones" : [
+          {
+            "id" : "DBF0112A-C575-431F-97B5-ECD898CBD585",
+            "kind" : "mobile",
+            "value" : "13900007014"
+          },
+          {
+            "id" : "D041C2DC-8332-48AF-9E77-9EAAFDB68879",
+            "kind" : "mobile",
+            "value" : "13900008014"
+          },
+          {
+            "id" : "E799C6D7-435B-4414-A3D3-DDBD074E4B2B",
+            "kind" : "office",
+            "value" : "010-5555-7014"
+          },
+          {
+            "id" : "30E269FA-B10A-4E87-BF7D-4189A275F7C4",
+            "kind" : "fax",
+            "value" : "010-5556-7014"
+          }
+        ],
+        "website" : ""
+      },
+      "correctedRecognizedText" : "Reese Palmer\nOlive Example Consulting\nClient Advisor\nMobile: 13900007014 \/ 13900008014\nOffice: 010-5555-7014\nFax: 010-5556-7014\neval14@example.com \/eval14.personal@example.com\nAddress: 214 Sample Road, Demo City",
+      "durationMilliseconds" : 1761.554625,
+      "expectsText" : true,
+      "finalConfirmedContact" : null,
+      "id" : "EN14",
+      "inputSHA256" : "6b0946c55ace16625117c03ccb42371ac3c2bafd7440b63b687c9ace96b7674b",
+      "interference" : "inline",
+      "issues" : [
+
+      ],
+      "language" : "en",
+      "layout" : "compact",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "Reese Palmer\nOlive Example Consulting\nClient Advisor\nMobile: 13900007014 \/ 13900008014\nOffice: 010-5555-7014\nFax: 010-5556-7014\neval14@example.com \/ eval14.persona_@example.com\nAddress: 214 Sample Road, Demo City",
+      "recognizedText" : "Reese Palmer\nOlive Example Consulting\nClient Advisor\nMobile: 13900007014 \/ 13900008014\nOffice: 010-5555-7014\nFax: 010-5556-7014\neval14@example.com \/ eval14.persona_@example.com\nAddress: 214 Sample Road, Demo City",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "214 Sample Road, Demo City",
+          "expected" : "214 Sample Road, Demo City",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "Olive Example Consulting",
+          "expected" : "Olive Example Consulting",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "Client Advisor",
+          "expected" : "Client Advisor",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "Reese Palmer",
+          "expected" : "Reese Palmer",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "original",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 4,
+          "correct" : 4,
+          "emptyCorrect" : 0,
+          "expected" : 4,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 2,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 0.5,
+          "recall" : 0.5
+        },
+        "fax" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 2,
+          "correct" : 2,
+          "emptyCorrect" : 0,
+          "expected" : 2,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 1,
+          "correct" : 1,
+          "emptyCorrect" : 0,
+          "expected" : 1,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "",
+        "company" : "",
+        "emails" : [
+          {
+            "id" : "00000000-0000-0000-0000-000000000004",
+            "kind" : "work",
+            "value" : ""
+          }
+        ],
+        "jobTitle" : "",
+        "name" : "",
+        "notes" : "",
+        "ocrRawText" : "",
+        "phones" : [
+          {
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "kind" : "mobile",
+            "value" : ""
+          },
+          {
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "kind" : "office",
+            "value" : ""
+          },
+          {
+            "id" : "00000000-0000-0000-0000-000000000003",
+            "kind" : "fax",
+            "value" : ""
+          }
+        ],
+        "website" : ""
+      },
+      "correctedRecognizedText" : "",
+      "durationMilliseconds" : 213.22475,
+      "expectsText" : false,
+      "finalConfirmedContact" : null,
+      "id" : "BL15",
+      "inputSHA256" : "94397d521c9fe06c3a95697a5e33f26c8a9200df295e228f05a248932bdf62e4",
+      "interference" : "none",
+      "issues" : [
+
+      ],
+      "language" : "none",
+      "layout" : "blank",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "",
+      "recognizedText" : "",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "original",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    },
+    {
+      "automaticFields" : {
+        "address" : "",
+        "company" : "",
+        "emails" : [
+          {
+            "id" : "00000000-0000-0000-0000-000000000004",
+            "kind" : "work",
+            "value" : ""
+          }
+        ],
+        "jobTitle" : "",
+        "name" : "",
+        "notes" : "",
+        "ocrRawText" : "",
+        "phones" : [
+          {
+            "id" : "00000000-0000-0000-0000-000000000001",
+            "kind" : "mobile",
+            "value" : ""
+          },
+          {
+            "id" : "00000000-0000-0000-0000-000000000002",
+            "kind" : "office",
+            "value" : ""
+          },
+          {
+            "id" : "00000000-0000-0000-0000-000000000003",
+            "kind" : "fax",
+            "value" : ""
+          }
+        ],
+        "website" : ""
+      },
+      "correctedRecognizedText" : "",
+      "durationMilliseconds" : 209.68241699999999,
+      "expectsText" : false,
+      "finalConfirmedContact" : null,
+      "id" : "BL16",
+      "inputSHA256" : "03c8170b897e2f24d2ed70f7951faa4c5912b4ca5f22f3beab2267f09800b555",
+      "interference" : "dark_blank",
+      "issues" : [
+
+      ],
+      "language" : "none",
+      "layout" : "blank",
+      "manualReview" : {
+        "changes" : [
+
+        ],
+        "status" : "notPerformed"
+      },
+      "originalComparison" : {
+        "reason" : "Teacher-locked same-iPhone reference unavailable",
+        "status" : "notMeasured"
+      },
+      "originalRecognizedText" : "",
+      "recognizedText" : "",
+      "scalarFields" : {
+        "address" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "company" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "jobTitle" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "name" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        },
+        "website" : {
+          "actual" : "",
+          "expected" : "",
+          "matched" : true
+        }
+      },
+      "selectedSource" : "original",
+      "valueMetrics" : {
+        "allPhones" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "emails" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "fax" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "mobile" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        },
+        "office" : {
+          "actual" : 0,
+          "correct" : 0,
+          "emptyCorrect" : 1,
+          "expected" : 0,
+          "precision" : 1,
+          "recall" : 1
+        }
+      }
+    }
+  ],
+  "dataset" : "HoldoutDataset 1.0.0",
+  "evaluatedAt" : "2026-12-09T03:15:59Z",
+  "freezeDate" : "2026-12-09",
+  "frozenBeforeFirstOCR" : true,
+  "normalization" : "Scalar values: lowercase\/no whitespace; website: also remove scheme\/www\/trailing slash. Phone: digits. Email: lowercase\/no whitespace. Email kind is not scored without printed type labels.",
+  "performanceIsMeasurementNotAcceptanceGate" : true,
+  "summary" : {
+    "blankFalsePositives" : 0,
+    "cases" : 16,
+    "contactValues" : {
+      "allPhones" : {
+        "actual" : 28,
+        "correct" : 28,
+        "emptyCorrect" : 3,
+        "expected" : 28,
+        "precision" : 1,
+        "recall" : 1
+      },
+      "emails" : {
+        "actual" : 18,
+        "correct" : 13,
+        "emptyCorrect" : 3,
+        "expected" : 18,
+        "precision" : 0.72222222222222221,
+        "recall" : 0.72222222222222221
+      },
+      "fax" : {
+        "actual" : 5,
+        "correct" : 5,
+        "emptyCorrect" : 11,
+        "expected" : 5,
+        "precision" : 1,
+        "recall" : 1
+      },
+      "mobile" : {
+        "actual" : 18,
+        "correct" : 18,
+        "emptyCorrect" : 3,
+        "expected" : 18,
+        "precision" : 1,
+        "recall" : 1
+      },
+      "office" : {
+        "actual" : 5,
+        "correct" : 5,
+        "emptyCorrect" : 11,
+        "expected" : 5,
+        "precision" : 1,
+        "recall" : 1
+      }
+    },
+    "expectedTextCases" : 14,
+    "nonemptyOCR" : 14,
+    "ocrValuesExpected" : 111,
+    "ocrValuesRecovered" : 105,
+    "pipelineFailures" : 0,
+    "scalarCorrect" : 73,
+    "scalarTotal" : 80,
+    "textCasesWithNonemptyOCR" : 14
+  },
+  "usedForTuning" : false
+}

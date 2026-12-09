@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A00000000000000000000017 /* TestData/BusinessCardDataset in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018 /* TestData/BusinessCardDataset */; };
 		A00000000000000000000019 /* TestData/ReviewRegression in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001A /* TestData/ReviewRegression */; };
+		A0000000000000000000001B /* TestData/HoldoutDataset in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C /* TestData/HoldoutDataset */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +35,7 @@
 		A00000000000000000000002 /* CamCardReplicaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CamCardReplicaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000018 /* TestData/BusinessCardDataset */ = {isa = PBXFileReference; lastKnownFileType = folder; path = TestData/BusinessCardDataset; sourceTree = SOURCE_ROOT; };
 		A0000000000000000000001A /* TestData/ReviewRegression */ = {isa = PBXFileReference; lastKnownFileType = folder; path = TestData/ReviewRegression; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001C /* TestData/HoldoutDataset */ = {isa = PBXFileReference; lastKnownFileType = folder; path = TestData/HoldoutDataset; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -87,6 +89,7 @@
 				A00000000000000000000004 /* CamCardReplicaUITests */,
 				A00000000000000000000018 /* TestData/BusinessCardDataset */,
 				A0000000000000000000001A /* TestData/ReviewRegression */,
+				A0000000000000000000001C /* TestData/HoldoutDataset */,
 				2B7DA77D3092C8D700C9C0A8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -230,6 +233,7 @@
 			files = (
 				A00000000000000000000017 /* TestData/BusinessCardDataset in Resources */,
 				A00000000000000000000019 /* TestData/ReviewRegression in Resources */,
+				A0000000000000000000001B /* TestData/HoldoutDataset in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

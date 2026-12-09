@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-09",
+  "macOS": "27.2.1",
+  "signingIdentityResult": "0 valid identities found",
+  "activeSimulatorCount": 1,
+  "activeSimulatorUDID": "9D5ADE91-CEDC-467D-941F-FF2B88308F7F",
+  "originalApp": {
+    "platform": "macOS iOS compatibility",
+    "version": "8.66.0",
+    "build": "8.66.0.2611131912",
+    "sameIPhoneComparison": "notMeasured"
+  },
+  "teacherDataset": "notProvided; user confirmed",
+  "teacherLockedOriginalVersion": "notProvided; user confirmed",
+  "physicalIPhone": "notConnected; user confirmed",
+  "releaseSourceHashesVerified": true,
+  "holdoutFreezeVerified": true,
+  "recognitionSourceUnchangedSinceFreeze": true
+}

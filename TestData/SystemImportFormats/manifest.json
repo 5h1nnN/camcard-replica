@@ -1,0 +1,11 @@
+{
+  "purpose": "System format acceptance only; development fixture, not holdout scoring",
+  "source": "TestData/ReviewRegression/images/multi.png",
+  "sourceSHA256": "c3bbffd5e1cb883ef4ecff598d6c1f44e91fc36c0d33b576a60b0e77d77be7a3",
+  "createdAt": "2026-12-09",
+  "encoder": "macOS sips / ImageIO; sips -s format heic|jpeg source --out destination",
+  "files": {
+    "multi.heic": "a5b3e3210d563a95f5cbaa788b31c321df39ddedf6074459afdddd97459ca2ca",
+    "multi.jpg": "9ad70092d282b480681965b2bd34c5c2f358bb5ae8bc01542f4987b5b7d93107"
+  }
+}

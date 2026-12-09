@@ -1,0 +1,6 @@
+{
+  "authorizationRawValue" : 2,
+  "readBackWhileDenied" : "notAllowed; audit after restoring authorization",
+  "result" : "permissionDenied",
+  "usedUITestingSubstitute" : false
+}

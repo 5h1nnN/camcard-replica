@@ -32,9 +32,9 @@ CamCardReplica 是一个使用 SwiftUI 实现的本地名片管理 iOS App。它
 | 边缘检测 | Vision `VNDetectRectanglesRequest` |
 | 透视校正 | Core Image `CIPerspectiveCorrection` |
 | 相机 | AVFoundation |
-| 相册 | PhotosUI `PhotosPicker` |
+| 相册 | PhotosUI `PHPickerViewController`，等待关闭后呈现裁剪 |
 | 系统联系人 | Contacts |
-| 测试 | XCTest、XCUITest、30 张合成名片 Ground Truth 数据集 |
+| 测试 | XCTest、XCUITest、30 张开发回归卡、6 张专项卡、16 张冻结留出输入、真实系统集成 |
 
 所有识别和数据存储均在设备本地完成，项目不依赖第三方库或网络服务。
 
@@ -47,7 +47,7 @@ CamCardReplica 是一个使用 SwiftUI 实现的本地名片管理 iOS App。它
 
 Deployment Target 为 iOS 26.4，Bundle Identifier 为 `shinn.CamCardReplica`。
 
-R2–R4 实际验证环境为 Xcode 27.2（27B52）、SDK 27.2、iPhone 17 Pro / iOS 26.4 模拟器；部署版本保持 26.4。
+R2–R5 实际验证环境为 Xcode 27.2（27B52）、SDK 27.2、iPhone 17 Pro / iOS 26.4 模拟器；部署版本保持 26.4。
 
 ## 快速开始
 
@@ -96,7 +96,7 @@ xcodebuild \
 
 ## 测试
 
-串行运行全部单元测试，避免 Xcode 同时创建多个模拟器 Clone：
+只启动一台模拟器，串行运行核心单元、基准与 UI 测试，避免 Xcode 同时创建多个模拟器 Clone。建议将 destination 换成已启动设备的明确 UDID：
 
 ```bash
 xcodebuild \
@@ -104,11 +104,15 @@ xcodebuild \
   -scheme CamCardReplica \
   -destination 'platform=iOS Simulator,OS=26.4,name=iPhone 17 Pro' \
   -parallel-testing-enabled NO \
-  -only-testing:CamCardReplicaTests \
+  -maximum-concurrent-test-simulator-destinations 1 \
+  -skip-testing:CamCardReplicaTests/SystemContactsIntegrationTests \
+  -skip-testing:CamCardReplicaUITests/RealSystemIntegrationUITests \
   test
 ```
 
-R4 最终完整回归为 102 项全部普通通过，0 预期失败、0 意外失败、0 跳过；包含 82 项单元与基准、20 项 UI。新增验证游客直达、可选登录退出、普通冷启动及已保存字段/图片恢复。详见 [R4 验证记录](ProjectDocs/StageR4GuestStartup.md)。真实相机、Contacts 权限/写入和统一原版对照等 R5 项仍待验收。
+R5 核心回归 **104/104 通过**（84 单元/基准、20 UI），0 预期失败、失败、跳过。专用单一模拟器中，另有真实相册/Contacts 专项 15 次测试执行全部通过：覆盖全/有限/拒绝权限、创建与同 identifier 更新、独立回读全部值/标签、拒绝后审计，以及 PNG/HEIC/JPEG 导入、取消、重选、真实 Vision 和重启。见 [R5 验证记录](ProjectDocs/StageR5ValidationAndDelivery.md)。
+
+系统专项类有显式启用保护，普通 Cmd-U 会跳过它们；核心命令直接排除这两个有状态类。重跑必须使用专用 `Cardly-R5-Validation` 和 `Tools/prepare_r5_system_tests.py`，按 R5 文档顺序配置权限；App 不带 `-UITesting`。保护已另测默认 2 跳过、启用后 2 通过；不要将默认跳过当作系统能力通过。核心 UI 的 Contacts 成功提示仍使用替身，仅专项证明真实写入。
 
 ### 30 张名片基准
 
@@ -139,9 +143,11 @@ xcodebuild \
 | OCR Ground Truth 值召回 | 224 / 224（100%） |
 | 非空字段解析准确率 | 224 / 224（100%） |
 | 全字段准确率 | 270 / 270（100%） |
-| 平均耗时 | 约 2.120 秒/张 |
+| R5 同轮平均耗时 | 约 1.408 秒/张（模拟器单次测量） |
 
 详细报告见 [ProjectDocs/BusinessCardDatasetBenchmark.md](ProjectDocs/BusinessCardDatasetBenchmark.md)。100% 仅代表这套固定合成数据，不等同于真实世界泛化准确率。
+
+R5 新增的 16 张合成留出输入在首次 OCR 前冻结，未据成绩调优，与上述开发集分开计分：14 张文字卡均有 OCR、2 张空白无误报；OCR 值召回 105/111，五类标量字段 73/80，电话值及分类 28/28，邮箱精确率/召回率均 13/18。职位遗漏和字符错误如实保留，平均 1.545 秒/张。见 [首次评估与逐卡偏差](ProjectDocs/HoldoutEvaluation.md)。它仍是同作者合成集，不能代替教师集、原版同卡对照或真实拍照泛化证明。
 
 ![30 张合成名片测试集](TestData/BusinessCardDataset/contact_sheet.png)
 
@@ -166,14 +172,20 @@ Artifacts/               Release 构建产物与校验信息
 
 ## 构建产物
 
-仓库中的 [Artifacts/CamCardReplica-1.0-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 是源码 `d3dc38f` 的历史 Release 模拟器构建，不包含后续 R0–R4 改动。测试当前代码请重新构建。历史包解压后得到 `CamCardReplica.app`，可通过以下命令安装到已经启动的模拟器：
+当前交付为 [CamCardReplica-1.0-R5-iOS-Simulator.zip](Artifacts/CamCardReplica-1.0-R5-iOS-Simulator.zip)，版本 1.0（2），包含 R0–R5 改动，arm64/x86_64、最低 iOS 26.4；已从压缩包全新安装并正常启动。构建基线及本轮输入 SHA 见 [manifest](Artifacts/R5_BUILD_MANIFEST.json)，校验/安装详情见 [构建信息](Artifacts/BUILD_INFO.md)。复现构建：`bash Tools/build_release.sh`。
+
+仅启动一台模拟器后，在临时目录解压安装：
 
 ```bash
-xcrun simctl install booted CamCardReplica.app
+(cd Artifacts && shasum -a 256 -c SHA256SUMS)
+unzip Artifacts/CamCardReplica-1.0-R5-iOS-Simulator.zip -d /tmp/CardlyRelease
+xcrun simctl install booted /tmp/CardlyRelease/CamCardReplica.app
 xcrun simctl launch booted shinn.CamCardReplica
 ```
 
 该产物不能安装到真机。真机安装需要使用开发者账号在 Xcode 中完成签名并重新 Archive。
+
+旧 [1.0（1）包](Artifacts/CamCardReplica-1.0-iOS-Simulator.zip) 仅保留作历史产物，对应 `d3dc38f`，不包含 R0–R5。
 
 ## 数据和隐私
 
@@ -187,6 +199,8 @@ xcrun simctl launch booted shinn.CamCardReplica
 ## 已知限制
 
 - 模拟器不能测试真实相机硬件、自动闪光和实际拍摄质量。
+- 当前无实体 iPhone、有效签名身份或教师锁定材料；真机相机/签名安装、教师统一集及原版同机 OCR 仍未验收，Reference Test Suite 不宣称全通过。
+- 新字体/布局仍可能产生邮箱字符、姓名和职位解析错误，保存前需要人工核对。
 - 旧版本单图的原始性无法追溯，旧自动识别快照也无法恢复；可重新选择原图补充。
 - 模拟器无法进行真实通话；邮件交接依赖系统邮件应用和账号配置。
 - 账号、会员、企业、社交分享和提醒属于演示入口，不连接线上服务。
@@ -200,6 +214,8 @@ xcrun simctl launch booted shinn.CamCardReplica
 - [R2 原图留存与手动校正](ProjectDocs/StageR2ImageReview.md)
 - [R3 详情图片与系统联系操作](ProjectDocs/StageR3DetailActions.md)
 - [R4 游客进入与冷启动](ProjectDocs/StageR4GuestStartup.md)
+- [R5 完整回归与交付证据](ProjectDocs/StageR5ValidationAndDelivery.md)
+- [冻结留出集首次评估](ProjectDocs/HoldoutEvaluation.md)
 - [相机与透视校正](ProjectDocs/Stage5CameraAndCorrection.md)
 - [分组功能](ProjectDocs/Stage5Grouping.md)
 - [系统联系人导出](ProjectDocs/Stage5SystemContacts.md)

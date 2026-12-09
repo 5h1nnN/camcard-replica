@@ -1,0 +1,139 @@
+{
+  "contact" : {
+    "addresses" : [
+
+    ],
+    "company" : "Example Systems Ltd",
+    "emails" : [
+      {
+        "label" : "_$!<Work>!$_",
+        "value" : "morgan.reed@example.com"
+      },
+      {
+        "label" : "_$!<Work>!$_",
+        "value" : "mr.work@example.com"
+      }
+    ],
+    "identifier" : "98E865DA-F013-4FB0-93D0-52BADA2F2A34:ABPerson",
+    "jobTitle" : "Product Manager",
+    "name" : "Morgan Reed R5 Verified",
+    "phones" : [
+      {
+        "label" : "_$!<Mobile>!$_",
+        "value" : "13800004401"
+      },
+      {
+        "label" : "_$!<Mobile>!$_",
+        "value" : "13800004402"
+      },
+      {
+        "label" : "_$!<Work>!$_",
+        "value" : "021-5555-4400"
+      },
+      {
+        "label" : "_$!<WorkFAX>!$_",
+        "value" : "021-5556-4400"
+      }
+    ],
+    "websites" : [
+
+    ]
+  },
+  "finalConfirmedFields" : {
+    "address" : "",
+    "company" : "Example Systems Ltd",
+    "emails" : [
+      {
+        "id" : "AA08509B-149B-4396-BF9B-06B374A866ED",
+        "kind" : "work",
+        "value" : "morgan.reed@example.com"
+      },
+      {
+        "id" : "06EE115F-F867-4D7C-94A5-11641E26BCAC",
+        "kind" : "work",
+        "value" : "mr.work@example.com"
+      }
+    ],
+    "jobTitle" : "Product Manager",
+    "name" : "Morgan Reed R5 Verified",
+    "notes" : "",
+    "ocrRawText" : "Morgan Reed\nExample Systems Ltd\nProduct Manager\nMobile: 13800004401\nMobile: 13800004402\nOffice: 021-5555-4400\nFax: 021-5556-4400\nmorgan.reed@example.com\nmr.work@example.com",
+    "phones" : [
+      {
+        "id" : "E0BCBDBD-E763-4386-9BF2-6520070ABAD3",
+        "kind" : "mobile",
+        "value" : "13800004401"
+      },
+      {
+        "id" : "3010F8A3-652D-4129-8E48-F99F71DC2759",
+        "kind" : "mobile",
+        "value" : "13800004402"
+      },
+      {
+        "id" : "DF659FB2-DE41-4EC7-B32C-F3A4C6660998",
+        "kind" : "office",
+        "value" : "021-5555-4400"
+      },
+      {
+        "id" : "E755A47A-1166-4D19-9F74-A22BC8EB1B2D",
+        "kind" : "fax",
+        "value" : "021-5556-4400"
+      }
+    ],
+    "website" : ""
+  },
+  "identifierMatchesSavedCard" : true,
+  "initialAutomaticSnapshot" : {
+    "fields" : {
+      "address" : "",
+      "company" : "Example Systems Ltd",
+      "emails" : [
+        {
+          "id" : "AA08509B-149B-4396-BF9B-06B374A866ED",
+          "kind" : "work",
+          "value" : "morgan.reed@example.com"
+        },
+        {
+          "id" : "06EE115F-F867-4D7C-94A5-11641E26BCAC",
+          "kind" : "work",
+          "value" : "mr.work@example.com"
+        }
+      ],
+      "jobTitle" : "Product Manager",
+      "name" : "Morgan Reed",
+      "notes" : "",
+      "ocrRawText" : "Morgan Reed\nExample Systems Ltd\nProduct Manager\nMobile: 13800004401\nMobile: 13800004402\nOffice: 021-5555-4400\nFax: 021-5556-4400\nmorgan.reed@example.com\nmr.work@example.com",
+      "phones" : [
+        {
+          "id" : "E0BCBDBD-E763-4386-9BF2-6520070ABAD3",
+          "kind" : "mobile",
+          "value" : "13800004401"
+        },
+        {
+          "id" : "3010F8A3-652D-4129-8E48-F99F71DC2759",
+          "kind" : "mobile",
+          "value" : "13800004402"
+        },
+        {
+          "id" : "DF659FB2-DE41-4EC7-B32C-F3A4C6660998",
+          "kind" : "office",
+          "value" : "021-5555-4400"
+        },
+        {
+          "id" : "E755A47A-1166-4D19-9F74-A22BC8EB1B2D",
+          "kind" : "fax",
+          "value" : "021-5556-4400"
+        }
+      ],
+      "website" : ""
+    },
+    "processing" : {
+      "quarterTurns" : 0,
+      "source" : "original"
+    },
+    "rawText" : "Morgan Reed\nExample Systems Ltd\nProduct Manager\nMobile: 13800004401\nMobile: 13800004402\nOffice: 021-5555-4400\nFax: 021-5556-4400\nmorgan.reed@example.com\nmr.work@example.com",
+    "recognizedAt" : 818476727.66119301
+  },
+  "reviewAction" : "UI appended R5 Verified to the automatically recognized name",
+  "usedUITestingSubstitute" : false
+}

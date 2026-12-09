@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "baseCommit": "643c0bc",
+  "recordedBeforeFirstEvaluation": true,
+  "policy": "No parser, OCR selection or holdout edits based on evaluation results",
+  "freezeSHA256": "c9508a49b158271d3bbf9555b1854b4bc6a512d960cba646bf44fc0b8bc1bee7",
+  "recognitionSourceSHA256": {
+    "CamCardReplica/Services/BusinessCardFieldParser.swift": "17c4e8c02fc8186624c5539e36445d1a9ec0dd1cf06884979bd401d209d07f59",
+    "CamCardReplica/Services/BusinessCardRecognitionPipeline.swift": "9616b0094453bb630649c58f4dba203bd8a626854ca7bd1cfc6f31fd6673c0bf",
+    "CamCardReplica/Services/VisionTextRecognizer.swift": "2d5c8e69d567a22e44193b8539a9454b4f5bbb64880cc5ce87ff2f1c35701e5d"
+  }
+}

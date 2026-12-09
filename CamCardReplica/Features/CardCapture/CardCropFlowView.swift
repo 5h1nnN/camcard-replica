@@ -1,4 +1,3 @@
-import PhotosUI
 import SwiftUI
 
 struct CardCropFlowView: View {
@@ -10,8 +9,12 @@ struct CardCropFlowView: View {
     @State private var editor: CardCropEditorModel
     @State private var selection: CardCropSelection?
     @State private var proposal: CardCropProposal?
-    @State private var photo: PhotosPickerItem?
+    @State private var showsPhotoPicker = false
+    @State private var isLoadingPhoto = false
+    @State private var replacementData: Data?
+    @State private var replacementError: String?
     @State private var isWorking = false
+    @State private var isPreparing = false
     @State private var errorMessage: String?
     @State private var work: Task<Void, Never>?
 
@@ -56,24 +59,30 @@ struct CardCropFlowView: View {
         }
         .background(AppColors.pageBackground)
         .screenIdentifier("screen.cropEditor")
-        .overlay { if isWorking { ProgressView("正在处理图片…").padding(22).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
-        .interactiveDismissDisabled(isWorking)
-        .task { start { try await editor.prepare() } }
+        .overlay { if isBusy { ProgressView("正在处理图片…").padding(22).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
+        .interactiveDismissDisabled(isBusy)
+        .task {
+            guard editor.displayData == nil else { return }
+            // The system photo picker can briefly change presentation lifetime.
+            // Keep initialization in SwiftUI's structured task so reappearance
+            // retries cancelled work instead of leaving an empty editor.
+            isPreparing = true
+            defer { if !Task.isCancelled { isPreparing = false } }
+            do { try await editor.prepare() }
+            catch is CancellationError {}
+            catch { errorMessage = error.localizedDescription }
+        }
         .onDisappear { work?.cancel() }
-        .onChange(of: photo) { _, item in
-            guard let item else { return }
-            start {
-                guard let data = try await item.loadTransferable(type: Data.self), UIImage(data: data) != nil else {
-                    throw CardPerspectiveCorrectionError.unreadableImage
+        .sheet(isPresented: $showsPhotoPicker, onDismiss: finishReplacement) {
+            CardSystemPhotoPicker(onLoading: { isLoadingPhoto = true }, onSelected: { result in
+                guard showsPhotoPicker else { return }
+                switch result {
+                case let .success(data): replacementData = data
+                case let .failure(error): replacementError = error.localizedDescription
                 }
-                let replacement = CardCropEditorModel(input: CardCropInput(sourceData: data, isVerifiedOriginal: true))
-                try await replacement.prepare()
-                try Task.checkCancellation()
-                editor = replacement
-                selection = nil
-                proposal = nil
-                photo = nil
-            }
+                showsPhotoPicker = false
+            })
+            .overlay { if isLoadingPhoto { ProgressView("正在读取图片…").padding(24).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
         }
         .alert("暂时无法处理", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("继续调整", role: .cancel) {}
@@ -89,11 +98,11 @@ struct CardCropFlowView: View {
             Spacer()
             if selection == nil {
                 Button("预览") { start { selection = try await editor.selection() } }
-                    .disabled(isWorking || editor.displayData == nil)
+                    .disabled(isBusy || editor.displayData == nil)
                     .accessibilityIdentifier("core.crop.previewButton")
             } else {
                 Button("继续调整") { selection = nil; proposal = nil }
-                    .disabled(isWorking).accessibilityIdentifier("core.crop.adjustAgain")
+                    .disabled(isBusy).accessibilityIdentifier("core.crop.adjustAgain")
             }
         }
         .padding(16).background(.white)
@@ -140,7 +149,7 @@ struct CardCropFlowView: View {
             .coordinateSpace(name: "cropCanvas")
             .clipped()
         }
-        .allowsHitTesting(!isWorking)
+        .allowsHitTesting(!isBusy)
     }
 
     private var controls: some View {
@@ -153,7 +162,12 @@ struct CardCropFlowView: View {
                 Button("保留完整图片") { editor.keepWholeImage() }.accessibilityIdentifier("core.crop.keepWhole")
             }
             HStack {
-                PhotosPicker(selection: $photo, matching: .images) { Label("重新选择", systemImage: "photo") }
+                Button {
+                    replacementData = nil
+                    replacementError = nil
+                    isLoadingPhoto = false
+                    showsPhotoPicker = true
+                } label: { Label("重新选择", systemImage: "photo") }
                     .accessibilityIdentifier("core.crop.reselect")
                 if let onRetake {
                     Spacer()
@@ -161,7 +175,7 @@ struct CardCropFlowView: View {
                 }
             }
         }
-        .font(.subheadline).padding(16).background(.white).disabled(isWorking)
+        .font(.subheadline).padding(16).background(.white).disabled(isBusy)
     }
 
     private func comparison(_ proposal: CardCropProposal) -> some View {
@@ -213,12 +227,27 @@ struct CardCropFlowView: View {
         }
     }
 
+    private func finishReplacement() {
+        isLoadingPhoto = false
+        if let message = replacementError { replacementError = nil; errorMessage = message; return }
+        guard let data = replacementData else { return }
+        replacementData = nil
+        start {
+            let replacement = CardCropEditorModel(input: CardCropInput(sourceData: data, isVerifiedOriginal: true))
+            try await replacement.prepare()
+            try Task.checkCancellation()
+            editor = replacement
+            selection = nil
+            proposal = nil
+        }
+    }
+
     private func complete(_ proposal: CardCropProposal, replace: Bool) {
         onCompleted(session.accept(proposal, replacingFields: replace, startingNewImport: !isRecropping))
     }
 
     private func start(_ action: @escaping @MainActor () async throws -> Void) {
-        guard !isWorking else { return }
+        guard !isBusy else { return }
         isWorking = true
         work = Task {
             defer { isWorking = false }
@@ -227,4 +256,6 @@ struct CardCropFlowView: View {
             catch { errorMessage = error.localizedDescription }
         }
     }
+
+    private var isBusy: Bool { isWorking || isPreparing }
 }

@@ -1,0 +1,15 @@
+{
+  "archiveSHA256": "2d6b4f79b41b6716a37f8f2354bff232cf7999ca51342cf32236b75ab73cc47d",
+  "sourceHashesVerified": true,
+  "zipCRCVerified": true,
+  "freshUninstallInstall": true,
+  "deviceUDID": "9D5ADE91-CEDC-467D-941F-FF2B88308F7F",
+  "bootedSimulatorCount": 1,
+  "launch": "shinn.CamCardReplica: 18439",
+  "buildNumber": "2",
+  "usedUITestingFlag": false,
+  "screenshot": "R5-release-fresh-cards.png",
+  "installedBuildNumberVerified": "2",
+  "finalDeviceState": "Shutdown; Release retained",
+  "finalBootedSimulatorCount": 0
+}

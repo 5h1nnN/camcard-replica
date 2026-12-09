@@ -1,0 +1,18 @@
+[
+  {
+    "test": "CamCardReplicaUITests/testCropDragPreviewCanKeepOrReplaceEditedFields()",
+    "file": "R5-core-R2-corrected-preview.png"
+  },
+  {
+    "test": "CamCardReplicaUITests/testDetailShowsImagesAndHandsWebsiteAndAddressToSystemApps()",
+    "file": "R5-core-R3-detail.png"
+  },
+  {
+    "test": "CamCardReplicaUITests/testGuestTabsAndOptionalLoginCanBeCancelledOrCompleted()",
+    "file": "R5-core-R4-home.png"
+  },
+  {
+    "test": "CamCardReplicaUITests/testGuestTabsAndOptionalLoginCanBeCancelledOrCompleted()",
+    "file": "R5-core-R4-guest-cards.png"
+  }
+]

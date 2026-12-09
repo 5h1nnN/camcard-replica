@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-09",
+  "deviceUDID": "9D5ADE91-CEDC-467D-941F-FF2B88308F7F",
+  "normalAppNoUITesting": true,
+  "runs": [
+    {
+      "label": "real-ui",
+      "resultBundle": "/tmp/CardlyR5-RealUIFinal.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "R5-real-flow-restarted.png",
+        "R5-real-contacts-updated.png",
+        "R5-real-contacts-permission.png",
+        "R5-real-vision-review.png",
+        "R5-real-photo-picker.png"
+      ]
+    },
+    {
+      "label": "contacts-authorized",
+      "resultBundle": "/tmp/CardlyR5-ContactsAuthorized.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "contacts-authorized-real-contacts-3.json",
+        "contacts-authorized-real-ui-contacts-readback.json"
+      ]
+    },
+    {
+      "label": "limited-ui",
+      "resultBundle": "/tmp/CardlyR5-LimitedUI3.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "R5-real-limited-updated.png",
+        "R5-real-limited-selection.png"
+      ]
+    },
+    {
+      "label": "contacts-limited",
+      "resultBundle": "/tmp/CardlyR5-ContactsLimited.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "contacts-limited-real-contacts-4.json"
+      ]
+    },
+    {
+      "label": "contacts-denied",
+      "resultBundle": "/tmp/CardlyR5-ContactsDenied.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "contacts-denied-real-contacts-denied.json",
+        "R5-real-contacts-denied.png"
+      ]
+    },
+    {
+      "label": "denial-audit",
+      "resultBundle": "/tmp/CardlyR5-ContactsAuditCleanup.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "denial-audit-real-contacts-denial-audit.json",
+        "denial-audit-real-contacts-cleanup.json"
+      ]
+    },
+    {
+      "label": "png-readback",
+      "resultBundle": "/tmp/CardlyR5-ImportPNGReadback2.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "png-readback-real-import-format.json"
+      ]
+    },
+    {
+      "label": "real-ui-readback",
+      "resultBundle": "/tmp/CardlyR5-RealUIFinalReadback.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "real-ui-readback-real-import-format.json",
+        "real-ui-readback-real-ui-contacts-readback.json"
+      ]
+    },
+    {
+      "label": "contact-cleanup",
+      "resultBundle": "/tmp/CardlyR5-FinalContactCleanup.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "contact-cleanup-real-contacts-cleanup.json"
+      ]
+    },
+    {
+      "label": "jpeg-ui",
+      "resultBundle": "/tmp/CardlyR5-JPEGImport.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "R5-real-format-saved.png"
+      ]
+    },
+    {
+      "label": "jpeg-readback",
+      "resultBundle": "/tmp/CardlyR5-JPEGReadback.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "artifacts": [
+        "jpeg-readback-real-import-format.json"
+      ]
+    }
+  ]
+}

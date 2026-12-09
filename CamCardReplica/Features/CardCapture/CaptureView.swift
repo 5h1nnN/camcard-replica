@@ -1,4 +1,3 @@
-import PhotosUI
 import SwiftUI
 import UIKit
 
@@ -8,7 +7,10 @@ struct CaptureView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var precisionMode = 0
     @State private var captureMode = 2
-    @State private var selectedPhoto: PhotosPickerItem?
+    @State private var showsPhotoPicker = false
+    @State private var isLoadingPhoto = false
+    @State private var pendingPhotoInput: CardCropInput?
+    @State private var pendingPhotoError: String?
     @State private var activeAlert: CaptureAlert?
     @State private var didPrepareImport = false
     @State private var camera = CameraCaptureController()
@@ -58,6 +60,10 @@ struct CaptureView: View {
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
         .screenIdentifier("screen.capture")
+        .sheet(isPresented: $showsPhotoPicker, onDismiss: finishPhotoSelection) {
+            CardSystemPhotoPicker(onLoading: { isLoadingPhoto = true }, onSelected: receivePhoto)
+                .overlay { if isLoadingPhoto { ProgressView("正在读取图片…").padding(24).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
+        }
         .fullScreenCover(item: $cropInput, onDismiss: {
             if let outcome = pendingCropOutcome {
                 pendingCropOutcome = nil
@@ -83,10 +89,6 @@ struct CaptureView: View {
             importSession.beginNewImport()
             navigation.captureState = .idle
         }
-        .onChange(of: selectedPhoto) { _, item in
-            guard let item else { return }
-            Task { await importPhoto(item) }
-        }
         .task {
             guard !isUITesting else { return }
             await camera.start()
@@ -106,7 +108,6 @@ struct CaptureView: View {
                         navigation.push(.review)
                     },
                     secondaryButton: .cancel(Text("重新选择")) {
-                        selectedPhoto = nil
                         navigation.captureState = .selectingImage
                     }
                 )
@@ -115,7 +116,6 @@ struct CaptureView: View {
                     title: Text("无法识别图片"),
                     message: Text(message),
                     dismissButton: .default(Text("重新选择")) {
-                        selectedPhoto = nil
                         navigation.captureState = .selectingImage
                     }
                 )
@@ -262,7 +262,7 @@ struct CaptureView: View {
 
     private var captureControls: some View {
         HStack {
-            PhotosPicker(selection: $selectedPhoto, matching: .images) {
+            Button(action: openPhotoLibrary) {
                 VStack(spacing: 7) {
                     Image(systemName: "photo.on.rectangle")
                         .font(.title2)
@@ -285,7 +285,7 @@ struct CaptureView: View {
                 .accessibilityIdentifier("core.capture.shutter")
             } else {
 #if targetEnvironment(simulator)
-                PhotosPicker(selection: $selectedPhoto, matching: .images) {
+                Button(action: openPhotoLibrary) {
                     shutterLabel
                 }
                 .buttonStyle(.plain)
@@ -387,14 +387,39 @@ struct CaptureView: View {
         navigation.captureState = .previewing
     }
 
-    private func importPhoto(_ item: PhotosPickerItem) async {
-        navigation.captureState = .previewing
-        do {
-            cropInput = try await importSession.stagePhoto(item)
-            selectedPhoto = nil
-        } catch {
-            selectedPhoto = nil
-            activeAlert = .failure(error.localizedDescription)
+    private func openPhotoLibrary() {
+        pendingPhotoInput = nil
+        pendingPhotoError = nil
+        isLoadingPhoto = false
+        camera.stop()
+        showsPhotoPicker = true
+    }
+
+    private func receivePhoto(_ result: Result<Data?, Error>) {
+        guard showsPhotoPicker else { return }
+        switch result {
+        case let .success(data):
+            if let data {
+                do { pendingPhotoInput = try importSession.stageImageData(data) }
+                catch { pendingPhotoError = error.localizedDescription }
+            }
+        case let .failure(error): pendingPhotoError = error.localizedDescription
+        }
+        showsPhotoPicker = false
+    }
+
+    private func finishPhotoSelection() {
+        isLoadingPhoto = false
+        if let input = pendingPhotoInput {
+            pendingPhotoInput = nil
+            navigation.captureState = .previewing
+            cropInput = input
+        } else if let message = pendingPhotoError {
+            pendingPhotoError = nil
+            activeAlert = .failure(message)
+        } else {
+            navigation.captureState = .idle
+            Task { if !isUITesting { await camera.start() } }
         }
     }
 

@@ -1,0 +1,70 @@
+{
+  "authorizationRawValue" : 4,
+  "created" : {
+    "addresses" : [
+      "Synthetic City, Test Road 9001"
+    ],
+    "company" : "R5 Synthetic Validation Lab",
+    "emails" : [
+      {
+        "label" : "_$!<Work>!$_",
+        "value" : "r5.work@example.com"
+      },
+      {
+        "label" : "_$!<Home>!$_",
+        "value" : "r5.home@example.com"
+      }
+    ],
+    "identifier" : "93B328B7-0E0F-4D35-9B70-78CCC56C6C31:ABPerson",
+    "jobTitle" : "Test Engineer",
+    "name" : "Cardly R5 552E668C-2265-4DD0-906F-FF1A2AD6C0F7",
+    "phones" : [
+      {
+        "label" : "_$!<Mobile>!$_",
+        "value" : "13900009001"
+      },
+      {
+        "label" : "_$!<Mobile>!$_",
+        "value" : "13900009002"
+      },
+      {
+        "label" : "_$!<Work>!$_",
+        "value" : "010-5555-9001"
+      },
+      {
+        "label" : "_$!<WorkFAX>!$_",
+        "value" : "010-5556-9001"
+      }
+    ],
+    "websites" : [
+      "https:\/\/example.com\/r5"
+    ]
+  },
+  "remainingAfterCleanup" : 0,
+  "sameIdentifier" : true,
+  "updated" : {
+    "addresses" : [
+
+    ],
+    "company" : "R5 Synthetic Validation Lab",
+    "emails" : [
+      {
+        "label" : "_$!<Other>!$_",
+        "value" : "r5.updated@example.com"
+      }
+    ],
+    "identifier" : "93B328B7-0E0F-4D35-9B70-78CCC56C6C31:ABPerson",
+    "jobTitle" : "Test Engineer",
+    "name" : "Cardly R5 552E668C-2265-4DD0-906F-FF1A2AD6C0F7 Updated",
+    "phones" : [
+      {
+        "label" : "_$!<Work>!$_",
+        "value" : "010-5555-9002"
+      }
+    ],
+    "websites" : [
+
+    ]
+  },
+  "usedUITestingSubstitute" : false
+}
