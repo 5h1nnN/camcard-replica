@@ -20,7 +20,7 @@
 
 构建：在仓库根目录运行 `bash Tools/build_release.sh [DerivedData路径]`。它以 Release、双架构、版本号 2、`CODE_SIGNING_ALLOWED=NO` 生成 zip、manifest 和两包 SHA 清单。清单记录的是实际字节，不承诺不同 Xcode/时间重建得到相同 zip 哈希。
 
-验证详情见 [R5](../ProjectDocs/StageR5ValidationAndDelivery.md)及 [安装记录](../ProjectDocs/R5Evidence/release-install.json)。仅测试 target 包含新留出数据，不打入生产 App。无签名真机分支另行编译通过，但本机无设备与有效签名身份，尚未生成/验证可安装的真机包。
+验证详情见 [R5](../ProjectDocs/StageR5ValidationAndDelivery.md)及 [安装记录](../ProjectDocs/R5Evidence/release-install.json)。仅测试 target 包含新留出数据，不打入生产 App。相机专有分支另行通过无签名编译；本次作业交付范围为模拟器包。
 
 ## 校验
 

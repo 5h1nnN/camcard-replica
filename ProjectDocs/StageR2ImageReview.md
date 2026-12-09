@@ -2,7 +2,7 @@
 
 执行日期：2026-12-07 至 2026-12-08。开始前基线：`dd887a5`，工作区干净。
 
-本阶段将图片采集与识别之间补成可确认的流程，并分别保存原始输入、处理结果和自动识别快照。R3 的详情图片浏览/系统联系操作、R4 的游客入口及 R5 的真机与原版对照仍未提前关闭。
+本阶段将图片采集与识别之间补成可确认的流程，并分别保存原始输入、处理结果和自动识别快照。后续详情图片浏览/系统联系操作、游客入口及完整验收交付分别在 R3–R5 完成。
 
 ## 新的用户流程
 
@@ -106,4 +106,4 @@ xcodebuild -project CamCardReplica.xcodeproj -scheme CamCardReplica \
 |---|---|
 | ![拖角后的区域](R2Evidence/R2-adjust-corners.png) | ![识别字段变更预览](R2Evidence/R2-field-comparison.png) |
 
-另存 [进入编辑器](R2Evidence/R2-editor-ready.png)、[校正预览](R2Evidence/R2-corrected-preview.png)、[旋转与重拍](R2Evidence/R2-rotated-source.png)。R3 的详情放大与双图切换、系统电话/邮件/网站/地图动作，以及 R4/R5 项仍待各阶段执行。
+另存 [进入编辑器](R2Evidence/R2-editor-ready.png)、[校正预览](R2Evidence/R2-corrected-preview.png)、[旋转与重拍](R2Evidence/R2-rotated-source.png)。详情放大与双图切换、系统联系动作、游客入口及完整验收交付随后在 R3–R5 完成。

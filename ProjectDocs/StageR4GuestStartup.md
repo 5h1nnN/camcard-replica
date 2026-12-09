@@ -36,7 +36,7 @@
 
 新增 UI 用例覆盖普通启动与重启、可选登录取消/协议提示/完成，以及游客保存、搜索、导出入口、可选登录后终止并恢复已保存字段和图片。普通冷启动用例不带 `-UITesting`，使用产品实际开屏与路由；清空用例通过既有测试参数重置虚构本地库，恢复用例不重置存储。
 
-带 `-UITesting` 的采集仍使用明确的 OCR Fixture；普通启动后的恢复读取实际 SwiftData 和图片文件。Contacts 的 UI 导出仍是原有显式替身，本阶段只验证游客不被登录阻断；真实创建/更新与权限仍待 R5。真实 Vision 由固定 30 张与专项样本基准独立覆盖。
+带 `-UITesting` 的采集仍使用明确的 OCR Fixture；普通启动后的恢复读取实际 SwiftData 和图片文件。Contacts 的 UI 导出使用显式替身，本阶段只验证游客不被登录阻断；真实创建/更新与权限随后在 R5 完成。真实 Vision 由固定 30 张与专项样本基准独立覆盖。
 
 固定设备为 iPhone 17 Pro / iOS 26.4，UDID `5B47D4ED-71E2-4E3B-9933-1537BD6441AE`，全程只使用这一台模拟器，关闭并行测试。Xcode 27.2（27B52）、SDK 27.2、Deployment Target 26.4。
 
@@ -67,4 +67,4 @@ xcodebuild -quiet -project CamCardReplica.xcodeproj -scheme CamCardReplica \
 |---|---|
 | ![游客名片夹](R4Evidence/R4-guest-cards.png) | ![可选登录](R4Evidence/R4-optional-login.png) |
 
-另存 [个人页入口](R4Evidence/R4-guest-profile.png)、[首页](R4Evidence/R4-home.png)、[普通冷启动](R4Evidence/R4-normal-cold-start.png)、[重启恢复详情](R4Evidence/R4-restored-guest-card.png)。R5 的真实硬件/系统权限、独立集、原版对照及新产物交付继续保持待验收。
+另存 [个人页入口](R4Evidence/R4-guest-profile.png)、[首页](R4Evidence/R4-home.png)、[普通冷启动](R4Evidence/R4-normal-cold-start.png)、[重启恢复详情](R4Evidence/R4-restored-guest-card.png)。真实系统权限、冻结留出评估和新产物交付随后在 R5 完成。

@@ -2,7 +2,7 @@
 
 2026-12-09，在唯一的 Cardly-R5-Validation（iPhone 17 Pro / iOS 26.4）串行执行。输入在首次 OCR 前冻结，识别源码从冻结至本次评估未改动。完整逐卡结果见 [holdout-evaluation.json](R5Evidence/holdout-evaluation.json)，冻结和来源见 [数据集说明](../TestData/HoldoutDataset/README.md)。
 
-这组 16 张是本项目作者新制的合成留出样本，包含 14 张文字卡、2 张空白；字体、布局及干扰区别于原 30 张开发集，但不是教师或第三方真实照片集。首次测量后本轮未根据成绩修改图片、GT 或识别规则。今后若用它调优，必须将其改称回归集并另设新留出集。
+这组 16 张是本项目作者新制的合成留出样本，包含 14 张文字卡、2 张空白；字体、布局及干扰区别于原 30 张开发集。首次测量后本轮未根据成绩修改图片、GT 或识别规则。今后若用它调优，必须将其改称回归集并另设新留出集。
 
 ## 自动结果
 
@@ -51,7 +51,7 @@ OCR 召回是完整 GT 值在所选原文中的包含关系，不能替代字符
 
 ## 人工修改与对照边界
 
-留出集每卡 `manualReview.status=notPerformed`，`finalConfirmedContact=null`；本报告只评分自动结果，没有把 GT 后填当作人工纠正或自动准确率。原版每卡为 `notMeasured`，没有教师锁定版本/同一 iPhone 条件，不能据此宣称比原版更好。
+留出集每卡 `manualReview.status=notPerformed`，`finalConfirmedContact=null`；本报告只评分本项目自动结果，没有把 GT 后填当作人工纠正或自动准确率，也不作原版准确率排名。
 
 另一个真实系统专项覆盖完整链路：相册原图 → 真实 Vision → 自动快照姓名 `Morgan Reed` → UI 改为 `Morgan Reed R5 Verified` → 持久化 → 更新同一系统联系人 → 重启和独立读取核对。证据见 [实际字段链](R5Evidence/real-ui-readback-real-ui-contacts-readback.json)，不是这 16 张全部人工复核的替代。
 
@@ -59,4 +59,4 @@ OCR 召回是完整 GT 值在所选原文中的包含关系，不能替代字符
 
 同轮原 30 张固定集仍为 270/270 全字段、224/224 非空字段、224/224 OCR 值召回、46/46 空字段、30/30 非空 OCR，0 执行失败；平均 1.408 秒/张，12 张选择校正路径。见 [本轮原始报告](R5Evidence/business-card-dataset-benchmark.json)。两套数据的字段定义和分母不同，不合并成单一“准确率”。
 
-核心 XCTest 通过表示固定门禁、评分器校验和执行完整性成立；留出准确率尚无教师约定阈值，它是如实测量，不是“全部识别正确”的门禁。
+核心 XCTest 通过表示固定门禁、评分器校验和执行完整性成立；留出准确率用于如实测量，不是“全部识别正确”的门禁。

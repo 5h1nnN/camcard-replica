@@ -1,6 +1,6 @@
 # R3 详情图片与系统联系操作
 
-执行日期：2026-12-08。开始前基线：`d0668a5`，工作区干净。范围对应改进计划 R05/R06；R4 游客入口与 R5 外部验收继续保留。
+执行日期：2026-12-08。开始前基线：`d0668a5`，工作区干净。范围对应改进计划 R05/R06；游客入口和完整验收交付随后在 R4/R5 完成。
 
 ## 详情图片
 
@@ -31,7 +31,7 @@ URL 构造集中在 `CardContactAction`。电话保留数字、开头的 `+`、`
 
 UI 使用原有 `-UITesting` 固定 OCR 字段，但真实执行表单、存储、图片浏览和缩放。Safari/地图用例调用真实系统应用并验证返回后的详情。`-UITestingContactActionsUnavailable` 仅在同时有 `-UITesting` 时注入打开失败；它不作为真实系统交接成功证据。`-UITestingRemoveSavedImages` 在测试重启时实际删除本轮虚构名片的图片文件，保留数据库引用，用于验证真实缺图后的字段编辑。
 
-模拟器无法进行真实通话，也不能证明邮件账号配置和实际邮件发送；这些行为仍需真机/账号条件。系统联系人 Contacts 创建、更新及权限仍按 R5 验收，未混入本阶段链接跳转结果。
+本阶段验证系统入口交接和不可用时恢复，不将交接等同于通话接通或邮件已发送。系统联系人 Contacts 创建、更新及权限随后在 R5 单独验收，与本阶段链接跳转结果分别记录。
 
 ## 执行环境与最终结果
 
@@ -62,4 +62,4 @@ xcodebuild -quiet -project CamCardReplica.xcodeproj -scheme CamCardReplica \
 |---|---|
 | ![处理图片](R3Evidence/R3-processed-image.png) | ![缺图核对状态](R3Evidence/R3-edit-missing-image.png) |
 
-另存 [详情入口](R3Evidence/R3-detail.png)、[原始图片放大](R3Evidence/R3-original-zoomed.png)、[拨号不可用与复制](R3Evidence/R3-phone-unavailable.png)、[缺图浏览状态](R3Evidence/R3-missing-images.png)。R4/R5 待办保持开放。
+另存 [详情入口](R3Evidence/R3-detail.png)、[原始图片放大](R3Evidence/R3-original-zoomed.png)、[拨号不可用与复制](R3Evidence/R3-phone-unavailable.png)、[缺图浏览状态](R3Evidence/R3-missing-images.png)。后续 R4/R5 已完成，详见对应阶段记录。

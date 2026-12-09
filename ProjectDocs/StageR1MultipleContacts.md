@@ -43,7 +43,7 @@ Contacts 导出遍历全部非空项目，映射 Mobile/Work/WorkFax/Other 和 W
 | multi：两手机两邮箱 | 1/2 | 2/2 | 1/2 | 2/2 |
 | inline：同行多个值 | 0/2 | 2/2 | 1/2 | 2/2 |
 
-两张多值输入的逐类型精确率和召回率均为 100%；缺失/空白输入未生成联系方式。其余专项卡也保留全部期望值。这仍是开发回归样本结果，不代表教师统一集或真实世界准确率。
+两张多值输入的逐类型精确率和召回率均为 100%；缺失/空白输入未生成联系方式。其余专项卡也保留全部期望值。结果对应这些开发回归样本，不代表所有真实名片的准确率。
 
 已导出[测试摘要](R1Evidence/test-summary.json)、[用例结果](R1Evidence/test-results.json)、[30 张逐卡结果](R1Evidence/business-card-dataset-benchmark.json)、[专项多值结果](R1Evidence/review-regression-characterization.json)及[执行源码快照](R1Evidence/execution.json)。完整临时结果包为 `/tmp/CardlyR1-Final.xcresult`，不提交到 Git。
 
@@ -58,7 +58,7 @@ Contacts 导出遍历全部非空项目，映射 Mobile/Work/WorkFax/Other 和 W
 | 保存、重启、二级电话搜索 | `testReviewCanAddAndPersistSecondPhoneAndEmail` 实际终止并重启 App |
 | 旧库轻量升级与重复迁移 | `testRealLegacyFileStoreUpgradesAndMigrationIsIdempotent`，旧/新容器在同一磁盘文件上先后运行 |
 | 重启后的项目身份与图片 | 升级测试检查 UUID、顺序、PNG 可解码及图片字节 |
-| Contacts 完整映射与更新 | 同一内存联系人上的增删更新、identifier 及每项标签断言；真实系统写入仍待 R5 |
+| Contacts 完整映射与更新 | 同一内存联系人上的增删更新、identifier 及每项标签断言；真实系统写入随后在 R5 完成 |
 
 测试持续固定使用一台 iPhone 17 Pro（iOS 26.4，UDID `5B47D4ED-71E2-4E3B-9933-1537BD6441AE`），Xcode 27.2 / Simulator SDK 27.2，Deployment Target 26.4，并行测试关闭。
 
